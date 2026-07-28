@@ -3,6 +3,7 @@ import 'package:agrosafe/features/auth/domain/entities/user_entity.dart';
 import 'package:agrosafe/features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/login_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/register_usecase.dart';
+import 'package:agrosafe/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:agrosafe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:agrosafe/features/auth/presentation/bloc/auth_event.dart';
@@ -19,9 +20,13 @@ class MockSignOutUseCase extends Mock implements SignOutUseCase {}
 
 class MockGetCurrentUserUseCase extends Mock implements GetCurrentUserUseCase {}
 
+class MockResetPasswordUseCase extends Mock implements ResetPasswordUseCase {}
+
 class FakeLoginParams extends Fake implements LoginParams {}
 
 class FakeNoParams extends Fake implements NoParams {}
+
+class FakeResetPasswordParams extends Fake implements ResetPasswordParams {}
 
 void main() {
   late AuthBloc bloc;
@@ -29,10 +34,12 @@ void main() {
   late MockRegisterUseCase mockRegisterUseCase;
   late MockSignOutUseCase mockSignOutUseCase;
   late MockGetCurrentUserUseCase mockGetCurrentUserUseCase;
+  late MockResetPasswordUseCase mockResetPasswordUseCase;
 
   setUpAll(() {
     registerFallbackValue(FakeLoginParams());
     registerFallbackValue(FakeNoParams());
+    registerFallbackValue(FakeResetPasswordParams());
   });
 
   setUp(() {
@@ -40,12 +47,14 @@ void main() {
     mockRegisterUseCase = MockRegisterUseCase();
     mockSignOutUseCase = MockSignOutUseCase();
     mockGetCurrentUserUseCase = MockGetCurrentUserUseCase();
+    mockResetPasswordUseCase = MockResetPasswordUseCase();
 
     bloc = AuthBloc(
       loginUseCase: mockLoginUseCase,
       registerUseCase: mockRegisterUseCase,
       signOutUseCase: mockSignOutUseCase,
       getCurrentUserUseCase: mockGetCurrentUserUseCase,
+      resetPasswordUseCase: mockResetPasswordUseCase,
     );
   });
 
@@ -97,6 +106,23 @@ void main() {
       expectLater(bloc.stream, emitsInOrder(expected));
 
       bloc.add(AuthSignOutSubmitted());
+    },
+  );
+
+  test(
+    'emits [AuthLoading, AuthPasswordResetSent] on successful reset request',
+    () async {
+      when(
+        () => mockResetPasswordUseCase(any()),
+      ).thenAnswer((_) async => const Right(null));
+
+      final expected = [isA<AuthLoading>(), isA<AuthPasswordResetSent>()];
+
+      expectLater(bloc.stream, emitsInOrder(expected));
+
+      bloc.add(
+        const AuthPasswordResetRequested(email: 'farmer@agrosafe.rw'),
+      );
     },
   );
 }

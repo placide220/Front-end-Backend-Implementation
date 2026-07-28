@@ -57,7 +57,9 @@ class IncidentModel extends IncidentEntity {
       'location': location,
       'description': description,
       'status': status,
-      'reportedAt': reportedAt.toIso8601String(),
+      // Stored as a native Firestore Timestamp (matches the ERD) so it can be
+      // range-queried and sorted server-side by the composite indexes.
+      'reportedAt': Timestamp.fromDate(reportedAt),
     };
   }
 }

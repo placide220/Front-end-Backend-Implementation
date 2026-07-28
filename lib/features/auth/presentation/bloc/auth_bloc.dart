@@ -4,6 +4,7 @@ import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
+import '../../domain/usecases/reset_password_usecase.dart';
 import '../../domain/usecases/sign_out_usecase.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -13,17 +14,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final RegisterUseCase registerUseCase;
   final SignOutUseCase signOutUseCase;
   final GetCurrentUserUseCase getCurrentUserUseCase;
+  final ResetPasswordUseCase resetPasswordUseCase;
 
   AuthBloc({
     required this.loginUseCase,
     required this.registerUseCase,
     required this.signOutUseCase,
     required this.getCurrentUserUseCase,
+    required this.resetPasswordUseCase,
   }) : super(AuthInitial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);
     on<AuthLoginSubmitted>(_onLoginSubmitted);
     on<AuthRegisterSubmitted>(_onRegisterSubmitted);
     on<AuthGuestLoginSubmitted>(_onGuestLoginSubmitted);
+    on<AuthPasswordResetRequested>(_onPasswordResetRequested);
     on<AuthSignOutSubmitted>(_onSignOutSubmitted);
   }
 
@@ -89,6 +93,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       farmLocation: 'Musanze District, Northern Province',
     );
     emit(const Authenticated(guestUser));
+  }
+
+  Future<void> _onPasswordResetRequested(
+    AuthPasswordResetRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    final result = await resetPasswordUseCase(
+      ResetPasswordParams(email: event.email),
+    );
+    result.fold(
+      (failure) => emit(AuthError(failure.message)),
+      (_) => emit(AuthPasswordResetSent(event.email)),
+    );
   }
 
   Future<void> _onSignOutSubmitted(

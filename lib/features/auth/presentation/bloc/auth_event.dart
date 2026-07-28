@@ -38,4 +38,13 @@ class AuthRegisterSubmitted extends AuthEvent {
 
 class AuthGuestLoginSubmitted extends AuthEvent {}
 
+class AuthPasswordResetRequested extends AuthEvent {
+  final String email;
+
+  const AuthPasswordResetRequested({required this.email});
+
+  @override
+  List<Object?> get props => [email];
+}
+
 class AuthSignOutSubmitted extends AuthEvent {}

@@ -43,6 +43,64 @@ class _LoginPageState extends State<LoginPage> {
     context.read<AuthBloc>().add(AuthGuestLoginSubmitted());
   }
 
+  /// Prompts for an email address, then asks Firebase Auth to send a
+  /// password-reset link to it.
+  Future<void> _showForgotPasswordDialog() async {
+    final resetController = TextEditingController(
+      text: _emailController.text.trim(),
+    );
+    final dialogFormKey = GlobalKey<FormState>();
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Reset password'),
+          content: Form(
+            key: dialogFormKey,
+            child: TextFormField(
+              controller: resetController,
+              keyboardType: TextInputType.emailAddress,
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Email address',
+                prefixIcon: Icon(Icons.email_outlined),
+                helperText: 'We will email you a secure reset link.',
+              ),
+              validator: (val) {
+                if (val == null || val.trim().isEmpty) {
+                  return 'Please enter your email';
+                }
+                if (!val.contains('@')) return 'Enter a valid email format';
+                return null;
+              },
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (dialogFormKey.currentState!.validate()) {
+                  context.read<AuthBloc>().add(
+                    AuthPasswordResetRequested(
+                      email: resetController.text.trim(),
+                    ),
+                  );
+                  Navigator.of(dialogContext).pop();
+                }
+              },
+              child: const Text('Send link'),
+            ),
+          ],
+        );
+      },
+    );
+    resetController.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final langCode = context.watch<SettingsCubit>().state.settings.languageCode;
@@ -54,6 +112,16 @@ class _LoginPageState extends State<LoginPage> {
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(
                 builder: (_) => OnboardingPage(user: state.user),
+              ),
+            );
+          } else if (state is AuthPasswordResetSent) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Password reset link sent to ${state.email}. '
+                  'Check your inbox.',
+                ),
+                backgroundColor: const Color(0xFF1E5631),
               ),
             );
           } else if (state is AuthError) {
@@ -149,7 +217,19 @@ class _LoginPageState extends State<LoginPage> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 24),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: state is AuthLoading
+                                  ? null
+                                  : _showForgotPasswordDialog,
+                              child: const Text(
+                                'Forgot password?',
+                                style: TextStyle(color: Color(0xFF1E5631)),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
                           if (state is AuthLoading)
                             const CircularProgressIndicator()
                           else ...[

@@ -15,6 +15,7 @@ abstract class AuthRemoteDataSource {
     required String farmLocation,
   });
   Future<UserModel> loginAsGuest();
+  Future<void> sendPasswordReset(String email);
   Future<void> signOut();
   Future<UserModel?> getCurrentUser();
 }
@@ -128,6 +129,15 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         );
         final uid = credential.user!.uid;
 
+        // Security best practice: send a verification email on sign-up so the
+        // user can confirm ownership of the address before it is trusted.
+        try {
+          await credential.user!.sendEmailVerification();
+        } catch (_) {
+          // Non-fatal: registration still succeeds even if the email
+          // (e.g. offline / rate-limited) could not be dispatched right now.
+        }
+
         final userModel = UserModel(
           uid: uid,
           email: email,
@@ -197,6 +207,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       await _persistUserLocally(guestUser);
       return guestUser;
     }
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async {
+    if (_isFirebaseAvailable) {
+      try {
+        await firebaseAuth!.sendPasswordResetEmail(email: email);
+      } catch (e) {
+        throw AuthException(e.toString());
+      }
+    }
+    // In mock/offline mode there is no real mailbox to hit, so we simply
+    // resolve successfully — the UI shows the same confirmation either way.
   }
 
   @override

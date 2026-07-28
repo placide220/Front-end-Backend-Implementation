@@ -1,6 +1,7 @@
 import 'package:agrosafe/features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/login_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/register_usecase.dart';
+import 'package:agrosafe/features/auth/domain/usecases/reset_password_usecase.dart';
 import 'package:agrosafe/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:agrosafe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:agrosafe/screens/auth/login_page.dart';
@@ -19,6 +20,8 @@ class MockSignOutUseCase extends Mock implements SignOutUseCase {}
 
 class MockGetCurrentUserUseCase extends Mock implements GetCurrentUserUseCase {}
 
+class MockResetPasswordUseCase extends Mock implements ResetPasswordUseCase {}
+
 class MockSettingsLocalDataSource extends Mock
     implements SettingsLocalDataSource {}
 
@@ -33,6 +36,7 @@ void main() {
       registerUseCase: MockRegisterUseCase(),
       signOutUseCase: MockSignOutUseCase(),
       getCurrentUserUseCase: MockGetCurrentUserUseCase(),
+      resetPasswordUseCase: MockResetPasswordUseCase(),
     );
 
     mockSettingsDataSource = MockSettingsLocalDataSource();

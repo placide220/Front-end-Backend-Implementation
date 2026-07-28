@@ -23,6 +23,16 @@ class Authenticated extends AuthState {
 
 class Unauthenticated extends AuthState {}
 
+/// Emitted after a password-reset email has been dispatched successfully.
+class AuthPasswordResetSent extends AuthState {
+  final String email;
+
+  const AuthPasswordResetSent(this.email);
+
+  @override
+  List<Object?> get props => [email];
+}
+
 class AuthError extends AuthState {
   final String message;
 

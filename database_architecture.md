@@ -29,7 +29,7 @@ erDiagram
         string location "Geographic district / farm sector"
         string description "Detailed symptom observations"
         string status "Reported, Under Review, Action Taken, Resolved"
-        string reportedAt "Timestamp of report submission"
+        timestamp reportedAt "Firestore Timestamp of report submission"
     }
 
     ADVISORIES {
@@ -38,7 +38,7 @@ erDiagram
         string category "Weather Warning, Pesticide Safety, Crop Disease"
         string recommendation "Actionable advisory & spray guidance"
         string riskLevel "Low, Moderate, High, Severe"
-        string validUntil "Expirations / validity timestamp"
+        timestamp validUntil "Firestore Timestamp — advisory validity / expiry"
     }
 ```
 

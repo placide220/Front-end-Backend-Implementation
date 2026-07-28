@@ -17,6 +17,9 @@ abstract class AuthRepository {
 
   Future<Either<Failure, UserEntity>> loginAsGuest();
 
+  /// Sends a password-reset email to [email] via Firebase Auth.
+  Future<Either<Failure, void>> sendPasswordReset({required String email});
+
   Future<Either<Failure, void>> signOut();
 
   Future<Either<Failure, UserEntity?>> getCurrentUser();
