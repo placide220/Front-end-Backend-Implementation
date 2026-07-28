@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Accessibility Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-dim": "#dcd9d9",
+                "surface-container-low": "#f6f3f2",
+                "on-primary-container": "#8ed382",
+                "primary-container": "#1a5c1a",
+                "outline-variant": "#c0c9ba",
+                "on-tertiary-fixed": "#002204",
+                "tertiary-fixed-dim": "#88d982",
+                "surface-container-high": "#ebe7e7",
+                "on-primary-fixed": "#002202",
+                "outline": "#717a6c",
+                "on-error": "#ffffff",
+                "surface-variant": "#e5e2e1",
+                "inverse-primary": "#92d886",
+                "surface-container": "#f0edec",
+                "error": "#ba1a1a",
+                "on-secondary-fixed-variant": "#5c4300",
+                "secondary-fixed": "#ffdfa0",
+                "on-secondary": "#ffffff",
+                "background": "#000000",
+                "tertiary": "#00430d",
+                "primary": "#1a5c1a",
+                "on-tertiary-fixed-variant": "#005312",
+                "secondary": "#FFBF00",
+                "tertiary-container": "#015d16",
+                "inverse-on-surface": "#f3f0ef",
+                "tertiary-fixed": "#a3f69c",
+                "primary-fixed-dim": "#92d886",
+                "surface-container-lowest": "#000000",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "secondary-container": "#FFBF00",
+                "on-tertiary-container": "#83d57e",
+                "inverse-surface": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface": "#000000",
+                "surface-bright": "#1c1c1c",
+                "surface-tint": "#2b6b28",
+                "on-secondary-container": "#000000",
+                "primary-fixed": "#adf4a0",
+                "on-primary-fixed-variant": "#0e5211",
+                "on-primary": "#ffffff",
+                "on-surface": "#ffffff",
+                "surface-container-highest": "#333333",
+                "secondary-fixed-dim": "#fbbc00",
+                "on-secondary-fixed": "#261a00",
+                "on-surface-variant": "#ffffff",
+                "on-background": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "16px",
+                "base": "8px",
+                "touch-target": "48px"
+            },
+            "fontFamily": {
+                "label-bold": ["Atkinson Hyperlegible Next"],
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "button-text": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "label-bold": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                "headline-md": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-md": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                "button-text": ["20px", {"lineHeight": "28px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+            font-size: 32px;
+        }
+        .high-contrast-border {
+            border: 3px solid #FFBF00;
+        }
+        .text-shadow-strong {
+            text-shadow: 2px 2px 0px #000;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 z-50 flex justify-between items-center w-full px-margin-mobile h-touch-target bg-surface border-b-2 border-white">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-on-surface">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">AgroSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-on-surface">
+<span class="material-symbols-outlined" data-icon="record_voice_over">record_voice_over</span>
+</button>
+</div>
+</header>
+<main class="px-margin-mobile pt-6 space-y-8 max-w-[800px] mx-auto">
+<!-- Greeting Section -->
+<section class="mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white mb-2">Good morning, Claudine</h2>
+<p class="font-body-lg text-body-lg text-white opacity-90">Today is Monday, October 23rd.</p>
+</section>
+<!-- Voice Playback Floating Action (Contextual) -->
+<button class="fixed top-20 right-4 z-40 w-16 h-16 bg-secondary-container rounded-full shadow-2xl flex items-center justify-center border-4 border-black active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-black font-bold" data-icon="volume_up" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<!-- Weather Card - High Contrast Variant -->
+<section class="bg-secondary-container p-6 rounded-xl border-4 border-white flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div class="text-black">
+<p class="font-label-bold text-label-bold">CURRENT WEATHER</p>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold">24°C - Sunny</h3>
+<p class="font-body-lg text-body-lg font-bold">Best time to apply fertilizer.</p>
+</div>
+<span class="material-symbols-outlined text-black scale-150" data-icon="sunny" style="font-variation-settings: 'FILL' 1;">sunny</span>
+</div>
+<div class="mt-4 pt-4 border-t-2 border-black/20 flex gap-4">
+<span class="material-symbols-outlined text-black" data-icon="water_drop">water_drop</span>
+<span class="font-body-lg text-body-lg text-black font-bold">Humidity: 45%</span>
+</div>
+</section>
+<!-- High Contrast Grid Menu -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<!-- Weather Button -->
+<button class="high-contrast-border bg-black p-6 rounded-xl flex flex-col items-center justify-center gap-4 active:bg-secondary-container group transition-colors">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center group-active:bg-black">
+<span class="material-symbols-outlined text-black group-active:text-white" data-icon="cloud">cloud</span>
+</div>
+<span class="font-headline-md text-headline-md text-secondary uppercase tracking-wider">Weather</span>
+</button>
+<!-- Safety Button -->
+<button class="high-contrast-border bg-black p-6 rounded-xl flex flex-col items-center justify-center gap-4 active:bg-secondary-container group transition-colors">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center group-active:bg-black">
+<span class="material-symbols-outlined text-black group-active:text-white" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<span class="font-headline-md text-headline-md text-secondary uppercase tracking-wider">Safety</span>
+</button>
+<!-- Community Button -->
+<button class="high-contrast-border bg-black p-6 rounded-xl flex flex-col items-center justify-center gap-4 active:bg-secondary-container group transition-colors">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center group-active:bg-black">
+<span class="material-symbols-outlined text-black group-active:text-white" data-icon="groups">groups</span>
+</div>
+<span class="font-headline-md text-headline-md text-secondary uppercase tracking-wider">Community</span>
+</button>
+<!-- Cooperative Button -->
+<button class="high-contrast-border bg-black p-6 rounded-xl flex flex-col items-center justify-center gap-4 active:bg-secondary-container group transition-colors">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center group-active:bg-black">
+<span class="material-symbols-outlined text-black group-active:text-white" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<span class="font-headline-md text-headline-md text-secondary uppercase tracking-wider">Cooperative</span>
+</button>
+</section>
+<!-- Emergency / Safety Alert -->
+<section class="mt-8">
+<div class="bg-error border-4 border-white p-6 rounded-xl flex items-center gap-6">
+<span class="material-symbols-outlined text-white scale-150" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-white">Safety Alert</h4>
+<p class="font-body-lg text-body-lg text-white">Pest outbreak reported in neighboring sector.</p>
+</div>
+</div>
+</section>
+<!-- Cooperative News Image Placeholder -->
+<section class="mt-4 rounded-xl overflow-hidden border-4 border-white relative aspect-video">
+<img alt="Cooperative farmers meeting" class="w-full h-full object-cover" data-alt="A group of Rwandan farmers in vibrant local attire standing in a lush green agricultural terrace under bright midday sun. The scene is captured with high-contrast, vivid colors emphasizing deep greens and bright sunlit surfaces. The lighting is crisp and clear, ensuring all figures are highly visible against the structured landscape of rolling hills. The visual style is documentary-realism with an empowering, communal atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4d8eG_S8oxOcaom_0BJ9RE3kHMOXihMSb4sdtpPJIxaRV321kygDXR5xiWxXQF0e4WC_vqa0dUl6bqVD_S3WaWZh7uPe38dHAzLOC0HDWyP0SS0R26A2Wkpk3FpnEXunkc67G3Afa2q8j3uFivY_XbyHFDtX8IhDd_vQ8d3dFJdphribhFP-hMxLesDNdUUG0HLpuq2Kq_H7nxhi-qwSCev8ImpyxBn8_6zW-Drp-dxPa56QGZwyp3vzUQ5enKNOVuYqKpPiHZ9Y"/>
+<div class="absolute bottom-0 left-0 w-full bg-black/80 p-4 border-t-2 border-white">
+<p class="font-label-bold text-label-bold text-white">LATEST NEWS: New Grain Silos Opened</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface border-t-4 border-white px-2 pb-2 h-24">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary border-t-8 border-secondary pt-1 h-full w-1/5" href="#">
+<span class="material-symbols-outlined scale-125" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-bold text-label-bold uppercase mt-1">Home</span>
+</a>
+<!-- Weather -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 h-full w-1/5 opacity-80 active:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-label-bold uppercase mt-1">Weather</span>
+</a>
+<!-- Voice -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 h-full w-1/5 opacity-80 active:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+<span class="font-label-bold text-label-bold uppercase mt-1">Voice</span>
+</a>
+<!-- Safety -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 h-full w-1/5 opacity-80 active:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-bold text-label-bold uppercase mt-1">Safety</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 h-full w-1/5 opacity-80 active:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-bold text-label-bold uppercase mt-1">More</span>
+</a>
+</nav>
+<!-- JavaScript for micro-interactions -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('click', () => {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(50);
+                }
+            });
+        });
+    </script>
+</body></html>

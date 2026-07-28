@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe Onboarding — Your Farm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-container": "#83d57e",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#261a00",
+                    "on-surface-variant": "#41493d",
+                    "on-background": "#1c1b1b",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#6d5000",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "primary-fixed": "#adf4a0",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#2b6b28",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#92d886",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "outline": "#717a6c",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-fixed": "#002202",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-primary-container": "#8ed382",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "primary-container": "#1a5c1a",
+                    "outline-variant": "#c0c9ba",
+                    "on-tertiary-fixed": "#002204",
+                    "primary-fixed-dim": "#92d886",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#015d16",
+                    "tertiary-fixed": "#a3f69c",
+                    "background": "#fcf9f8",
+                    "primary": "#004307",
+                    "tertiary": "#00430d",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "secondary": "#795900",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "64px",
+                    "touch-target": "48px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 docked full-width">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 transition-transform duration-150 p-2 rounded-full" data-icon="arrow_back">arrow_back</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</span>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 transition-transform duration-150 p-2 rounded-full" data-icon="volume_up">volume_up</button>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-[80px] pb-margin-mobile px-margin-mobile max-w-[800px] mx-auto w-full flex flex-col">
+<!-- Onboarding Progress Indicator -->
+<div class="flex gap-2 mb-8 h-2 w-full">
+<div class="flex-1 bg-primary-container rounded-full"></div>
+<div class="flex-1 bg-secondary-container rounded-full"></div>
+<div class="flex-1 bg-surface-container-highest rounded-full"></div>
+</div>
+<!-- Voice Playback Floating Button (Contextual for Instructions) -->
+<div class="flex justify-end mb-4">
+<button class="w-[56px] h-[56px] rounded-full bg-secondary-container shadow-lg flex items-center justify-center border border-outline-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[32px]" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+<!-- Hero Section / Visual Anchor -->
+<div class="mb-8 rounded-xl overflow-hidden border border-outline-variant aspect-video">
+<img alt="Agricultural Landscape Rwanda" class="w-full h-full object-cover" data-alt="A lush and vibrant Rwandan agricultural hillside during the golden hour, showcasing neatly terraced farms with deep green crops. The morning mist clings to the valley below, creating a serene and productive atmosphere. The lighting is high-contrast with warm sunlight highlighting the textures of the soil and foliage. The overall aesthetic is clean, professional, and full of growth, utilizing a palette of deep greens and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAokO_8se7In8QS4O2SCYfxKlUI0ehqsXSez_2uCXU76X5qD6BNPZ-IY0wKwOUUuQpmV7xXZ8JM5fGE9FAFZwnrPKlLbl25n16gyLxZDQevj8nXiudM4l6R0flx7qUrmit_9LO0qAEzgv9QRXYTEmj1HY7Qt6ycqj8315iItgxkWpWkVI4CoFzOilrPc3QKe_MiCPq-xdNt0MiC8WwfMWYGQzvrQoVv2WE16UjMc6k0HEEGNFrUSnUSFk6D51nrHgm_bWiN1Eqm4Co"/>
+</div>
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Tell us about your farm.</h2>
+<form class="space-y-8">
+<!-- District Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="district">District</label>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-body-lg font-body-lg py-2 px-0 transition-all placeholder:text-surface-dim" id="district" placeholder="e.g., Musanze" type="text"/>
+<span class="absolute right-0 bottom-2 material-symbols-outlined text-on-surface-variant" data-icon="location_on">location_on</span>
+</div>
+</div>
+<!-- Main Crops Field -->
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="crops">Main Crops</label>
+<div class="relative">
+<select class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-body-lg font-body-lg py-2 px-0 transition-all appearance-none" id="crops">
+<option disabled="" selected="" value="">Select your primary crop</option>
+<option value="maize">Maize (Ibigori)</option>
+<option value="beans">Beans (Ibishyimbo)</option>
+<option value="potatoes">Irish Potatoes (Ibirayi)</option>
+<option value="coffee">Coffee (Ikawa)</option>
+<option value="tea">Tea (Icyayi)</option>
+<option value="cassava">Cassava (Imyumbati)</option>
+</select>
+<span class="absolute right-0 bottom-2 material-symbols-outlined text-on-surface-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<!-- Crop Selection Bento Cards (Visual selection for UX enhancement) -->
+<div class="grid grid-cols-2 gap-4 pt-4">
+<button class="p-4 border-2 border-primary bg-surface-container-low rounded-xl flex flex-col items-center gap-2 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="grass" style="font-variation-settings: 'FILL' 1;">grass</span>
+<span class="font-label-bold text-label-bold">Cereals</span>
+</button>
+<button class="p-4 border border-outline-variant bg-surface rounded-xl flex flex-col items-center gap-2 transition-all hover:bg-surface-container-low active:scale-95" type="button">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]" data-icon="nature">nature</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Tree Crops</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Spacer -->
+<div class="mt-auto pt-12 pb-6">
+<button class="w-full bg-primary-container text-on-tertiary font-button-text text-button-text py-4 rounded-xl shadow-md hover:bg-primary transition-colors active:scale-95 flex items-center justify-center gap-2">
+<span>Next Step</span>
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<p class="text-center mt-4 font-label-bold text-label-bold text-on-surface-variant">Step 2 of 3</p>
+</div>
+</main>
+<!-- Bottom Navigation Suppressed per Destination Rule (Onboarding is Linear/Transactional) -->
+<script>
+        // Simple micro-interaction for dropdown selection styling
+        const selectEl = document.getElementById('crops');
+        selectEl.addEventListener('change', () => {
+            selectEl.classList.add('text-primary');
+            selectEl.classList.add('font-bold');
+        });
+
+        // Toggle focus state for bento cards
+        const bentoButtons = document.querySelectorAll('.grid button');
+        bentoButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                bentoButtons.forEach(b => {
+                    b.classList.remove('border-primary', 'bg-surface-container-low');
+                    b.classList.add('border-outline-variant', 'bg-surface');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    icon.classList.remove('text-primary');
+                    icon.classList.add('text-on-surface-variant');
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                btn.classList.add('border-primary', 'bg-surface-container-low');
+                btn.classList.remove('border-outline-variant', 'bg-surface');
+                const activeIcon = btn.querySelector('.material-symbols-outlined');
+                activeIcon.classList.add('text-primary');
+                activeIcon.classList.remove('text-on-surface-variant');
+                activeIcon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

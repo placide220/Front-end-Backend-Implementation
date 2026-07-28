@@ -1,0 +1,342 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #121212;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .pixel-4-frame {
+            width: 370px;
+            height: 760px;
+            background: #1c1b1b;
+            border-radius: 36px;
+            padding: 12px;
+            box-shadow: 0 0 0 2px #3c3c3c, 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #000;
+        }
+
+        .pixel-4-screen {
+            width: 100%;
+            height: 100%;
+            background: #fcf9f8;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pixel-4-top-bar {
+            height: 24px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #000;
+            z-index: 60;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .bento-item-large {
+            grid-column: span 2;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        main {
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-secondary-fixed">
+<div class="pixel-4-frame">
+<div class="pixel-4-screen">
+<!-- Top Status Bar (Mock) -->
+<div class="pixel-4-top-bar">
+<span>9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- Top App Bar -->
+<header class="bg-surface border-b border-outline-variant flex items-center justify-between px-4 h-touch-target relative z-50">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-[20px] font-bold text-primary truncate max-w-[180px]">My Cooperative</h1>
+</div>
+<button aria-label="Voice notifications" class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="custom-scroll px-4 pt-4 pb-24">
+<!-- Cooperative Identity Section -->
+<section class="mb-gutter">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg bg-primary-container flex items-center justify-center overflow-hidden flex-shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Kivu Coffee Growers logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvhlfHXwqdextouVHj1bZQweljJ-S91KAXR1Gc7lkywrHIr3RyukGSYaF1P7tyI0T7rwxuwjsMJmPc7g4ObGLBzUbUc0CKVnFgdn0svV1YF0UJbnxNLn7hkxG_rXh8qeX5UU19d-UerQViAkUli6XlPErHFyVWD1oDtcGwfQOLKPkvJVG0O6w8TDBsjfX7BcbLf1GYO5HJqzBhHy7RrWKw7gkSnUBG0qsk2Bn9r719wXojEXU-kHvbSVwFYw46ywIE1eLlMdCKMlg">
+</div>
+<div class="min-w-0">
+<h2 class="font-headline-md text-[18px] text-primary truncate">Kivu Coffee Growers</h2>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">group</span>
+<p class="font-label-bold text-[12px] text-on-surface-variant">142 Active Members</p>
+</div>
+</div>
+</div>
+<div class="flex -space-x-2 overflow-hidden px-1">
+<img alt="Member" class="inline-block h-9 w-9 rounded-full ring-2 ring-surface object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsQ2vX_CaAvPP2CvgTY4R-G9ESFkK0rrMZyzfu9LVgWdWZksU8Un7YQd0AR2tNUrCzgh99bAc6N6uT_ZH_Z4IGLowW-IirsvO6kvv71TAZC3A-9555r2T5DJFLGo72nOU5B006yOoxo-EyzjLfLLd-1nUZ9EuQ3OftGbaTq4-Ywcyc9cvVFjsmKTb3w_iszm8tzdY9xI-nPeoswOIrl5V7BgGl37lAqkDzhO-nrIIn1_G-5BlZrg8pb9oj-GARCsPwlFsxk6gEb4M">
+<img alt="Member" class="inline-block h-9 w-9 rounded-full ring-2 ring-surface object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZcWu7ZgIlE2iGc6IAsDeYXE7w8uY7YM7NCeZdku_-zfEXFop-csCDFbvaxQBztajC9nganhQKRNgHJR2gNyPI8JmYADQRHUGYOOP0q0QFQGxp0gg0nEHHkJQACGDYz4d2-rbCaQ-OzPseZ9gBXOLefPr4m3K0YoLJSuKWQE1DzH0bMDBD70eKQSSsBOAI6b6RC5RK1nb-DxWLFf0UShU3USatxV6dUo_Bq28GM4fEsJUkK686mT_hv2MbzxjhKwB0-GQGKbHqY9E">
+<img alt="Member" class="inline-block h-9 w-9 rounded-full ring-2 ring-surface object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWmPSK2OZeHemDjNhnDiCuDOGKYraYg45sMwufS-D2fOjmku8oEHzp61sEyujFZih8IMt9YceHfTx4NULRXuxFvtdrDpPfBdkY4sMebWYIQCILys5hbO6CBlviwol88Of_tv_hzu72AJTfCB5pgSeCgPal8rVpK4yTXkQ52JI5LgtPg8_K2e_fejBRHrpAvsjAirDs1MYnuRNUnWOMiodpov_m3zOxUsG2JsT5zrsf9m-RjQEYq6pOfxQ_z3tHRmdnXmv9FxwXJVw">
+<img alt="Member" class="inline-block h-9 w-9 rounded-full ring-2 ring-surface object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS5Kia3OSls5vPMiUySDTr9RUS0ycyHErA5iHRXdqXCJ6FF4oH7YKWGT_jYpdq4PfT9qBKAf9w8fv0ZWB_9P8jOQ6cHPSs8QGHeI6CPzZfMwbyA2Tc7kT475QVtFoFsK0r3yHYzCOFLFKy52Yz6TCBPCZr-obo0ArZNY0wMngWm3L_LNdUKMyjEyT1emteN9krl-ss8a6PKNeO4ygSIFUKgz6mI0SIRx5_fzAm8yHfUtSXKYR9xDUm2XwKAkO1WJEqmTYwZq_Oc8s">
+<div class="flex items-center justify-center h-9 w-9 rounded-full bg-secondary-fixed ring-2 ring-surface shadow-sm">
+<span class="text-on-secondary-fixed font-label-bold text-[11px]">+138</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Navigation Grid -->
+<div class="bento-grid mb-6">
+<!-- Announcements Card -->
+<div class="bento-item-large bg-surface border border-outline-variant rounded-xl p-4 shadow-sm hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[28px]" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<span class="bg-error-container text-on-error-container px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm">2 New</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-primary mb-2">Announcements</h3>
+<p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">Fertilizer distribution scheduled for next Tuesday at the main depot. Please bring your cooperative IDs.</p>
+</div>
+<!-- Meetings Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-4 shadow-sm hover:bg-surface-container-low transition-colors group cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed-dim flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[28px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+</div>
+<h3 class="font-label-bold text-[16px] text-primary mb-1">Meetings</h3>
+<p class="font-body-md text-on-surface-variant text-[13px] leading-tight flex-grow">Annual General Assembly</p>
+<div class="mt-4 pt-3 border-t border-outline-variant/30">
+<p class="text-secondary font-bold text-[12px]">May 12, 10:00 AM</p>
+</div>
+</div>
+<!-- Resources Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-4 shadow-sm hover:bg-surface-container-low transition-colors group cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed-dim flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[28px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<h3 class="font-label-bold text-[16px] text-primary mb-1">Resources</h3>
+<p class="font-body-md text-on-surface-variant text-[13px] leading-tight flex-grow">Seed Stocks &amp; Tools</p>
+<div class="mt-4 pt-3">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Stock level</span>
+<span class="text-[10px] font-bold text-primary">75%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Announcement Button -->
+<div class="mt-2">
+<button class="w-full bg-[#ffbf00] h-[52px] rounded-xl flex items-center justify-center gap-2 text-[#261a00] font-button-text text-[16px] active:opacity-90 transition-opacity border-2 border-transparent shadow-md font-bold">
+<span class="material-symbols-outlined text-[24px]">add_circle</span>
+                    Add Announcement
+                </button>
+</div>
+</main>
+<!-- Voice Playback Floating Utility -->
+<button class="fixed bottom-[84px] right-6 w-14 h-14 bg-surface rounded-full flex items-center justify-center shadow-xl border border-outline-variant z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="absolute bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1 pt-1" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1 pt-1" href="#">
+<span class="material-symbols-outlined text-[24px]">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1 pt-1" href="#">
+<span class="material-symbols-outlined text-[24px]">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex flex-col items-center justify-center text-primary flex-1 border-t-2 border-primary pt-1" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1 pt-1" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<script>
+    document.querySelectorAll('button, a, .group').forEach(el => {
+        el.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            
+            this.style.position = 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+</script>
+</body></html>

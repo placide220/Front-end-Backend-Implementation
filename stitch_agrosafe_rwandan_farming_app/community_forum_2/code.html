@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#795900",
+                        "on-secondary-container": "#6d5000",
+                        "on-surface-variant": "#41493d",
+                        "primary-fixed": "#adf4a0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#ffbf00",
+                        "on-secondary-fixed": "#261a00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c0c9ba",
+                        "surface-variant": "#e5e2e1",
+                        "primary": "#004307",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6b28",
+                        "inverse-surface": "#313030",
+                        "tertiary": "#00430d",
+                        "tertiary-fixed": "#a3f69c",
+                        "surface-container": "#f0edec",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "secondary-fixed": "#ffdfa0",
+                        "primary-container": "#1a5c1a",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "inverse-primary": "#92d886",
+                        "surface": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#002202",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "outline": "#717a6c",
+                        "on-tertiary-container": "#83d57e",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed-variant": "#0e5211",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#fbbc00",
+                        "primary-fixed-dim": "#92d886",
+                        "tertiary-container": "#015d16",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-tertiary-fixed": "#002204",
+                        "on-primary-container": "#8ed382"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "label-bold": ["Atkinson Hyperlegible Next"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        body {
+            background-color: #f3f0ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+        }
+        .iphone-11-frame {
+            width: 414px;
+            height: 896px;
+            background: #fcf9f8;
+            border: 12px solid #1c1b1b;
+            border-radius: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #1c1b1b;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+        }
+        .scroll-container {
+            height: 100%;
+            overflow-y: auto;
+            padding-bottom: 100px;
+            scrollbar-width: none;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .voice-btn {
+            position: fixed;
+            top: 100px;
+            right: 32px;
+            width: 56px;
+            height: 56px;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .fab-new-post {
+            position: absolute;
+            bottom: 84px;
+            right: 20px;
+            z-index: 60;
+            box-shadow: 0 8px 24px rgba(255, 191, 0, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body>
+<div class="iphone-11-frame">
+<div class="iphone-notch"></div>
+<!-- Voice Playback Button (Brand Mandate) -->
+<button class="voice-btn bg-surface border border-outline-variant rounded-full flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<!-- TopAppBar -->
+<nav class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 sticky top-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">arrow_back</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">search</span>
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">notifications</span>
+</div>
+</nav>
+<div class="scroll-container">
+<!-- Community Header & Tab Switcher -->
+<div class="px-margin-mobile py-6 bg-surface">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Community Forum</h2>
+<div class="flex p-1 bg-surface-container rounded-lg gap-1">
+<button class="flex-1 py-2 font-label-bold text-label-bold rounded-lg bg-surface text-primary shadow-sm transition-all" id="tab-all">All Posts</button>
+<button class="flex-1 py-2 font-label-bold text-label-bold rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" id="tab-women">Women Farmers Circle</button>
+</div>
+</div>
+<!-- Feed Section -->
+<div class="px-margin-mobile flex flex-col gap-gutter pb-10">
+<!-- Post Card 1 -->
+<div class="bg-surface rounded-xl border border-outline-variant p-gutter shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-3 mb-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="A close-up portrait of a dignified middle-aged Rwandan woman with warm eyes, wearing traditional colorful patterned headwrap. The background is a soft-focus agricultural landscape in morning light. The image style is professional photography with high clarity, emphasizing natural skin textures and vibrant textile colors in the AgroSafe brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZrrKyiAP11U_AfTsHgG8sKlEc9toBDKv7uRtdXdAG-PwwF0jRRvPy77NurqZ91Scd15S5dmxldAAi5KeLEsPUgIS4b7OLl0POFSzGzWi2EU2_6x1X85a7ukyHernWRbXp5ERRt0zXsPmHXaZ0JehWEPfoHV2KEGUVg4xuRJLVok6LTw1gHldwc5YzrKedD0hZmw37iytuxY-fVxkgA5Kznxv639RLYQDEND2dLrG7PnKzJ3WraJojGe2O5NCANCUB7jh54SkdOHA"/>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Mukamana Béatrice</p>
+<p class="text-[12px] text-on-surface-variant">2 hours ago • Musanze District</p>
+</div>
+<span class="ml-auto material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-2">Sustainable Irrigation for Maize</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Has anyone tried the new solar-powered drip irrigation kits from the cooperative? I'm concerned about the maintenance cost during the dry season.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex gap-4">
+<button class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-label-bold">24</span>
+</button>
+<button class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold">12</span>
+</button>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">bookmark</span>
+</div>
+</div>
+<!-- Post Card 2 (Image Post) -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm active:scale-[0.98] transition-transform">
+<img class="w-full h-48 object-cover" data-alt="A breathtaking wide shot of terraced green hills in rural Rwanda under a bright, high-contrast afternoon sun. Lush rows of coffee plants and potatoes create rhythmic patterns across the landscape. The lighting is crisp and modern, reflecting the empowerment of agricultural technology. The overall mood is vibrant, hopeful, and meticulously clear in the corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv6ncRQX2y9mQl8cyldoJKeCHPPlvGr8nH6rdoGwArulPrLpuGb06POq65OHO04Bzs6GbCWbD1WZwW2g88xzU7JSB8KKf4wU8Kc7Rpz842fEiXyVCgE9RHNbSi-WNHQVVGY3ZUutafLNHsSuQ-ie7pTOig3FBgLgjnS5bygXbGUHQ_bQVbWVDk1aWqsFKJgEm1f72jRWr5BbOsFstvH4BLiQo83_HKaMcs0hsyjXQ0zyl6_QBVK_o8PjJJrY4j6lD276aAeRY3eQ0"/>
+<div class="p-gutter">
+<div class="flex items-center gap-3 mb-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="A professional studio-style portrait of a young male farmer in Rwanda wearing a clean polo shirt, looking confidently at the camera. Soft, balanced lighting creates a modern and reliable feel. The background is a clean, neutral tone typical of a high-end mobile application profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjLE4eSRSSr2UIDRJ_RiwASmObXPjLChV4xXOOTDeiaYddWpsEumStAspAJv12VtG9F9XF30AhxfxVRuRhPlkNjROQAfYX_1jbpGJjGNMXgBiWu0dyUyOxjDRAVuV_Diw_3HM-L7-SNCGdLp8m1m5FVcu-oReXKAV7Wk7ZgmO8wRQxgC1PFSFwhZwk96QRci59l5hfBcM9qhhYwWZEfGyGTfYNORtePC3m_AGSV6xguwLJ52tD-RhxWXtdnF5MIcenOnNAa9M4N6k"/>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Jean-Claude N.</p>
+<p class="text-[12px] text-on-surface-variant">5 hours ago • Eastern Province</p>
+</div>
+</div>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface mb-2">Success with the new Fertilizer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">The yields are looking great this season. Thanks to the community for the advice on timing the application before the heavy rains.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex gap-4">
+<button class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="font-label-bold">56</span>
+</button>
+<button class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold">8</span>
+</button>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">share</span>
+</div>
+</div>
+</div>
+<!-- Post Card 3 (Women's Circle) -->
+<div class="bg-primary-container/10 border-2 border-primary rounded-xl p-gutter shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Women's Circle</span>
+</div>
+<div class="flex items-center gap-3 mb-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="A close-up high-contrast portrait of a smiling Rwandan woman with clear skin and bright eyes. She is wearing a modern green headwrap that matches the AgroSafe primary brand color. The lighting is bright and natural, casting soft shadows that define her facial features. The aesthetic is clean, professional, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVlv0KSgGBJGc0C-zzddXdLL0i2PIYaWef8gnQXvUi_5sOsJtk-yl0_yTFy2IhoDcKRpOM6_eJuNLEjX0hiLzttkZLBsoIxj9157AdhcHygP4HIfJ4QnHxuikd4XjJPAon5Xx0qrlaFfLTED1MlydNsW0fmcBuFnS3aPOnGqFjoKGJJ-Y2PGllGweWShjfjAM3joeJfFruj729q8idLesyzVOu35axpjIRXfOk67k-kX-N1m1ot1uaXVdsu25aLoCG9jruDPZw7z4"/>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Umutoni Grace</p>
+<p class="text-[12px] text-on-surface-variant">Yesterday • Kigali Cooperative</p>
+</div>
+</div>
+<h3 class="font-headline-md text-[18px] leading-tight text-primary mb-2">Micro-loan workshop on Friday</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Hello sisters! We are hosting a specialized workshop on accessing micro-loans for poultry farming equipment. Join us at the community hall at 9 AM.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline">
+<div class="flex gap-4">
+<button class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-bold">102</span>
+</button>
+<button class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold">34</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-4 py-1 rounded-full font-button-text text-[14px]">Join Call</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fab-new-post bg-secondary-container text-on-secondary-fixed flex items-center gap-2 pl-4 pr-6 h-[56px] rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]">edit</span>
+<span class="font-button-text">New Post</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-opacity active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+</div>
+<script>
+        // Simple tab interaction
+        const tabAll = document.getElementById('tab-all');
+        const tabWomen = document.getElementById('tab-women');
+
+        tabAll.addEventListener('click', () => {
+            tabAll.classList.add('bg-surface', 'text-primary', 'shadow-sm');
+            tabAll.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            
+            tabWomen.classList.remove('bg-surface', 'text-primary', 'shadow-sm');
+            tabWomen.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        });
+
+        tabWomen.addEventListener('click', () => {
+            tabWomen.classList.add('bg-surface', 'text-primary', 'shadow-sm');
+            tabWomen.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            
+            tabAll.classList.remove('bg-surface', 'text-primary', 'shadow-sm');
+            tabAll.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        });
+
+        // Click feedback for posts
+        document.querySelectorAll('.scroll-container > div > div').forEach(card => {
+            card.addEventListener('click', () => {
+                // Future expansion: open detail view
+            });
+        });
+    </script>
+</body></html>

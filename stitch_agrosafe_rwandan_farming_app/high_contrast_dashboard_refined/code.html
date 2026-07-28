@@ -1,0 +1,231 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>AgroSafe High Contrast Dashboard - Pixel 4</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Atkinson+Hyperlegible+Next:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+            font-size: 40px;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+        }
+        /* Pixel 4 Frame Mockup */
+        .pixel-4-frame {
+            width: 370px;
+            height: 760px;
+            background: #000000;
+            border-radius: 40px;
+            border: 8px solid #333;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Bezel */
+        .pixel-4-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: #000000;
+            z-index: 60;
+        }
+        /* Bottom Bezel */
+        .pixel-4-frame::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: #000000;
+            z-index: 60;
+        }
+        /* Screen Area */
+        .pixel-4-screen {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            background-color: #000000;
+            margin-top: 32px;
+            margin-bottom: 24px;
+            scrollbar-width: none;
+        }
+        .pixel-4-screen::-webkit-scrollbar { display: none; }
+        
+        .fixed-in-frame {
+            position: absolute !important;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#FFBF00", /* Amber */
+                      "on-background": "#000000",
+                      "surface": "#000000",
+                      "on-surface": "#FFFFFF",
+                      "outline": "#FFBF00",
+                      "inverse-surface": "#000000",
+                      "inverse-primary": "#FFBF00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0px",
+                      "lg": "0px",
+                      "xl": "0px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "touch-target": "56px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "label-bold": ["Atkinson Hyperlegible Next"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "body-md": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                      "body-lg": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                      "label-bold": ["20px", {"lineHeight": "26px", "fontWeight": "800"}],
+                      "button-text": ["22px", {"lineHeight": "28px", "fontWeight": "800"}],
+                      "headline-md": ["32px", {"lineHeight": "38px", "fontWeight": "800"}],
+                      "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-black selection:bg-secondary-container selection:text-black font-body-md">
+<div class="pixel-4-frame">
+<div class="pixel-4-screen flex flex-col bg-black text-white">
+<!-- Top App Bar - Strictly Black/Amber -->
+<header class="bg-black border-b-4 border-secondary-container flex items-center justify-between px-margin-mobile h-[80px] w-full z-50 sticky top-0">
+<div class="flex items-center gap-2">
+<button class="active:scale-95 h-touch-target w-touch-target flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined" style="font-size: 40px;">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary-container">AgroSafe</h1>
+</div>
+<button class="active:scale-95 h-touch-target w-touch-target flex items-center justify-center bg-secondary-container text-black border-4 border-white">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile py-gutter space-y-8 pb-32">
+<!-- Emergency Alert - Max Contrast Amber -->
+<section class="bg-secondary-container p-6 border-4 border-white shadow-none flex items-center justify-between">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-black uppercase tracking-tight">Flood Warning</h2>
+<p class="font-body-lg text-body-lg text-black font-extrabold">Heavy rain in Musanze district.</p>
+</div>
+<span class="material-symbols-outlined text-[56px] text-black">warning</span>
+</section>
+<!-- Large Navigation Buttons -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Weather Button -->
+<button class="flex items-center gap-6 bg-black p-8 border-4 border-secondary-container text-white active:bg-secondary-container active:text-black transition-colors">
+<div class="bg-secondary-container p-3">
+<span class="material-symbols-outlined text-black">cloud</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md text-secondary-container">Weather</span>
+<span class="block font-body-md text-white">Check 5-day forecast</span>
+</div>
+</button>
+<!-- Safety Button -->
+<button class="flex items-center gap-6 bg-black p-8 border-4 border-secondary-container text-white active:bg-secondary-container active:text-black transition-colors">
+<div class="bg-secondary-container p-3">
+<span class="material-symbols-outlined text-black">security</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md text-secondary-container">Safety</span>
+<span class="block font-body-md text-white">Emergency protocols</span>
+</div>
+</button>
+<!-- Community Button -->
+<button class="flex items-center gap-6 bg-black p-8 border-4 border-secondary-container text-white active:bg-secondary-container active:text-black transition-colors">
+<div class="bg-secondary-container p-3">
+<span class="material-symbols-outlined text-black">group</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md text-secondary-container">Community</span>
+<span class="block font-body-md text-white">Local farmer chat</span>
+</div>
+</button>
+</div>
+<!-- Field Status - High Readability Table -->
+<div class="bg-black border-4 border-white p-6 space-y-4">
+<h3 class="font-headline-md text-headline-md text-secondary-container underline decoration-4 underline-offset-8 uppercase">Field Status</h3>
+<div class="flex justify-between items-center py-4 border-b-4 border-secondary-container">
+<span class="font-body-lg text-body-lg text-white">Soil Moisture</span>
+<span class="font-label-bold text-label-bold text-secondary-container bg-black px-2">65% OK</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b-4 border-secondary-container">
+<span class="font-body-lg text-body-lg text-white">Pest Risk</span>
+<span class="font-label-bold text-label-bold text-secondary-container bg-black px-2 uppercase">Low</span>
+</div>
+</div>
+<!-- Visual Content - Grayscale for Contrast -->
+<div class="relative w-full aspect-video border-4 border-secondary-container">
+<img class="w-full h-full object-cover grayscale brightness-125 contrast-[2.0]" data-alt="A professional high-contrast photograph of lush Rwandan terraced farmlands under a bright, dramatic sky. The image emphasizes the bold green and deep brown textures of the volcanic soil and vegetation, captured with extreme clarity to support visual accessibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6-sImd8uzJnvfCQyrZcIxmWPSoKmCkBn8RM7ZVcw8YBMqyU6wbc2Krl27lfZ5w_N_QfkvwtOrulSCBFyMkAlyagAkRF6SKkwL0JyDU3EmfgswHev3sEPX1DdN7syv43-MVzAWY8HM9CcwzSj-EHyphDAU1zHL12S8TZhAGG-7JifSwX9fWOi3Jg9HLlUivLGr2isxflmGlYla15AwGfNyCA6q6d3BX0_ATWvDRXqWEn35riJtrm1kzSnLDkBJC3Nt-zjNORKkmg">
+<div class="absolute bottom-0 left-0 right-0 bg-secondary-container p-4 border-t-4 border-black">
+<p class="text-black font-label-bold text-xl uppercase">Northern Province</p>
+</div>
+</div>
+</main>
+<!-- Fixed Voice Playback Button -->
+<button class="fixed-in-frame bottom-28 right-4 w-20 h-20 bg-secondary-container flex items-center justify-center shadow-none border-4 border-white z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-black text-[48px]">volume_up</span>
+</button>
+<!-- Bottom Navigation Bar - Strict Contrast -->
+<nav class="sticky bottom-0 left-0 w-full flex justify-around items-center h-[88px] bg-black border-t-4 border-secondary-container z-50">
+<a class="flex flex-col items-center justify-center text-secondary-container border-t-8 border-secondary-container h-full w-1/5" href="#">
+<span class="material-symbols-outlined" style="font-size: 32px;">home</span>
+<span class="font-label-bold text-[14px] uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white h-full w-1/5 active:bg-secondary-container active:text-black" href="#">
+<span class="material-symbols-outlined" style="font-size: 32px;">cloud</span>
+<span class="font-label-bold text-[14px] uppercase">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white h-full w-1/5 active:bg-secondary-container active:text-black" href="#">
+<span class="material-symbols-outlined" style="font-size: 32px;">security</span>
+<span class="font-label-bold text-[14px] uppercase">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white h-full w-1/5 active:bg-secondary-container active:text-black" href="#">
+<span class="material-symbols-outlined" style="font-size: 32px;">group</span>
+<span class="font-label-bold text-[14px] uppercase">Comm.</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white h-full w-1/5 active:bg-secondary-container active:text-black" href="#">
+<span class="material-symbols-outlined" style="font-size: 32px;">settings</span>
+<span class="font-label-bold text-[14px] uppercase">Set</span>
+</a>
+</nav>
+</div>
+</div>
+</body></html>

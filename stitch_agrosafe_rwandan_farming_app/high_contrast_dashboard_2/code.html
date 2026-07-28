@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgroSafe High Contrast Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+            font-size: 32px;
+        }
+        .high-contrast-border {
+            border: 2px solid #000000;
+        }
+        .dark .high-contrast-border {
+            border: 2px solid #FFBF00;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #1c1b1b;
+        }
+        /* Hide scrollbars */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#795900",
+                      "on-secondary-container": "#6d5000",
+                      "on-surface-variant": "#41493d",
+                      "primary-fixed": "#adf4a0",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary-container": "#FFBF00",
+                      "on-secondary-fixed": "#261a00",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c0c9ba",
+                      "surface-variant": "#e5e2e1",
+                      "primary": "#004307",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#2b6b28",
+                      "inverse-surface": "#313030",
+                      "tertiary": "#00430d",
+                      "tertiary-fixed": "#a3f69c",
+                      "surface-container": "#f0edec",
+                      "surface-bright": "#fcf9f8",
+                      "on-surface": "#1c1b1b",
+                      "secondary-fixed": "#ffdfa0",
+                      "primary-container": "#1a5c1a",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "inverse-primary": "#92d886",
+                      "surface": "#fcf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "on-primary-fixed": "#002202",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "outline": "#717a6c",
+                      "on-tertiary-container": "#83d57e",
+                      "background": "#fcf9f8",
+                      "on-background": "#1c1b1b",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-tertiary-fixed": "#002204",
+                      "on-primary-container": "#8ed382"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "margin-mobile": "20px",
+                      "gutter": "16px",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "label-bold": ["Atkinson Hyperlegible Next"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "body-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}],
+                      "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                      "label-bold": ["16px", {"lineHeight": "22px", "fontWeight": "800"}],
+                      "button-text": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "headline-md": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-background text-surface selection:bg-secondary-container selection:text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="bg-inverse-surface border-b border-outline flex items-center justify-between px-margin-mobile h-[72px] w-full z-50 sticky top-0">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 h-touch-target w-touch-target flex items-center justify-center bg-inverse-surface text-inverse-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-inverse-primary">AgroSafe</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 h-touch-target w-touch-target flex items-center justify-center bg-secondary-container text-on-background rounded-full border-2 border-surface">
+<span class="material-symbols-outlined" data-weight="fill">volume_up</span>
+</button>
+</header>
+<main class="flex-1 px-margin-mobile py-gutter space-y-6 pb-24">
+<!-- Emergency Alert Section -->
+<section class="bg-secondary-container p-6 rounded-xl border-4 border-surface shadow-xl flex items-center justify-between">
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-background">Flood Warning</h2>
+<p class="font-body-lg text-body-lg text-on-background">Heavy rain in Musanze district.</p>
+</div>
+<span class="material-symbols-outlined text-[48px] text-on-background" data-weight="fill">warning</span>
+</section>
+<!-- Bento Grid for Navigation Buttons -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Weather Button - High Contrast -->
+<button class="flex items-center gap-6 bg-inverse-surface p-8 rounded-xl border-2 border-secondary-container text-surface hover:bg-surface-variant transition-colors group active:opacity-80">
+<div class="bg-secondary-container p-4 rounded-lg">
+<span class="material-symbols-outlined text-on-background">cloud</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md">Weather</span>
+<span class="block font-body-md text-surface-variant">Check 5-day forecast</span>
+</div>
+</button>
+<!-- Safety Button - High Contrast -->
+<button class="flex items-center gap-6 bg-inverse-surface p-8 rounded-xl border-2 border-secondary-container text-surface hover:bg-surface-variant transition-colors group active:opacity-80">
+<div class="bg-secondary-container p-4 rounded-lg">
+<span class="material-symbols-outlined text-on-background">security</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md">Safety</span>
+<span class="block font-body-md text-surface-variant">Emergency protocols</span>
+</div>
+</button>
+<!-- Community Button - High Contrast -->
+<button class="flex items-center gap-6 bg-inverse-surface p-8 rounded-xl border-2 border-secondary-container text-surface hover:bg-surface-variant transition-colors group active:opacity-80">
+<div class="bg-secondary-container p-4 rounded-lg">
+<span class="material-symbols-outlined text-on-background">group</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md">Community</span>
+<span class="block font-body-md text-surface-variant">Local farmer chat</span>
+</div>
+</button>
+<!-- Cooperative Button - High Contrast -->
+<button class="flex items-center gap-6 bg-inverse-surface p-8 rounded-xl border-2 border-secondary-container text-surface hover:bg-surface-variant transition-colors group active:opacity-80">
+<div class="bg-secondary-container p-4 rounded-lg">
+<span class="material-symbols-outlined text-on-background">agriculture</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md">Cooperative</span>
+<span class="block font-body-md text-surface-variant">Manage your group</span>
+</div>
+</button>
+</div>
+<!-- High Visibility Status Card -->
+<div class="bg-inverse-surface border-4 border-surface p-6 rounded-xl space-y-4">
+<h3 class="font-headline-md text-headline-md text-secondary-container underline">Your Field Status</h3>
+<div class="flex justify-between items-center py-2 border-b border-outline">
+<span class="font-body-lg text-body-lg text-surface">Soil Moisture</span>
+<span class="font-label-bold text-label-bold text-secondary-container">65% OK</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline">
+<span class="font-body-lg text-body-lg text-surface">Pest Risk</span>
+<span class="font-label-bold text-label-bold text-secondary-container">LOW</span>
+</div>
+</div>
+<!-- Large Image Area with description -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden border-2 border-outline-variant">
+<img class="w-full h-full object-cover grayscale brightness-125 contrast-150" data-alt="A professional high-contrast photograph of lush Rwandan terraced farmlands under a bright, dramatic sky. The image emphasizes the bold green and deep brown textures of the volcanic soil and vegetation, captured with extreme clarity to support visual accessibility. The lighting is harsh and direct, mimicking high-noon sunlight to demonstrate legibility in extreme outdoor conditions. The overall aesthetic is grounded, authoritative, and empowering for rural agriculture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6-sImd8uzJnvfCQyrZcIxmWPSoKmCkBn8RM7ZVcw8YBMqyU6wbc2Krl27lfZ5w_N_QfkvwtOrulSCBFyMkAlyagAkRF6SKkwL0JyDU3EmfgswHev3sEPX1DdN7syv43-MVzAWY8HM9CcwzSj-EHyphDAU1zHL12S8TZhAGG-7JifSwX9fWOi3Jg9HLlUivLGr2isxflmGlYla15AwGfNyCA6q6d3BX0_ATWvDRXqWEn35riJtrm1kzSnLDkBJC3Nt-zjNORKkmg"/>
+<div class="absolute bottom-0 left-0 right-0 bg-secondary-container p-4">
+<p class="text-on-background font-label-bold">Viewing: Northern Province Cooperatives</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[72px] px-2 bg-inverse-surface border-t-2 border-outline z-50">
+<a class="flex flex-col items-center justify-center text-inverse-primary border-t-4 border-secondary-container pt-1 h-full min-w-[64px]" href="#">
+<span class="material-symbols-outlined" data-weight="fill">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-surface-variant pt-2 h-full min-w-[64px] active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-surface-variant pt-2 h-full min-w-[64px] active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-surface-variant pt-2 h-full min-w-[64px] active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-surface-variant pt-2 h-full min-w-[64px] active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+<!-- Fixed Voice Playback Button (Brand requirement) -->
+<button class="fixed bottom-24 right-4 w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center shadow-2xl border-4 border-on-background z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-background" data-weight="fill">volume_up</span>
+</button>
+<script>
+        // Simple micro-interaction for high contrast focus
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.add('ring-4', 'ring-secondary-container');
+                setTimeout(() => btn.classList.remove('ring-4', 'ring-secondary-container'), 300);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Weather Forecast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface": "#fcf9f8",
+                  "secondary-container": "#ffbf00",
+                  "on-tertiary-container": "#83d57e",
+                  "error-container": "#ffdad6",
+                  "inverse-surface": "#313030",
+                  "on-error-container": "#93000a",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary-fixed": "#261a00",
+                  "on-surface-variant": "#41493d",
+                  "on-background": "#1c1b1b",
+                  "on-surface": "#1c1b1b",
+                  "secondary-fixed-dim": "#fbbc00",
+                  "surface-container-highest": "#e5e2e1",
+                  "on-secondary-container": "#6d5000",
+                  "on-primary-fixed-variant": "#0e5211",
+                  "primary-fixed": "#adf4a0",
+                  "on-primary": "#ffffff",
+                  "surface-bright": "#fcf9f8",
+                  "surface-tint": "#2b6b28",
+                  "surface-variant": "#e5e2e1",
+                  "inverse-primary": "#92d886",
+                  "surface-container": "#f0edec",
+                  "error": "#ba1a1a",
+                  "outline": "#717a6c",
+                  "on-error": "#ffffff",
+                  "surface-container-high": "#ebe7e7",
+                  "on-primary-fixed": "#002202",
+                  "tertiary-fixed-dim": "#88d982",
+                  "on-primary-container": "#8ed382",
+                  "surface-container-low": "#f6f3f2",
+                  "surface-dim": "#dcd9d9",
+                  "primary-container": "#1a5c1a",
+                  "outline-variant": "#c0c9ba",
+                  "on-tertiary-fixed": "#002204",
+                  "primary-fixed-dim": "#92d886",
+                  "surface-container-lowest": "#ffffff",
+                  "inverse-on-surface": "#f3f0ef",
+                  "tertiary-container": "#015d16",
+                  "tertiary-fixed": "#a3f69c",
+                  "background": "#fcf9f8",
+                  "primary": "#004307",
+                  "tertiary": "#00430d",
+                  "on-tertiary-fixed-variant": "#005312",
+                  "secondary": "#795900",
+                  "on-secondary-fixed-variant": "#5c4300",
+                  "on-secondary": "#ffffff",
+                  "secondary-fixed": "#ffdfa0"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "margin-desktop": "64px",
+                  "touch-target": "48px",
+                  "base": "8px",
+                  "margin-mobile": "20px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Atkinson Hyperlegible Next"],
+                  "label-bold": ["Atkinson Hyperlegible Next"],
+                  "headline-md": ["Plus Jakarta Sans"],
+                  "headline-lg": ["Plus Jakarta Sans"],
+                  "body-md": ["Atkinson Hyperlegible Next"],
+                  "button-text": ["Plus Jakarta Sans"],
+                  "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- Voice Playback FAB (Fixed Top Right as per Style Guidance) -->
+<button aria-label="Play Voice Summary" class="fixed top-20 right-4 z-[60] w-[56px] h-[56px] rounded-full bg-secondary-container shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-150 border-2 border-primary-container">
+<span class="material-symbols-outlined text-on-secondary-container text-[32px]" data-icon="volume_up">volume_up</span>
+</button>
+<!-- TopAppBar -->
+<header class="bg-primary-container text-primary-fixed docked full-width top-0 flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2" onclick="history.back()">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-on-primary">Weather</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="volume_up">volume_up</span>
+</div>
+</header>
+<main class="max-w-[800px] mx-auto pt-6 px-margin-mobile md:px-margin-desktop space-y-8">
+<!-- Location Indicator -->
+<section class="flex flex-col items-center justify-center text-center py-4 bg-surface-container rounded-xl border border-outline-variant">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-bold text-label-bold uppercase tracking-wider">Current Location</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Musanze District</h2>
+<p class="font-body-md text-on-surface-variant">Northern Province, Rwanda</p>
+</section>
+<!-- Current Condition Hero Card (Asymmetric Layout) -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-6 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="z-10 text-center md:text-left">
+<p class="font-label-bold text-label-bold opacity-80 mb-1">Today's Weather</p>
+<div class="flex items-baseline gap-2 justify-center md:justify-start">
+<span class="text-[64px] font-bold leading-none">22°</span>
+<span class="text-headline-md font-headline-md opacity-90">C</span>
+</div>
+<p class="font-headline-md font-headline-md">Partly Cloudy</p>
+</div>
+<div class="z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-[96px] text-secondary-container" data-icon="partly_cloudy_day" style="font-variation-settings: 'FILL' 1;">partly_cloudy_day</span>
+<div class="mt-4 flex gap-6 text-center">
+<div>
+<p class="text-[12px] uppercase font-bold opacity-70">Rain</p>
+<p class="font-label-bold">12%</p>
+</div>
+<div>
+<p class="text-[12px] uppercase font-bold opacity-70">Wind</p>
+<p class="font-label-bold">14km/h</p>
+</div>
+<div>
+<p class="text-[12px] uppercase font-bold opacity-70">Humidity</p>
+<p class="font-label-bold">68%</p>
+</div>
+</div>
+</div>
+<!-- Background decoration -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 bg-primary opacity-20 rounded-full blur-3xl"></div>
+</section>
+<!-- 7-Day Forecast (Horizontal Scroll) -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">7-Day Forecast</h3>
+<p class="font-label-bold text-label-bold text-primary">Slide for more</p>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Day 1 (Mon) -->
+<div class="min-w-[120px] bg-white border border-outline-variant p-4 rounded-lg flex flex-col items-center text-center shadow-sm hover:border-primary transition-colors">
+<p class="font-label-bold text-on-surface-variant">Mon</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="sunny" style="font-variation-settings: 'FILL' 1;">sunny</span>
+<p class="font-label-bold text-on-surface">24°/18°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">0mm</p>
+</div>
+<!-- Day 2 (Tue) -->
+<div class="min-w-[120px] bg-white border border-outline-variant p-4 rounded-lg flex flex-col items-center text-center shadow-sm hover:border-primary transition-colors">
+<p class="font-label-bold text-on-surface-variant">Tue</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="partly_cloudy_day">partly_cloudy_day</span>
+<p class="font-label-bold text-on-surface">23°/17°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">2mm</p>
+</div>
+<!-- Day 3 (Wed) -->
+<div class="min-w-[120px] bg-error-container border border-error p-4 rounded-lg flex flex-col items-center text-center shadow-sm">
+<p class="font-label-bold text-on-error-container">Wed</p>
+<span class="material-symbols-outlined my-3 text-error text-[32px]" data-icon="rainy" style="font-variation-settings: 'FILL' 1;">rainy</span>
+<p class="font-label-bold text-on-error-container">19°/15°</p>
+<p class="text-[12px] font-bold text-on-error-container mt-1">18mm</p>
+</div>
+<!-- Day 4 (Thu) -->
+<div class="min-w-[120px] bg-white border-2 border-primary p-4 rounded-lg flex flex-col items-center text-center shadow-sm">
+<p class="font-label-bold text-primary">Thu</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="sunny" style="font-variation-settings: 'FILL' 1;">sunny</span>
+<p class="font-label-bold text-on-surface">25°/18°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">0mm</p>
+</div>
+<!-- Day 5 (Fri) -->
+<div class="min-w-[120px] bg-white border border-outline-variant p-4 rounded-lg flex flex-col items-center text-center shadow-sm">
+<p class="font-label-bold text-on-surface-variant">Fri</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="cloud">cloud</span>
+<p class="font-label-bold text-on-surface">22°/16°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">4mm</p>
+</div>
+<!-- Day 6 (Sat) -->
+<div class="min-w-[120px] bg-white border border-outline-variant p-4 rounded-lg flex flex-col items-center text-center shadow-sm">
+<p class="font-label-bold text-on-surface-variant">Sat</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="partly_cloudy_day">partly_cloudy_day</span>
+<p class="font-label-bold text-on-surface">24°/17°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">1mm</p>
+</div>
+<!-- Day 7 (Sun) -->
+<div class="min-w-[120px] bg-white border border-outline-variant p-4 rounded-lg flex flex-col items-center text-center shadow-sm">
+<p class="font-label-bold text-on-surface-variant">Sun</p>
+<span class="material-symbols-outlined my-3 text-primary text-[32px]" data-icon="sunny" style="font-variation-settings: 'FILL' 1;">sunny</span>
+<p class="font-label-bold text-on-surface">26°/19°</p>
+<p class="text-[12px] text-on-surface-variant mt-1">0mm</p>
+</div>
+</div>
+</section>
+<!-- Planting Recommendation Box (Amber Highlight) -->
+<section class="bg-secondary-container border-2 border-secondary p-6 rounded-xl space-y-4 shadow-md">
+<div class="flex items-center gap-3">
+<div class="bg-secondary text-on-secondary p-2 rounded-full">
+<span class="material-symbols-outlined text-[24px]" data-icon="psychology">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-secondary-container">Planting Recommendation</h3>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-secondary/20">
+<p class="font-headline-md text-primary mb-2">Best day to plant: Thursday</p>
+<p class="font-body-lg text-on-surface">Heavy rain expected Wednesday — wait before planting to prevent seed washout and soil erosion.</p>
+</div>
+<button class="w-full h-touch-target bg-primary-container text-on-primary font-button-text rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+        Add to My Farming Calendar
+      </button>
+</section>
+<!-- Weather Advisory Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-xl border border-outline-variant flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="water_drop">water_drop</span>
+<div>
+<h4 class="font-label-bold text-on-surface">Soil Moisture</h4>
+<p class="text-headline-md font-bold text-primary">Optimum</p>
+<p class="text-[12px] text-on-surface-variant">Last updated 2 hours ago</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-outline-variant flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="air">air</span>
+<div>
+<h4 class="font-label-bold text-on-surface">Wind Speed</h4>
+<p class="text-headline-md font-bold text-primary">Low</p>
+<p class="text-[12px] text-on-surface-variant">Safe for spraying fertilizers</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 hover:bg-surface-container-low w-full transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-[10px] md:text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1 w-full bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="cloud" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span class="font-label-bold text-[10px] md:text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 hover:bg-surface-container-low w-full transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-bold text-[10px] md:text-label-bold">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 hover:bg-surface-container-low w-full transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-bold text-[10px] md:text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2 hover:bg-surface-container-low w-full transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-[10px] md:text-label-bold">Settings</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for voice playback
+    document.querySelector('button[aria-label="Play Voice Summary"]').addEventListener('click', function() {
+      this.classList.toggle('bg-primary');
+      this.classList.toggle('bg-secondary-container');
+      const icon = this.querySelector('.material-symbols-outlined');
+      if (icon.textContent === 'volume_up') {
+        icon.textContent = 'pause';
+      } else {
+        icon.textContent = 'volume_up';
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgroSafe - Misinformation Checker</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface": "#fcf9f8",
+                  "secondary-container": "#ffbf00",
+                  "on-tertiary-container": "#83d57e",
+                  "error-container": "#ffdad6",
+                  "inverse-surface": "#313030",
+                  "on-error-container": "#93000a",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary-fixed": "#261a00",
+                  "on-surface-variant": "#41493d",
+                  "on-background": "#1c1b1b",
+                  "on-surface": "#1c1b1b",
+                  "secondary-fixed-dim": "#fbbc00",
+                  "surface-container-highest": "#e5e2e1",
+                  "on-secondary-container": "#6d5000",
+                  "on-primary-fixed-variant": "#0e5211",
+                  "primary-fixed": "#adf4a0",
+                  "on-primary": "#ffffff",
+                  "surface-bright": "#fcf9f8",
+                  "surface-tint": "#2b6b28",
+                  "surface-variant": "#e5e2e1",
+                  "inverse-primary": "#92d886",
+                  "surface-container": "#f0edec",
+                  "error": "#ba1a1a",
+                  "outline": "#717a6c",
+                  "on-error": "#ffffff",
+                  "surface-container-high": "#ebe7e7",
+                  "on-primary-fixed": "#002202",
+                  "tertiary-fixed-dim": "#88d982",
+                  "on-primary-container": "#8ed382",
+                  "surface-container-low": "#f6f3f2",
+                  "surface-dim": "#dcd9d9",
+                  "primary-container": "#1a5c1a",
+                  "outline-variant": "#c0c9ba",
+                  "on-tertiary-fixed": "#002204",
+                  "primary-fixed-dim": "#92d886",
+                  "surface-container-lowest": "#ffffff",
+                  "inverse-on-surface": "#f3f0ef",
+                  "tertiary-container": "#015d16",
+                  "tertiary-fixed": "#a3f69c",
+                  "background": "#fcf9f8",
+                  "primary": "#004307",
+                  "tertiary": "#00430d",
+                  "on-tertiary-fixed-variant": "#005312",
+                  "secondary": "#795900",
+                  "on-secondary-fixed-variant": "#5c4300",
+                  "on-secondary": "#ffffff",
+                  "secondary-fixed": "#ffdfa0"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "margin-desktop": "64px",
+                  "touch-target": "48px",
+                  "base": "8px",
+                  "margin-mobile": "20px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Atkinson Hyperlegible Next"],
+                  "label-bold": ["Atkinson Hyperlegible Next"],
+                  "headline-md": ["Plus Jakarta Sans"],
+                  "headline-lg": ["Plus Jakarta Sans"],
+                  "body-md": ["Atkinson Hyperlegible Next"],
+                  "button-text": ["Plus Jakarta Sans"],
+                  "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c0c9ba;
+      border-radius: 10px;
+    }
+    
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .pixel-4-frame {
+      width: 370px;
+      height: 760px;
+      background: #1a1a1a;
+      border-radius: 36px;
+      position: relative;
+      padding: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 4px solid #333;
+    }
+
+    .pixel-4-screen {
+      width: 100%;
+      height: 100%;
+      background: #fcf9f8;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      height: 24px;
+      width: 100%;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #000;
+      z-index: 60;
+    }
+
+    .screen-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 80px;
+      scrollbar-width: none;
+    }
+    .screen-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fixed-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      background: #fcf9f8;
+      border-bottom: 1px solid #e5e2e1;
+    }
+
+    .fixed-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="font-body-md">
+<div class="pixel-4-frame">
+<div class="pixel-4-screen">
+<!-- Status Bar Simulator -->
+<div class="status-bar">
+<span>9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed-header flex items-center justify-between px-4 h-14">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-[20px] font-bold text-primary truncate max-w-[180px]">Check Farming Advice</h1>
+</div>
+<div class="flex items-center">
+<button aria-label="Voice Playback" class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-fixed shadow-sm flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="screen-content px-4 pt-4">
+<!-- Hero/Intro -->
+<section class="mb-6">
+<p class="font-body-md text-on-surface-variant mb-6 text-sm">
+          Verify techniques heard in the community against scientific research to ensure safety and yield.
+        </p>
+<!-- Input Section: Main Action Focus -->
+<div class="space-y-4">
+<div class="bg-surface-container-lowest border-2 border-outline-variant rounded-xl focus-within:border-primary-container transition-all p-1 shadow-sm">
+<label class="block font-label-bold text-[12px] text-primary px-3 pt-2 uppercase tracking-wide" for="adviceInput">Describe the Advice</label>
+<textarea class="w-full p-3 bg-transparent border-0 focus:ring-0 font-body-md text-sm resize-none h-32" id="adviceInput" placeholder="Ex: 'I heard spraying salt water kills weeds instantly...'"></textarea>
+</div>
+<button class="w-full h-14 bg-primary-container text-on-primary font-button-text text-button-text rounded-xl flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.98] transition-all shadow-md" onclick="checkAdvice()">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="text-lg">Check Now</span>
+</button>
+</div>
+</section>
+<!-- Results Display -->
+<section class="hidden animate-in fade-in slide-in-from-bottom-6 duration-500 space-y-4 pb-8" id="resultContainer">
+<div class="flex items-center gap-2">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<span class="text-[10px] font-label-bold text-outline uppercase tracking-widest">Verification Result</span>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</div>
+<!-- Result Card: More Impactful Visuals -->
+<div class="p-5 rounded-2xl border-l-[6px] shadow-sm flex flex-col gap-3 transition-all" id="statusCard">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" id="statusIconBg">
+<span class="material-symbols-outlined text-[32px] fill-[1]" id="statusIcon"></span>
+</div>
+<div>
+<h2 class="font-headline-md text-[20px] font-bold leading-tight" id="statusTitle"></h2>
+<p class="font-body-md text-xs font-semibold" id="statusDescription"></p>
+</div>
+</div>
+</div>
+<!-- Explanation & Source -->
+<div class="bg-surface-container-low p-5 rounded-2xl border border-outline-variant">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[18px]">science</span>
+<h3 class="font-label-bold text-[12px] text-primary uppercase tracking-wider">Expert Analysis</h3>
+</div>
+<p class="font-body-md text-[14px] text-on-surface mb-5 leading-relaxed" id="detailedExplanation"></p>
+<div class="pt-4 border-t border-outline-variant/30">
+<span class="text-[10px] font-label-bold text-on-surface-variant uppercase block mb-2">Scientific Reference:</span>
+<a class="inline-flex items-center gap-2 text-primary-container font-button-text text-sm underline decoration-2 underline-offset-4 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]" data-icon="open_in_new">open_in_new</span>
+              National Agricultural Board Reports
+            </a>
+</div>
+</div>
+<!-- Visual Evidence Grid -->
+<div class="grid grid-cols-2 gap-3 h-[180px]">
+<div class="relative rounded-2xl overflow-hidden shadow-sm">
+<img alt="Farming practice" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0q119ZqNFHdFyU9PHhEogCmLVr7sXfr8pnsBEd89KTOTarYRwtv_PsDF-1EKMlbC8xSLBM6FY3OwTwpV4j6P2uFNnCKMc9QbRJcP7AoZn8TDyAXnv9hoGQQdFvgztxWdJP8nBb-2rWV2KaQpxOMV1gG1AWhTlMbHm1DuvH99fxLbv9dXkipMDVmPSSnhGm0GJI_4dKaNku3LioTQs8g1KLFoxt1UjWN3vCb2lz34aPT3q75aZ3GKnYsLoHg3VdgBzVk_T5LmWMuI">
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<p class="absolute bottom-3 left-3 text-white text-[10px] font-label-bold">Field Observation</p>
+</div>
+<div class="grid grid-rows-2 gap-3">
+<div class="relative rounded-2xl overflow-hidden shadow-sm">
+<img alt="Expert validation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEki1_xqWevJyglA_B3aJb02Mhkdi9C8ViQLnjZGVOKNQlnVDubpxBZW8cqCQz5JluMdGD-sDtKZ-fFrSLJgZmX1Zca-QrA-S7eSUe_FTIK2urxryzksFWtSm1ziqoanSbNOB-bMCOOXjw9a_c6LnSkNAAF_pewz_yMhOfOk4oHeidxNjtMaX9EOahio7pQAoCW_r4o2TY56KKZ_E28B8pELL4C6H0Qy-dtVuO2HMSNTZ0XtLq1oAfiAiiFlM3uLh0AsbqAx8I0G0">
+</div>
+<div class="bg-primary text-on-primary rounded-2xl flex items-center justify-center p-3 text-center shadow-sm">
+<p class="font-label-bold text-[10px] leading-tight">Ministry Certified Methodology</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed-footer flex justify-around items-center h-16 bg-surface border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="home">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary border-t-[3px] border-primary flex-1 h-full pt-1" href="#">
+<span class="material-symbols-outlined text-[24px] fill-[1]" data-icon="security">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="group">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant flex-1" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<script>
+    function checkAdvice() {
+      const input = document.getElementById('adviceInput').value.toLowerCase();
+      const resultContainer = document.getElementById('resultContainer');
+      const statusCard = document.getElementById('statusCard');
+      const statusIconBg = document.getElementById('statusIconBg');
+      const statusIcon = document.getElementById('statusIcon');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDescription = document.getElementById('statusDescription');
+      const detailedExplanation = document.getElementById('detailedExplanation');
+
+      if (!input.trim()) return;
+
+      resultContainer.classList.remove('hidden');
+      
+      const container = document.querySelector('.screen-content');
+      setTimeout(() => {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 100);
+
+      // Logic for status display with impactful visuals
+      if (input.includes('salt') || input.includes('bleach') || input.includes('soap')) {
+        // DANGEROUS
+        statusCard.className = "p-5 rounded-2xl border-l-[6px] border-error bg-error-container/20 shadow-md flex flex-col gap-3 transition-all";
+        statusIconBg.className = "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-error text-on-error";
+        statusIcon.innerText = "report";
+        statusTitle.innerText = "High Risk Advice";
+        statusTitle.className = "font-headline-md text-[20px] font-bold leading-tight text-error";
+        statusDescription.innerText = "Warning: Likely to cause permanent crop or soil damage.";
+        statusDescription.className = "font-body-md text-xs font-semibold text-on-error-container";
+        detailedExplanation.innerText = "Applying caustic substances like salt or bleach destroys the delicate soil microbiome. This leads to soil salinization, which inhibits nutrient uptake and can render land barren for several seasons.";
+      } else if (input.includes('magic') || input.includes('fast') || input.includes('instant') || input.includes('super')) {
+        // UNVERIFIED
+        statusCard.className = "p-5 rounded-2xl border-l-[6px] border-secondary bg-secondary-container/20 shadow-md flex flex-col gap-3 transition-all";
+        statusIconBg.className = "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-secondary text-on-secondary";
+        statusIcon.innerText = "pending";
+        statusTitle.innerText = "Unverified Claim";
+        statusTitle.className = "font-headline-md text-[20px] font-bold leading-tight text-secondary";
+        statusDescription.innerText = "Caution: No scientific data exists to support this method.";
+        statusDescription.className = "font-body-md text-xs font-semibold text-on-secondary-container";
+        detailedExplanation.innerText = "Agricultural experts have found no evidence that 'super-fast' growth claims are viable without specific nutrient protocols. We recommend cross-referencing with local agricultural extension officers before implementation.";
+      } else {
+        // SAFE
+        statusCard.className = "p-5 rounded-2xl border-l-[6px] border-primary bg-primary-container/10 shadow-md flex flex-col gap-3 transition-all";
+        statusIconBg.className = "w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 bg-primary text-on-primary";
+        statusIcon.innerText = "verified_user";
+        statusTitle.innerText = "Verified Safe";
+        statusTitle.className = "font-headline-md text-[20px] font-bold leading-tight text-primary";
+        statusDescription.innerText = "Endorsed: Aligns with national farming safety standards.";
+        statusDescription.className = "font-body-md text-xs font-semibold text-on-primary-container";
+        detailedExplanation.innerText = "This advice follows Integrated Pest Management (IPM) guidelines. It promotes sustainable productivity and maintains the ecological balance of your farmland without hazardous runoff.";
+      }
+    }
+  </script>
+</body></html>

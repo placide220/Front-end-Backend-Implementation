@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Ask an Expert</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-fixed-variant": "#0e5211"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 10px; }
+        .iphone-frame {
+            width: 375px;
+            height: 812px;
+            border: 12px solid #1c1b1b;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            background: #fcf9f8;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #1c1b1b;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 100;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-dim flex items-center justify-center min-h-screen p-4">
+<!-- iPhone 11 Frame Container -->
+<div class="iphone-frame flex flex-col">
+<div class="iphone-notch"></div>
+<!-- Shared Component: TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline pt-6">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">arrow_back</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">volume_up</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto custom-scrollbar bg-surface pb-32">
+<!-- Live Sessions Hero -->
+<section class="px-margin-mobile pt-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Live Now</h2>
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+</div>
+<!-- Bento-style Live Card -->
+<div class="relative w-full rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low mb-6">
+<div class="h-48 w-full bg-surface-container-highest relative">
+<img alt="Live Session Expert" class="w-full h-full object-cover" data-alt="A professional Rwandan agricultural expert with a warm smile, wearing a clean laboratory coat and standing in a modern greenhouse filled with vibrant green tomato plants. The lighting is bright and natural, emphasizing a light-mode aesthetic with high clarity and professional trust. Soft sunlight filters through the glass, highlighting the lush textures of the agricultural environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBemdeyDE1wFzmX0JkvE35LrW7zjeIBg-Cw9Vc0pG343WHmRgprAwYP5CyjyIp6kdMN-KU7Z5i0rTtx_1XGMd6xXjeXNSMmpNDo9Pa4RWmPD1V_U3OXj_D8yvv48KcKECL8dynCjllnznqZMjNJN4ZljKnLmE8qhxbQkshVybQ-4aWeTDrTo0-f2oHPCSy72pIesskmev5SNjc0d6mEtOe9YNKOs0nxEqKFuo5Sjdn597Y5-0vbw5PtXlrdTKbDCrO6H4q4YC7kUG4"/>
+<div class="absolute top-4 left-4 bg-error text-on-error px-3 py-1 rounded-full text-label-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+                            LIVE
+                        </div>
+<div class="absolute bottom-4 left-4 right-4">
+<div class="bg-black/60 backdrop-blur-md p-3 rounded-lg text-white">
+<p class="text-label-bold text-amber-400">Dr. Emmanuel Nkurunziza</p>
+<p class="font-headline-md text-sm leading-tight">Optimizing Soil pH for Coffee Plantations</p>
+</div>
+</div>
+</div>
+<div class="p-4 flex items-center justify-between gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-dim"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface flex items-center justify-center bg-primary-container text-on-primary-container text-[10px] font-bold">142+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 h-touch-target rounded-full font-button-text text-button-text hover:bg-primary-container transition-all active:scale-95">
+                            Join Session
+                        </button>
+</div>
+</div>
+<!-- Upcoming Horizontal Scroller -->
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Upcoming Experts</h2>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+<div class="min-w-[200px] bg-surface border border-outline-variant p-4 rounded-xl">
+<p class="text-secondary font-label-bold text-xs uppercase tracking-wider mb-1">Today • 14:00</p>
+<h3 class="font-bold text-on-surface text-body-md mb-3">Pest Control in Maize</h3>
+<button class="w-full border-2 border-primary text-primary py-2 rounded-lg font-button-text text-sm active:bg-primary/10 transition-colors">Remind Me</button>
+</div>
+<div class="min-w-[200px] bg-surface border border-outline-variant p-4 rounded-xl opacity-75">
+<p class="text-secondary font-label-bold text-xs uppercase tracking-wider mb-1">Tomorrow • 10:00</p>
+<h3 class="font-bold text-on-surface text-body-md mb-3">Irrigation Subsidies</h3>
+<button class="w-full border-2 border-outline text-on-surface-variant py-2 rounded-lg font-button-text text-sm">Remind Me</button>
+</div>
+</div>
+</section>
+<!-- Recorded Library -->
+<section class="px-margin-mobile mt-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recorded Library</h2>
+<button class="text-primary font-label-bold flex items-center">See all <span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Library Item 1 -->
+<div class="flex gap-4 p-3 bg-surface-container-low rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-24 h-24 rounded-lg bg-surface-dim overflow-hidden relative flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="Close-up of healthy organic kale leaves in a Rwandan community garden under bright morning sunlight. The image style is vibrant and high-contrast, showcasing deep greens and golden light rays, reflecting a reliable and modern agricultural growth aesthetic suitable for educational content." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzRoXI6lJcWNdeNB-9NkaJjKSvVoqnU3KoYSd0ex1h7SB4QWIJ-0tkfFxSDqGFRba8WluQzqq7JRH3Sr1vj-OFt4HHwRn0G6GI0Qodg8-gOL-ZfpZRzy-HCNCFVR6H1rg5c7QEeRtEtlueO6oOsiNxL1Fwm0vT8ZmM9UvSQy8QY7UyJy16vCMlM955bkJg9ADHUb_xPV1Rnvo006sxvNgej0HsPD1rChYrk41frQnr2yGZd_3TwHV8A3YI2tG4wx0CDFJoufUbnEE"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-bold text-on-surface text-body-md leading-tight mb-1">Post-Harvest Handling Tips</h4>
+<p class="text-on-surface-variant text-sm mb-2">Eng. Alice Mutoni</p>
+<div class="flex items-center gap-3 text-on-surface-variant text-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 15:20</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 1.2k</span>
+</div>
+</div>
+</div>
+<!-- Library Item 2 -->
+<div class="flex gap-4 p-3 bg-surface-container-low rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-24 h-24 rounded-lg bg-surface-dim overflow-hidden relative flex-shrink-0">
+<img alt="Video Thumbnail" class="w-full h-full object-cover" data-alt="A detailed macro photograph of rich, dark volcanic soil being held in the hands of a farmer in Rwanda. The lighting is warm and golden-hour styled, focusing on the texture and moisture of the earth. The aesthetic is grounded and reliable, emphasizing the importance of soil health and traditional yet modern farming practices." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVuNzqe0mN4GRxB_xeglyAOXPMcgRBOQLDFGnSpaF_G5h-uLpo-Fcu1fV1t0HGpZ6Wf5HGJYzffU5sB7xynWeHeKGK8aik60KM3JvSl3R4AvciV61DQioco12SmlswgVYImgkMwDTGarU3bhozGLtHvbnqgKUIVbZ4RwC7dXi8EuZ_K_JN59TadGiaYfi__l7q9KeEhh2V-F0gROmiiE_In4ImTeU3o6ecV9lCkgbcYFdoJHpWYrrEsgN319wVKwdrrzg-0lPBXl0"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-bold text-on-surface text-body-md leading-tight mb-1">Organic Fertilizer Prep</h4>
+<p class="text-on-surface-variant text-sm mb-2">John Karangwa</p>
+<div class="flex items-center gap-3 text-on-surface-variant text-xs">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 08:45</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 850</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button: Ask a Question -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-[375px] px-margin-mobile z-50">
+<button class="w-full h-touch-target bg-primary-container text-on-primary-container rounded-full font-button-text flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-95 border-2 border-primary">
+<span class="material-symbols-outlined">chat_bubble</span>
+                Ask a Question
+            </button>
+</div>
+<!-- Shared Component: BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 cursor-pointer transition-colors hover:bg-surface-container-low">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 cursor-pointer transition-colors hover:bg-surface-container-low">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 cursor-pointer transition-colors hover:bg-surface-container-low">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 cursor-pointer transition-colors hover:bg-surface-container-low">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</div>
+</nav>
+<!-- Voice Playback Button (Global Anchor) -->
+<div class="absolute top-20 right-4 z-[60]">
+<button class="w-14 h-14 bg-surface rounded-full flex items-center justify-center shadow-md border border-outline-variant hover:bg-surface-container-high active:scale-90 transition-all" id="voiceBtn">
+<span class="material-symbols-outlined text-primary-container text-3xl">volume_up</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple Interaction for Voice Playback
+        const voiceBtn = document.getElementById('voiceBtn');
+        let isPlaying = false;
+
+        voiceBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            const icon = voiceBtn.querySelector('.material-symbols-outlined');
+            if (isPlaying) {
+                icon.innerText = 'pause_circle';
+                voiceBtn.classList.add('animate-pulse', 'border-secondary-container');
+                // Simulate audio effect
+            } else {
+                icon.innerText = 'volume_up';
+                voiceBtn.classList.remove('animate-pulse', 'border-secondary-container');
+            }
+        });
+
+        // Simple button active state simulation
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => btn.classList.add('opacity-80'));
+            btn.addEventListener('touchend', () => btn.classList.remove('opacity-80'));
+        });
+    </script>
+</body></html>

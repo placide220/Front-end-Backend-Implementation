@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#795900",
+                        "on-secondary-container": "#6d5000",
+                        "on-surface-variant": "#41493d",
+                        "primary-fixed": "#adf4a0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#ffbf00",
+                        "on-secondary-fixed": "#261a00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c0c9ba",
+                        "surface-variant": "#e5e2e1",
+                        "primary": "#004307",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6b28",
+                        "inverse-surface": "#313030",
+                        "tertiary": "#00430d",
+                        "tertiary-fixed": "#a3f69c",
+                        "surface-container": "#f0edec",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "secondary-fixed": "#ffdfa0",
+                        "primary-container": "#1a5c1a",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "inverse-primary": "#92d886",
+                        "surface": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#002202",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "outline": "#717a6c",
+                        "on-tertiary-container": "#83d57e",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed-variant": "#0e5211",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#fbbc00",
+                        "primary-fixed-dim": "#92d886",
+                        "tertiary-container": "#015d16",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-tertiary-fixed": "#002204",
+                        "on-primary-container": "#8ed382"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "label-bold": ["Atkinson Hyperlegible Next"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center p-0 md:p-8">
+<!-- iPhone 11 Pro Frame Mockup for Desktop -->
+<div class="relative w-full max-w-[414px] h-[896px] bg-surface rounded-[60px] shadow-2xl overflow-hidden border-[8px] border-on-surface flex flex-col">
+<!-- Voice Playback Button (Fixed Top Right as per Guidance) -->
+<button aria-label="Listen to page" class="fixed top-24 right-8 z-[60] w-[56px] h-[56px] bg-secondary-container text-on-secondary-fixed rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[32px]">volume_up</span>
+</button>
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto hide-scrollbar pb-24">
+<!-- Hero Banner -->
+<section class="relative w-full h-48 flex items-end overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A group of Rwandan women farmers smiling and working together in a vibrant green hilly landscape. The lighting is warm and golden, reflecting a sunrise over the terraced fields. The aesthetic is clean and modern with a focus on community empowerment and growth, utilizing a palette of soft forest greens and sun-drenched ambers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtvzOldaMr9OmRCte_eftUDBfg5Jd737HXF55Md_QZSGMfG3HiprCcLSpPiAzlNL-hTIrTZGDqoOFUJMGULOIm3YDCvn3-ySO1apqd5O4IxwhG3a6wb-tkLMYALuZvvPk7luDombf_o4K0EWAx7yJfRoP5Rn7XCX7HPpBYGPi45lDHwx0nofVzupgQXPe1-xLUdmQe6q4ArDQpzv7IQ_yDdrRa-pAPNKLChCPv5yesHkS4wevINiP2p5r8cHx-BIkSLlc7RjaB0aQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="relative p-margin-mobile w-full">
+<h2 class="font-headline-md text-headline-md text-on-primary mb-1">Women Farmers Circle</h2>
+<p class="font-body-md text-body-md text-on-primary/90">A safe space for women farmers...</p>
+</div>
+</section>
+<!-- Quick Action Stats -->
+<section class="p-margin-mobile grid grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex flex-col items-center">
+<span class="text-headline-md font-bold text-primary">1.2k</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Sisters</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-4 rounded-xl flex flex-col items-center">
+<span class="text-headline-md font-bold text-secondary">42</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Active Topics</span>
+</div>
+</section>
+<!-- Feed Section -->
+<section class="px-margin-mobile flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Circle Feed</h3>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-button-text text-button-text flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span> Post
+                    </button>
+</div>
+<!-- Post Card 1 -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">person</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Umuhoza Marie</p>
+<p class="text-[12px] text-on-surface-variant">2 hours ago • Eastern Province</p>
+</div>
+</div>
+<div class="px-4 pb-3">
+<p class="font-body-md text-body-md text-on-surface">
+                            Successfully harvested my first batch of organic tomatoes today! The community tips on natural pest control really worked.
+                        </p>
+</div>
+<img class="w-full h-48 object-cover" data-alt="Close up of fresh red tomatoes in a rustic woven basket held by a woman in traditional Rwandan attire. The lighting is sharp and high-contrast, typical of direct outdoor sunlight. The background shows blurred green agricultural fields, maintaining a high-quality professional photography look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLtffa59u8kBXKt1bX4qcxn-eQA0mg9pFzTPMBcIbo0oQ894kmG7asUnJfyhtz-glK4nJuHEQ_7PXTn0_Nl3SQ82qOfYT23DwsdyY_BBemOG6_ky-q5lKbWVc_uxD34eWqOPD2xvHyuBib4WOzMKT-VIcJqMnBB4RxDWDMIL97jo-F8pmQuNwMu973PeWNeUnNjhGSpWESH8VTLoAv4qfSQF3kXprpu_w8FFo19_EM--oXgk6vUxra91qBpps__MdF2ltbVhghLWc"/>
+<div class="p-3 border-t border-outline-variant flex items-center justify-around">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-bold text-label-bold">24</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-bold text-label-bold">8</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</article>
+<!-- Post Card 2 (Text Only) -->
+<article class="bg-surface border-l-4 border-secondary bg-surface-container-low p-5 rounded-xl">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">group</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Musanze Cooperative</p>
+<p class="text-[12px] text-on-surface-variant">Announcement</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-bold mb-2">Upcoming Training: Financial Literacy for Women</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                        Join us next Tuesday for a workshop on managing farm credit and savings groups. All members are welcome!
+                    </p>
+<button class="w-full bg-secondary-container text-on-secondary-fixed py-3 rounded-lg font-button-text text-button-text font-bold active:opacity-80">
+                        Interested
+                    </button>
+</article>
+<!-- Post Card 3 -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden mb-4">
+<div class="p-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary">
+<span class="material-symbols-outlined">psychiatry</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Jeanine K.</p>
+<p class="text-[12px] text-on-surface-variant">5 hours ago</p>
+</div>
+</div>
+<div class="px-4 pb-4">
+<p class="font-body-md text-body-md text-on-surface italic">
+                            "When one woman succeeds, we all rise. Keep pushing, sisters!"
+                        </p>
+</div>
+<div class="p-3 border-t border-outline-variant flex items-center justify-around">
+<button class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-bold text-label-bold">56</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-bold text-label-bold">12</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (The Shell) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2" href="#">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<!-- Community is Active -->
+<a class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant pt-2" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+<!-- Dynamic Micro-Interaction Script -->
+<script>
+            document.querySelectorAll('button, a').forEach(el => {
+                el.addEventListener('click', () => {
+                    // Feedback effect
+                    el.classList.add('scale-95');
+                    setTimeout(() => el.classList.remove('scale-95'), 150);
+                });
+            });
+
+            // Smooth scroll shadow for header
+            const main = document.querySelector('main');
+            const header = document.querySelector('header');
+            main.addEventListener('scroll', () => {
+                if (main.scrollTop > 10) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+        </script>
+</div>
+</body></html>

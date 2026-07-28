@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Language Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voice-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.05); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-container">
+<!-- iPhone 11 Frame Wrapper (Simulated for this UI output) -->
+<main class="relative mx-auto min-h-screen max-w-[414px] bg-white overflow-hidden shadow-2xl flex flex-col">
+<!-- Top Bar Shell (Suppressed Nav, but TopAppBar for Brand/Voice) -->
+<header class="flex items-center justify-between px-margin-mobile h-touch-target w-full z-50 bg-surface border-b border-outline-variant">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</h1>
+<!-- Voice Playback Button (Brand Identity Specific) -->
+<button aria-label="Listen to instructions" class="voice-pulse flex items-center justify-center w-[48px] h-[48px] rounded-full bg-secondary-container text-on-secondary shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+</header>
+<!-- Onboarding Progress -->
+<div class="px-margin-mobile mt-gutter flex gap-2">
+<div class="h-2 flex-1 rounded-full bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-full bg-surface-container-high"></div>
+<div class="h-2 flex-1 rounded-full bg-surface-container-high"></div>
+</div>
+<!-- Main Content Canvas -->
+<section class="flex-1 flex flex-col px-margin-mobile pt-10 pb-8">
+<div class="mb-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Choose your language.</h2>
+<p class="font-body-md text-on-surface-variant">Hitamo ururimi ushaka gukoresha.</p>
+</div>
+<div class="space-y-gutter flex-1">
+<!-- Language Card: Kinyarwanda -->
+<button class="group relative w-full flex items-center p-6 bg-surface-container-low border-2 border-outline-variant rounded-xl hover:bg-surface-container transition-all active:scale-[0.98]" id="btn-kin" onclick="selectLanguage('kin')">
+<div class="w-16 h-12 rounded overflow-hidden flex-shrink-0 shadow-sm mr-6">
+<img alt="Flag of Rwanda" class="w-full h-full object-cover" data-alt="A high-resolution photograph of the Rwandan national flag, featuring its distinct horizontal bands of blue, yellow, and green, with a golden sun in the top right corner. The lighting is bright and even, reflecting the professional and reliable aesthetic of the AgroSafe brand. The flag is presented in a clean, digital format, emphasizing national identity within a modern agricultural context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_badcg23jE9yNjd20hr0alRVnSkxiNMTB_b0_1HUYQqNls3f1aXEevfCVu8iO3NKj0IIXOJkpP8UwnAOQHTpn4G4waaTdtB02ph2AvKXjQjhc3GAInpnL8kx56rqGGoDw1HAf4acDMXIe4ZlVlThpyA-zu-7CCaGx-FJXL6NcH7M7CPXA3TsSvYgLw99hTHxO6n5gIhXOQQ19hnx-PEMypOTBmG7H7kwX_3JkuCXYTQzMGNSfJyPK2Ssa54zA4Q4bKRKyyr0eFFQ"/>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md text-on-surface">Kinyarwanda</span>
+<span class="block font-body-md text-on-surface-variant">Ururimi rw'Ikinyarwanda</span>
+</div>
+<div class="ml-auto opacity-0 group-[.selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+<!-- Language Card: English -->
+<button class="group relative w-full flex items-center p-6 bg-surface-container-low border-2 border-outline-variant rounded-xl hover:bg-surface-container transition-all active:scale-[0.98]" id="btn-en" onclick="selectLanguage('en')">
+<div class="w-16 h-12 rounded overflow-hidden flex-shrink-0 shadow-sm mr-6">
+<img alt="Flag of the United Kingdom" class="w-full h-full object-cover" data-alt="A crisp, high-contrast digital representation of the Union Jack flag. The deep blues and vibrant reds are rendered in a clean, modern style consistent with the corporate high-legibility design system. The lighting is uniform, ensuring the colors pop against the minimalist white background of the language selection screen. The image conveys a sense of global accessibility and clear communication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA8EdwBMiKHkoiubYM6BzoZkG5PhZaQkyVpk_585XCkLsOHGOWHMSAk1rmSNfpEIy2z1cr5KXnnXaVdBgEeZK96PZ4PGJywfJaiyLF81vUozdlwCItUCEncHCYff9SGLp8FKNo_bR8IeVByD6ot3jaHMieooVU5Jvt4p97YF04SgfaWS74MPSEu7CYBvwOOPeAWP8k_wiVdEUPQkKVdK9lNh2gMcKDGWPQmGGWAUTRGuy0o9I8enf7hHAnj_bya_z-71aXbKtWh1E"/>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-headline-md text-on-surface">English</span>
+<span class="block font-body-md text-on-surface-variant">Global Standard</span>
+</div>
+<div class="ml-auto opacity-0 group-[.selected]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+</div>
+<!-- Bottom Action & Caption -->
+<div class="mt-auto pt-8">
+<p class="text-center font-body-md text-on-surface-variant mb-6">
+                    You can change this later in settings.
+                </p>
+<button class="w-full h-[56px] bg-primary text-on-primary font-button-text text-button-text rounded-full shadow-lg active:opacity-90 transition-opacity">
+                    Continue
+                </button>
+</div>
+</section>
+<!-- Decorative background texture (subtle) -->
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-primary-fixed opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+</main>
+<script>
+        function selectLanguage(lang) {
+            const kinBtn = document.getElementById('btn-kin');
+            const enBtn = document.getElementById('btn-en');
+            
+            // Clear current selections
+            kinBtn.classList.remove('selected', 'border-primary', 'bg-primary-fixed/20');
+            enBtn.classList.remove('selected', 'border-primary', 'bg-primary-fixed/20');
+            kinBtn.classList.add('border-outline-variant');
+            enBtn.classList.add('border-outline-variant');
+            
+            // Set new selection
+            const active = lang === 'kin' ? kinBtn : enBtn;
+            active.classList.add('selected', 'border-primary', 'bg-primary-fixed/20');
+            active.classList.remove('border-outline-variant');
+
+            // Haptic feedback simulation
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(10);
+            }
+        }
+    </script>
+</body></html>

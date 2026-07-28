@@ -1,0 +1,251 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgroSafe - Onboarding Step 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .toggle-checkbox:checked + .toggle-slot {
+            background-color: #1a5c1a;
+        }
+        .toggle-checkbox:checked + .toggle-slot .toggle-dot {
+            transform: translateX(20px);
+        }
+        .safe-area-top { padding-top: env(safe-area-inset-top); }
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        
+        body {
+          min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-on-surface font-body-md text-body-md antialiased min-h-screen flex items-center justify-center p-4">
+<!-- Pixel 4 Frame Simulator -->
+<div class="relative w-[370px] h-[760px] bg-surface overflow-hidden shadow-2xl border-[12px] border-[#1c1b1b] rounded-[48px] flex flex-col">
+<!-- Top Bezel (Pixel 4 Style) -->
+<div class="h-10 w-full bg-[#1c1b1b] flex justify-center items-center relative">
+<!-- Sensor/Camera cluster simulation -->
+<div class="flex gap-4 items-center">
+<div class="w-2 h-2 rounded-full bg-gray-800"></div>
+<div class="w-12 h-1 bg-gray-800 rounded-full"></div>
+<div class="w-2 h-2 rounded-full bg-gray-800"></div>
+</div>
+</div>
+<!-- Screen Content Container -->
+<div class="flex-1 flex flex-col relative overflow-y-auto">
+<!-- Status Bar -->
+<div class="h-7 w-full flex justify-between items-center px-6 pt-1 z-50">
+<span class="text-[12px] font-bold">9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="px-margin-mobile pt-4 flex gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-primary-container"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary-container"></div>
+<div class="h-1.5 flex-1 rounded-full bg-secondary-container"></div>
+</div>
+<!-- Voice Playback Button -->
+<button aria-label="Listen to page content" class="fixed top-28 right-8 w-10 h-10 rounded-full bg-surface shadow-md border border-outline-variant flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<main class="flex-1 px-margin-mobile pt-10 flex flex-col">
+<!-- Header -->
+<header class="mb-8">
+<p class="font-label-bold text-label-bold text-on-surface-variant mb-1">Step 3 of 3</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">
+                    How would you like to use the app?
+                </h2>
+</header>
+<!-- Image/Visual Anchor -->
+<div class="w-full h-32 rounded-xl overflow-hidden mb-8 border border-outline-variant">
+<img alt="Empowered farming" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ_-JDOOuC6n0L_etE_o3yGyJoea6NGdPOhdeJvhBVgyrGz3jlXkxVfiZ77tWC6XdbJVTx2zhzeiUWkWRZjpnKSbKsqUACSGJyYKTqGLReVafsjUzsKlKkMt-z07q_t49QNJaDbz3g3xhjX8OiDRVsZDCFAl3p-ybdKmKV3aIg4KzGPx-EewKpmz1o33v0dUZgAFC25qrrqCkfCMHADpA7HeGKtlNT8vTjurHqc6H2DtE6TbXDmDYZMY9TjX4x3yY0lT76gz_bAJY">
+</div>
+<!-- Toggle Options -->
+<div class="space-y-3">
+<!-- Voice Guidance -->
+<label class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl border border-outline-variant cursor-pointer active:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">record_voice_over</span>
+<div>
+<span class="font-label-bold text-[14px] block">Voice Guidance</span>
+<span class="text-[12px] text-on-surface-variant">Hear instructions out loud</span>
+</div>
+</div>
+<div class="relative inline-block w-10 h-5">
+<input class="toggle-checkbox sr-only" id="voiceToggle" type="checkbox">
+<div class="toggle-slot block bg-outline-variant w-10 h-5 rounded-full transition-colors">
+<div class="toggle-dot absolute left-1 top-1 bg-white w-3 h-3 rounded-full transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- Large Text -->
+<label class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl border border-outline-variant cursor-pointer active:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">text_fields</span>
+<div>
+<span class="font-label-bold text-[14px] block">Large Text</span>
+<span class="text-[12px] text-on-surface-variant">Bigger words for better reading</span>
+</div>
+</div>
+<div class="relative inline-block w-10 h-5">
+<input class="toggle-checkbox sr-only" id="textToggle" type="checkbox">
+<div class="toggle-slot block bg-outline-variant w-10 h-5 rounded-full transition-colors">
+<div class="toggle-dot absolute left-1 top-1 bg-white w-3 h-3 rounded-full transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- High Contrast -->
+<label class="flex items-center justify-between p-3.5 bg-surface-container-low rounded-xl border border-outline-variant cursor-pointer active:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]">contrast</span>
+<div>
+<span class="font-label-bold text-[14px] block">High Contrast</span>
+<span class="text-[12px] text-on-surface-variant">Sharper colors for sunlight</span>
+</div>
+</div>
+<div class="relative inline-block w-10 h-5">
+<input class="toggle-checkbox sr-only" id="contrastToggle" type="checkbox">
+<div class="toggle-slot block bg-outline-variant w-10 h-5 rounded-full transition-colors">
+<div class="toggle-dot absolute left-1 top-1 bg-white w-3 h-3 rounded-full transition-transform"></div>
+</div>
+</div>
+</label>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="px-margin-mobile pb-10 pt-4">
+<button class="w-full h-12 bg-primary-container text-on-primary font-button-text text-button-text rounded-lg shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="handleFinish()">
+<span>Finish Setup</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+</footer>
+</div>
+<!-- Bottom Navigation Bar (Pixel Style) -->
+<div class="h-8 w-full bg-[#1c1b1b] flex justify-center items-center">
+<div class="w-24 h-1.5 bg-gray-700 rounded-full"></div>
+</div>
+</div>
+<script>
+    // Simple Interaction logic
+    function handleFinish() {
+        const btn = event.currentTarget;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Setting up...';
+        btn.classList.add('opacity-80');
+        
+        setTimeout(() => {
+            btn.innerHTML = 'Complete!';
+            btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+            alert('Welcome to AgroSafe! Your personalized profile is ready.');
+        }, 1500);
+    }
+
+    // Visual feedback for toggles
+    document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            const card = this.closest('label');
+            if(this.checked) {
+                card.classList.add('border-primary', 'bg-primary-fixed');
+            } else {
+                card.classList.remove('border-primary', 'bg-primary-fixed');
+            }
+        });
+    });
+</script>
+</body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe — Crop Advisory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface": "#fcf9f8",
+                "secondary-container": "#ffbf00",
+                "on-tertiary-container": "#83d57e",
+                "error-container": "#ffdad6",
+                "inverse-surface": "#313030",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#261a00",
+                "on-surface-variant": "#41493d",
+                "on-background": "#1c1b1b",
+                "on-surface": "#1c1b1b",
+                "secondary-fixed-dim": "#fbbc00",
+                "surface-container-highest": "#e5e2e1",
+                "on-secondary-container": "#6d5000",
+                "on-primary-fixed-variant": "#0e5211",
+                "primary-fixed": "#adf4a0",
+                "on-primary": "#ffffff",
+                "surface-bright": "#fcf9f8",
+                "surface-tint": "#2b6b28",
+                "surface-variant": "#e5e2e1",
+                "inverse-primary": "#92d886",
+                "surface-container": "#f0edec",
+                "error": "#ba1a1a",
+                "outline": "#717a6c",
+                "on-error": "#ffffff",
+                "surface-container-high": "#ebe7e7",
+                "on-primary-fixed": "#002202",
+                "tertiary-fixed-dim": "#88d982",
+                "on-primary-container": "#8ed382",
+                "surface-container-low": "#f6f3f2",
+                "surface-dim": "#dcd9d9",
+                "primary-container": "#1a5c1a",
+                "outline-variant": "#c0c9ba",
+                "on-tertiary-fixed": "#002204",
+                "primary-fixed-dim": "#92d886",
+                "surface-container-lowest": "#ffffff",
+                "inverse-on-surface": "#f3f0ef",
+                "tertiary-container": "#015d16",
+                "tertiary-fixed": "#a3f69c",
+                "background": "#fcf9f8",
+                "primary": "#004307",
+                "tertiary": "#00430d",
+                "on-tertiary-fixed-variant": "#005312",
+                "secondary": "#795900",
+                "on-secondary-fixed-variant": "#5c4300",
+                "on-secondary": "#ffffff",
+                "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "16px",
+                "margin-desktop": "64px",
+                "touch-target": "48px",
+                "base": "8px",
+                "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "label-bold": ["Atkinson Hyperlegible Next"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "button-text": ["Plus Jakarta Sans"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .voice-ripple {
+            animation: ripple 2s infinite;
+        }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 fixed top-0 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary dark:text-inverse-primary">Crop Advisory</h1>
+</div>
+<div class="relative flex items-center">
+<button class="relative z-10 w-touch-target h-touch-target bg-primary-container text-on-tertiary-container rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform" id="voicePlayback">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<div class="absolute inset-0 bg-primary-container rounded-full voice-ripple"></div>
+</div>
+</header>
+<main class="pt-20 pb-24 max-w-[800px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Welcome Section -->
+<section class="mb-8">
+<p class="font-label-bold text-label-bold text-secondary mb-1">YOUR FARM STATUS</p>
+<h2 class="font-headline-md text-headline-md mb-2">Recommended Actions</h2>
+<p class="font-body-md text-on-surface-variant">Based on the heavy rains forecast for Northern Province over the next 48 hours.</p>
+</section>
+<!-- Crop Cards Grid -->
+<div class="bento-grid mb-10">
+<!-- Beans - Wait -->
+<div class="col-span-2 md:col-span-1 group cursor-pointer bg-surface-container-low border border-outline-variant p-gutter rounded-xl hover:border-primary transition-all active:scale-98" onclick="openAdvisory('Beans')">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-surface rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-[32px] text-primary" data-icon="grass">grass</span>
+</div>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-label-bold font-label-bold rounded-full">Wait</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Beans</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Soil saturation level is high. Planting now increases risk of seed rot.</p>
+<div class="flex items-center text-primary font-button-text">
+                    View Advice <span class="material-symbols-outlined ml-1 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Maize - Safe -->
+<div class="col-span-2 md:col-span-1 group cursor-pointer bg-surface-container-low border border-outline-variant p-gutter rounded-xl hover:border-primary transition-all active:scale-98" onclick="openAdvisory('Maize')">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-surface rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-[32px] text-primary" data-icon="potted_plant">potted_plant</span>
+</div>
+<span class="px-3 py-1 bg-on-tertiary-container text-on-tertiary text-label-bold font-label-bold rounded-full">Safe</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Maize</h3>
+<p class="font-body-md text-on-surface-variant mb-4">Ideal temperature and soil moisture. Continue with scheduled fertilization.</p>
+<div class="flex items-center text-primary font-button-text">
+                    View Advice <span class="material-symbols-outlined ml-1 text-[18px]" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Potatoes - At Risk -->
+<div class="col-span-2 md:col-span-1 group cursor-pointer bg-error-container border border-error p-gutter rounded-xl hover:shadow-lg transition-all active:scale-98" onclick="openAdvisory('Potatoes')">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-white rounded-lg border border-error">
+<span class="material-symbols-outlined text-[32px] text-error" data-icon="agriculture">agriculture</span>
+</div>
+<span class="px-3 py-1 bg-error text-on-error text-label-bold font-label-bold rounded-full">At Risk</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Potatoes</h3>
+<p class="font-body-md text-on-error-container mb-4">Risk of blight due to humidity. Immediate fungicide application recommended.</p>
+<div class="flex items-center text-error font-button-text">
+                    Critical Steps <span class="material-symbols-outlined ml-1 text-[18px]" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+</div>
+<!-- Detail Modal (Hidden by default) -->
+<div class="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm hidden flex items-end md:items-center justify-center" id="advisoryModal">
+<div class="bg-surface w-full max-w-[600px] h-[751px] md:h-auto rounded-t-3xl md:rounded-3xl overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-300">
+<div class="relative h-48 w-full">
+<img class="w-full h-full object-cover" data-alt="A lush Rwandan hillside with terraced agriculture fields showing vibrant green crops under a soft morning mist. The lighting is natural and atmospheric, emphasizing the fertile volcanic soil and the organized structure of local farming cooperatives. The style is crisp and detailed, evoking a sense of growth and environmental stewardship." id="modalHeroImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq7z_GjtrpU9Jv23TcgeEkC3RUTxYUBs1YYhpM0z4k7V_WCO29w0oQg6h-9RDTi_U1lVcCEyc48vo3aHBX-sXzRwgEiWHdiW5CamzFK-TgwIaTqORyGtHqt10EkCl0c3l1nuPfGm-XlHaZV-_r8TVxrU2SpDP2D8Qy16aI_Q__hKQ3Fy00hSKPd3bL8dSFPkVQezKdYH5bSdJAiQVhuUXFg6JtWlRvjLfeNCkKNQEb5NB7_O3SwWb-bvHHLtv3U0XHTts5jWjERf4"/>
+<button class="absolute top-4 right-4 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md" onclick="closeAdvisory()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="absolute bottom-0 left-0 p-gutter bg-gradient-to-t from-black/80 to-transparent w-full">
+<h2 class="font-headline-lg text-headline-lg text-white" id="modalTitle">Crop Advice</h2>
+</div>
+</div>
+<div class="p-gutter overflow-y-auto max-h-[calc(85vh-12rem)]">
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold">1</div>
+<div>
+<h4 class="font-label-bold text-label-bold mb-1">Soil Assessment</h4>
+<p class="font-body-md text-on-surface-variant">Check drainage channels around the field perimeter. If water is pooling, deepen trenches by at least 10cm before the next rain.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold">2</div>
+<div>
+<h4 class="font-label-bold text-label-bold mb-1">Protective Measures</h4>
+<p class="font-body-md text-on-surface-variant">Apply protective mulch if planting has already occurred. Use dried banana leaves or locally sourced straw to prevent soil erosion from heavy runoff.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold">3</div>
+<div>
+<h4 class="font-label-bold text-label-bold mb-1">Monitoring</h4>
+<p class="font-body-md text-on-surface-variant">Check for signs of leaf yellowing 24 hours after rain stops. Early intervention with organic fertilizer may be needed to replace leached nutrients.</p>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-button-text rounded-xl active:scale-[0.98] transition-all">
+                            Mark as Read
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1" href="#">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+<script>
+        function openAdvisory(crop) {
+            const modal = document.getElementById('advisoryModal');
+            const title = document.getElementById('modalTitle');
+            const img = document.getElementById('modalHeroImage');
+            
+            title.innerText = crop + " Advisory";
+            
+            // Contextual Image switching for demo
+            if(crop === 'Beans') {
+                img.src = "https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?q=80&w=1000&auto=format&fit=crop";
+            } else if(crop === 'Maize') {
+                img.src = "https://images.unsplash.com/photo-1551009175-15bdf9dcb580?q=80&w=1000&auto=format&fit=crop";
+            } else {
+                img.src = "https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?q=80&w=1000&auto=format&fit=crop";
+            }
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdvisory() {
+            const modal = document.getElementById('advisoryModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Voice playback interaction
+        const voiceBtn = document.getElementById('voicePlayback');
+        voiceBtn.addEventListener('click', () => {
+            const icon = voiceBtn.querySelector('.material-symbols-outlined');
+            if (icon.innerText === 'volume_up') {
+                icon.innerText = 'pause';
+                voiceBtn.classList.add('bg-secondary-container');
+            } else {
+                icon.innerText = 'volume_up';
+                voiceBtn.classList.remove('bg-secondary-container');
+            }
+        });
+    </script>
+</body></html>

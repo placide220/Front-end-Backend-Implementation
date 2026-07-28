@@ -1,0 +1,262 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgroSafe - Language Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voice-pulse {
+            animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 191, 0, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(255, 191, 0, 0); }
+        }
+        
+        /* Pixel 4 Frame Styles */
+        .pixel-4-frame {
+            width: 375px;
+            height: 812px;
+            background: #1a1a1a;
+            border-radius: 44px;
+            padding: 10px;
+            box-shadow: 0 0 0 4px #2a2a2a, 0 20px 50px rgba(0,0,0,0.4);
+            position: relative;
+            margin: 40px auto;
+        }
+        .pixel-4-screen {
+            width: 100%;
+            height: 100%;
+            background: #fcf9f8;
+            border-radius: 36px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pixel-top-bezel {
+            height: 44px;
+            background: #1a1a1a;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .pixel-camera {
+            width: 10px;
+            height: 10px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: inset 0 0 2px black;
+        }
+        .pixel-speaker {
+            width: 45px;
+            height: 3px;
+            background: #2a2a2a;
+            border-radius: 2px;
+        }
+        .selected-card {
+            border-color: #004307 !important;
+            background-color: #f2f7f1 !important;
+            box-shadow: 0 4px 12px rgba(0, 67, 7, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-zinc-200 min-h-screen flex items-center justify-center font-body-md antialiased selection:bg-secondary-container">
+<!-- Pixel 4 Device Frame -->
+<div class="pixel-4-frame">
+<!-- Top Bezel (Hardware look) -->
+<div class="pixel-top-bezel">
+<div class="pixel-camera"></div>
+<div class="pixel-speaker"></div>
+</div>
+<!-- Software Screen Content -->
+<div class="pixel-4-screen">
+<!-- Simulated Status Bar Space -->
+<div class="h-11 w-full bg-surface"></div>
+<!-- Header Content -->
+<header class="flex items-center justify-between px-margin-mobile h-[64px] w-full z-50 bg-surface">
+<h1 class="font-headline-lg-mobile text-[28px] font-bold text-primary tracking-tight">AgroSafe</h1>
+<button aria-label="Listen to instructions" class="voice-pulse flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container shadow-md active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[24px]" data-icon="volume_up">volume_up</span>
+</button>
+</header>
+<!-- Onboarding Progress -->
+<div class="px-margin-mobile mt-2 flex gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-secondary-container"></div>
+<div class="h-1.5 flex-1 rounded-full bg-surface-container-highest"></div>
+<div class="h-1.5 flex-1 rounded-full bg-surface-container-highest"></div>
+</div>
+<!-- Main Content Canvas -->
+<section class="flex-1 flex flex-col px-margin-mobile pt-8 pb-8">
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile text-[24px] leading-[1.2] text-on-surface mb-2">Choose your language.</h2>
+<p class="font-body-md text-[17px] text-on-surface-variant leading-relaxed">Hitamo ururimi ushaka gukoresha.</p>
+</div>
+<div class="space-y-4 flex-1">
+<!-- Language Card: Kinyarwanda -->
+<button class="group relative w-full flex items-center p-5 bg-white border border-outline-variant rounded-2xl hover:border-primary/50 transition-all active:scale-[0.98] shadow-sm" id="btn-kin" onclick="selectLanguage('kin')">
+<div class="w-14 h-10 rounded-md overflow-hidden flex-shrink-0 shadow-sm mr-4 border border-outline-variant/30">
+<img alt="Flag of Rwanda" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3avZ7mIGda1gYLV6P9WdJYvylEPEqV6z0CAYgi4kjQcv_IohZ4DAS5D4a1NIC8spHNEvvUzzZoPQ8aW3a-OAzos_GV29byf53v7jNfj8hsDz44yChtdHyKxSRFDJli6Qu-NrhhOg6A7IXy8OowesaEQ1spuNASoAzQeOOIH7nLfkgqEhG1YY0FPQhqb6zgsvxhDDxCqNGjKtH8nSgOL4gcAOPXxpITjr8-a7MFOfEV7BPbKFY-4jQoPN8lB9rZmrnRlESIbp1sLU">
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[19px] text-on-surface mb-0.5">Kinyarwanda</span>
+<span class="block text-[13px] font-medium text-on-surface-variant uppercase tracking-wider">Ururimi Nyarwanda</span>
+</div>
+<div class="ml-auto opacity-0 group-[.selected-card]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+<!-- Language Card: English -->
+<button class="group relative w-full flex items-center p-5 bg-white border border-outline-variant rounded-2xl hover:border-primary/50 transition-all active:scale-[0.98] shadow-sm" id="btn-en" onclick="selectLanguage('en')">
+<div class="w-14 h-10 rounded-md overflow-hidden flex-shrink-0 shadow-sm mr-4 border border-outline-variant/30">
+<img alt="Flag of the United Kingdom" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7JgfEblgap6u2C8Xqn9fPfuHD5ZzdkLtPagSTSxOEU4HgG3TGEw_Aq-kcLQU-cabEBI-OBvUtrU6d-2KkNchydGD8kRyYYxWoHcLHmV3V2m4Fhk6GDFr2M1-xI51Sc4zUZS_bgK8gs5Y1khvnb3NsfNTFFaz_pc0Txg67ylxUoLIJl7RQkxeR-t_aVTPU1XmGb862HX2E7HgJijua3Bsy1H0JqiuhQcLFOFcKVyo2wBwYYNL6mg-3oMfqwS4eJBBmrB0dNQ2bSaA">
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[19px] text-on-surface mb-0.5">English</span>
+<span class="block text-[13px] font-medium text-on-surface-variant uppercase tracking-wider">Global Standard</span>
+</div>
+<div class="ml-auto opacity-0 group-[.selected-card]:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+</div>
+<!-- Bottom Action & Caption -->
+<div class="mt-auto pt-6">
+<p class="text-center text-[15px] text-on-surface-variant mb-6 font-medium">
+                    You can change this later in settings.
+                </p>
+<button class="w-full h-[58px] bg-primary text-on-primary font-button-text text-[18px] rounded-full shadow-lg hover:bg-opacity-95 active:scale-[0.99] transition-all">
+                    Continue
+                </button>
+</div>
+</section>
+<!-- Navigation Bar Simulation -->
+<div class="h-8 w-full flex items-center justify-center">
+<div class="w-32 h-1.5 bg-on-surface/10 rounded-full"></div>
+</div>
+<!-- Decorative background subtle glow -->
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-primary-fixed opacity-[0.03] rounded-full blur-3xl pointer-events-none"></div>
+</div>
+</div>
+<script>
+    function selectLanguage(lang) {
+        const kinBtn = document.getElementById('btn-kin');
+        const enBtn = document.getElementById('btn-en');
+        
+        // Remove selection from both
+        kinBtn.classList.remove('selected-card');
+        enBtn.classList.remove('selected-card');
+        
+        // Add selection to the chosen one
+        const active = lang === 'kin' ? kinBtn : enBtn;
+        active.classList.add('selected-card');
+
+        // Haptic feedback simulation
+        if (window.navigator.vibrate) {
+            window.navigator.vibrate(8);
+        }
+    }
+
+    // Default selection
+    window.onload = () => selectLanguage('kin');
+</script>
+</body></html>

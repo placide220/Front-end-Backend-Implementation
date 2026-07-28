@@ -1,0 +1,239 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgroSafe Onboarding - Step 2</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+            -webkit-font-smoothing: antialiased;
+        }
+        .onboarding-canvas {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .voice-playback-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top AppBar (From Shared Components JSON Mapping) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 fixed top-0 left-0">
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">arrow_back</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+<div class="flex items-center gap-2 active:scale-95 transition-transform duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">volume_up</span>
+</div>
+</header>
+<!-- Voice Playback Contextual FAB -->
+<button class="voice-playback-btn bg-surface border border-outline-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<main class="onboarding-canvas pt-[64px] pb-[80px]">
+<!-- Progress Bar (Design System Requirement) -->
+<div class="px-margin-mobile mt-base flex gap-2">
+<div class="h-2 flex-1 rounded-full bg-primary-container"></div>
+<div class="h-2 flex-1 rounded-full bg-secondary-container"></div>
+<div class="h-2 flex-1 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="px-margin-mobile mt-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Tell us about your farm.</h2>
+<p class="text-on-surface-variant font-body-md mb-8">Providing these details helps AgroSafe deliver accurate weather and safety alerts for your specific location.</p>
+<!-- Hero/Context Image -->
+<div class="w-full aspect-[16/9] mb-8 overflow-hidden rounded-xl border border-outline-variant">
+<img alt="Agricultural Landscape" class="w-full h-full object-cover" data-alt="A lush and vibrant Rwandan agricultural landscape under bright, midday sunlight, featuring terraced hillsides and diverse crops. The scene is captured in a high-contrast, modern photographic style that emphasizes the rich greens of the vegetation and the earthy tones of the soil. The sky is clear blue with soft, white ambient lighting, creating an atmosphere of growth and reliability consistent with a high-end corporate modern design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiGZ0UhU0YQHuYzlr0QgE-UJkCnnuqOOlndwWe4RZEzWlqes0BCQaBKWlYFtJWG2Da0sbpgD3Z7jYS_b0fRF6s4L9HjJJjXi0JTxCPHktTzXB5gcCUzR20bDTCYT46OIpjDIwMgQFNcBCuIzbmraO-xWHpZXZ_Qo20UrlmQhlTT9P31IWDGUPcrJV_fKVVh31T192Griy9bcNiggLB-sUKhJv28keg10fOcoRYI8Qu-BVXZDHmOhFOzn0XJx36Xjzz5Z2I2ukhgFQ">
+</div>
+<!-- Onboarding Form -->
+<form class="space-y-gutter">
+<!-- District Input -->
+<div class="group">
+<label class="block text-label-bold text-on-surface-variant mb-1" for="district">District</label>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 px-0 py-3 transition-all font-body-lg text-on-surface placeholder:text-outline" id="district" name="district" placeholder="Enter your district" type="text">
+<span class="absolute right-0 top-3 material-symbols-outlined text-outline">location_on</span>
+</div>
+</div>
+<!-- Main Crops Dropdown -->
+<div class="group">
+<label class="block text-label-bold text-on-surface-variant mb-1" for="crops">Main Crops</label>
+<div class="relative">
+<select class="w-full bg-transparent border-0 border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 px-0 py-3 appearance-none transition-all font-body-lg text-on-surface" id="crops" name="crops">
+<option disabled="" selected="" value="">Select your primary crop</option>
+<option value="coffee">Coffee</option>
+<option value="tea">Tea</option>
+<option value="maize">Maize</option>
+<option value="beans">Beans</option>
+<option value="potatoes">Irish Potatoes</option>
+<option value="cassava">Cassava</option>
+</select>
+<span class="absolute right-0 top-3 material-symbols-outlined text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Bento-style Card Info -->
+<div class="mt-8 p-base bg-surface-container-low border border-outline-variant rounded-xl flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Data Privacy</p>
+<p class="text-label-bold font-normal text-on-surface-variant text-[12px]">Your location and crop data are used solely for localized alert accuracy within the AgroSafe network.</p>
+</div>
+</div>
+</form>
+</div>
+<!-- Sticky Bottom CTA Section -->
+<div class="mt-auto px-margin-mobile py-gutter bg-surface/80 backdrop-blur-md border-t border-outline-variant sticky bottom-0">
+<button class="w-full h-touch-target bg-primary-container text-on-primary font-button-text rounded-full flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-lg" onclick="window.location.reload()">
+                Next
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center mt-3 text-label-bold text-on-surface-variant">Step 2 of 3</p>
+</div>
+</main>
+<!-- Navigation Shell (Suppressed due to "Transactional/Onboarding" status) -->
+<!-- But keeping structural integrity for reference -->
+<script>
+        // Micro-interaction for form focus
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.previousElementSibling.classList.remove('text-on-surface-variant');
+                input.parentElement.previousElementSibling.classList.add('text-primary-container');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.previousElementSibling.classList.remove('text-primary-container');
+                input.parentElement.previousElementSibling.classList.add('text-on-surface-variant');
+            });
+        });
+
+        // Atmospheric interaction: subtle hover on the voice button
+        const voiceBtn = document.querySelector('.voice-playback-btn');
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.classList.add('animate-pulse');
+            setTimeout(() => voiceBtn.classList.remove('animate-pulse'), 1000);
+        });
+    </script>
+</body></html>

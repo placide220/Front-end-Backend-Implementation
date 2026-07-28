@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe — Language Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voice-btn-active {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(26, 92, 26, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(26, 92, 26, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(26, 92, 26, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-container": "#83d57e",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#261a00",
+                    "on-surface-variant": "#41493d",
+                    "on-background": "#1c1b1b",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#6d5000",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "primary-fixed": "#adf4a0",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#2b6b28",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#92d886",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "outline": "#717a6c",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-fixed": "#002202",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-primary-container": "#8ed382",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "primary-container": "#1a5c1a",
+                    "outline-variant": "#c0c9ba",
+                    "on-tertiary-fixed": "#002204",
+                    "primary-fixed-dim": "#92d886",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#015d16",
+                    "tertiary-fixed": "#a3f69c",
+                    "background": "#fcf9f8",
+                    "primary": "#004307",
+                    "tertiary": "#00430d",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "secondary": "#795900",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "64px",
+                    "touch-target": "48px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 left-0">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+</div>
+<button class="w-[56px] h-[56px] bg-primary-container text-on-tertiary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform voice-btn-active mt-8 -mr-2 border-4 border-surface" id="voice-trigger">
+<span class="material-symbols-outlined text-[32px]">volume_up</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-24 pb-12 px-margin-mobile flex flex-col items-center justify-center max-w-[800px] mx-auto w-full">
+<!-- Onboarding Progress Bar -->
+<div class="w-full flex gap-2 mb-12">
+<div class="h-2 flex-grow bg-primary rounded-full"></div>
+<div class="h-2 flex-grow bg-secondary-container rounded-full"></div>
+<div class="h-2 flex-grow bg-surface-container-highest rounded-full"></div>
+<div class="h-2 flex-grow bg-surface-container-highest rounded-full"></div>
+</div>
+<section class="w-full text-center mb-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-4">Choose your language.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Hitamo ururimi wifuza gukoresha muri AgroSafe.</p>
+</section>
+<!-- Language Grid -->
+<div class="grid grid-cols-2 gap-gutter w-full mb-8">
+<!-- Kinyarwanda Selection -->
+<button class="language-card group relative flex flex-col items-center justify-center p-8 bg-surface border-2 border-outline-variant rounded-xl hover:border-primary-container hover:bg-surface-container-low transition-all duration-300 min-h-[180px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectLanguage('rw')">
+<div class="w-16 h-12 mb-4 overflow-hidden rounded shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-resolution close-up of the national flag of Rwanda, showing its vibrant sky blue, yellow, and green horizontal bands with a golden sun in the top right corner. The lighting is bright and outdoor, reflecting a sense of national pride and growth. The overall style is clean and sharp, consistent with a professional government service or high-utility agricultural application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLkLcuGe2Za60ynfy6wDAUwwmKOWXQ0FuBRaFB02oQ5V1yK-sm5hswcMyw9WVmPN8iA-WNbci4lDfHPfg-FikzXzbml8kjD5xYfI8kKhRhIeYJaSkoHUCAhNQ7XGkOtmc0wyF7AkybsEjz3OrWNxZaLwA1SqItyTdmvcyCLtVtBeDiAffKQnHEsjo3rkN7OvkQJJvFpPsPd1jaM07GOrdfCAeGpB_v0RRE7wvFzzdbsj2JHbDFze39UahXclRsPCd9qRI4-sN6dgw"/>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Kinyarwanda</span>
+<div class="active-indicator absolute -top-3 -right-3 bg-primary text-white rounded-full p-1 hidden">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</button>
+<!-- English Selection -->
+<button class="language-card group relative flex flex-col items-center justify-center p-8 bg-surface border-2 border-outline-variant rounded-xl hover:border-primary-container hover:bg-surface-container-low transition-all duration-300 min-h-[180px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectLanguage('en')">
+<div class="w-16 h-12 mb-4 overflow-hidden rounded shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean, professional representation of the United Kingdom flag icon, with high-contrast red and blue colors set against a pure white background. The image is designed with a modern, high-key lighting aesthetic that emphasizes clarity and international accessibility. The visual style is structured and corporate, fitting for a reliable agricultural intelligence platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGt5SuS_OuZwTqYpTUF48AEYqGsj5cv5jDjn44Q4vV_QjTQRIcg3k12YxfsFiKxtiee7gNLR90q4qf5sYpTBwcuiZTiEaK6aHowr4As-Kir9MwQH-pX2BC2tNrM0p3mhhorrUCZ5DX_BmHGeaj0b5Ko77rwnExCaj-UuJTLNpYtGQwqzbbOV5PXmG4xBEIyN85jgibMTTAt_uciMlQHoPBGiHH2e_RqzsmqdZTeRzSN1_h_jRuEnDQb2p395JqooWJT2zyzElqdIk"/>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">English</span>
+<div class="active-indicator absolute -top-3 -right-3 bg-primary text-white rounded-full p-1 hidden">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</button>
+</div>
+<footer class="text-center w-full mt-4">
+<p class="font-label-bold text-label-bold text-on-surface-variant mb-12">You can change this later in settings.</p>
+<button class="w-full max-w-[320px] h-touch-target bg-primary-container text-on-tertiary font-button-text text-button-text rounded-lg shadow-md active:scale-95 transition-transform hover:opacity-90">
+                Continue
+            </button>
+</footer>
+</main>
+<!-- Visual Polish: Background Pattern -->
+<div class="fixed inset-0 -z-10 opacity-5 pointer-events-none">
+<div class="absolute inset-0 bg-[radial-gradient(#1a5c1a_1px,transparent_1px)] [background-size:24px_24px]"></div>
+</div>
+<script>
+        function selectLanguage(lang) {
+            // Reset all cards
+            document.querySelectorAll('.language-card').forEach(card => {
+                card.classList.remove('border-primary-container', 'bg-surface-container-low', 'ring-2', 'ring-primary');
+                card.querySelector('.active-indicator').classList.add('hidden');
+            });
+            
+            // Highlight selected
+            const selectedCard = event.currentTarget;
+            selectedCard.classList.add('border-primary-container', 'bg-surface-container-low', 'ring-2', 'ring-primary');
+            selectedCard.querySelector('.active-indicator').classList.remove('hidden');
+            
+            // Micro-interaction
+            selectedCard.classList.add('scale-95');
+            setTimeout(() => selectedCard.classList.remove('scale-95'), 150);
+        }
+
+        // Voice button interaction
+        const voiceBtn = document.getElementById('voice-trigger');
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.classList.remove('voice-btn-active');
+            void voiceBtn.offsetWidth; // Trigger reflow
+            voiceBtn.classList.add('voice-btn-active');
+            
+            // Simulate playing audio
+            voiceBtn.style.backgroundColor = '#FFBF00';
+            voiceBtn.style.color = '#000000';
+            setTimeout(() => {
+                voiceBtn.style.backgroundColor = '';
+                voiceBtn.style.color = '';
+            }, 3000);
+        });
+    </script>
+</body></html>

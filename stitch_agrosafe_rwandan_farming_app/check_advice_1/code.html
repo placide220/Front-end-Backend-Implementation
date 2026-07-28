@@ -1,0 +1,276 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+        }
+        .iphone-frame {
+            width: 375px;
+            height: 812px;
+            border: 12px solid #1c1b1b;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            background: #fcf9f8;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #1c1b1b;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "4px",
+                    "lg": "8px",
+                    "xl": "12px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-high flex justify-center items-center min-h-screen p-4">
+<!-- Device Frame -->
+<div class="iphone-frame shadow-2xl">
+<div class="iphone-notch"></div>
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile h-touch-target w-full z-50 sticky top-0">
+<div class="flex items-center gap-2">
+<button class="active:scale-95 transition-transform duration-150 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 flex items-center justify-center h-touch-target w-touch-target">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="volume_up">volume_up</span>
+</button>
+</header>
+<!-- Voice Playback Floating Button -->
+<button class="fixed right-6 top-20 z-50 w-[56px] h-[56px] rounded-full bg-secondary-container shadow-lg flex items-center justify-center border-2 border-on-secondary-container active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant" data-icon="volume_up" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+</button>
+<!-- Main Content Area -->
+<main class="overflow-y-auto h-[calc(812px-112px)] pb-24">
+<!-- Hero Title -->
+<section class="px-margin-mobile pt-8 pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Check Farming Advice</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Verify agricultural rumors, techniques, or news instantly.</p>
+</section>
+<!-- Input Section -->
+<section class="px-margin-mobile space-y-gutter">
+<div class="relative">
+<label class="block font-label-bold text-label-bold text-on-surface-variant mb-2">ENTER ADVICE OR NEWS</label>
+<textarea class="w-full h-40 bg-surface p-4 border-b-2 border-outline focus:border-primary focus:ring-0 font-body-lg text-body-lg resize-none transition-all outline-none" id="advice-input" placeholder="e.g. 'Is it true that adding salt to maize roots increases yield?'"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-lg font-button-text text-button-text shadow-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2" onclick="checkAdvice()">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+                    Check Now
+                </button>
+</section>
+<!-- Result Area (Hidden initially) -->
+<section class="px-margin-mobile mt-8 hidden" id="result-area">
+<div class="p-6 bg-surface-container-lowest border border-outline-variant rounded-xl animate-in fade-in slide-in-from-bottom-4 duration-500">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-full flex items-center justify-center" id="status-icon-bg">
+<span class="material-symbols-outlined" id="status-icon" style="font-variation-settings: 'FILL' 1;"></span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase tracking-wider" id="status-label"></p>
+<h3 class="font-headline-md text-headline-md leading-none" id="status-title"></h3>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg mb-4">
+<p class="font-body-md text-body-md text-on-surface" id="result-explanation"></p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="menu_book">menu_book</span>
+<span class="font-body-md text-body-md">Verified by Rwandan Agri-Cooperative Council</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Card -->
+<section class="px-margin-mobile mt-8">
+<div class="border border-outline-variant rounded-xl p-6 bg-[#f5f5f5]">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h4 class="font-label-bold text-label-bold text-on-surface">HOW WE VERIFY</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Our system cross-references entries with the national agricultural database and verified research papers from regional cooperatives.
+                    </p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 w-1/5">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</div>
+</nav>
+</div>
+<script>
+        function checkAdvice() {
+            const input = document.getElementById('advice-input').value.toLowerCase();
+            const resultArea = document.getElementById('result-area');
+            const iconBg = document.getElementById('status-icon-bg');
+            const icon = document.getElementById('status-icon');
+            const label = document.getElementById('status-label');
+            const title = document.getElementById('status-title');
+            const explanation = document.getElementById('result-explanation');
+
+            if (!input.trim()) return;
+
+            resultArea.classList.remove('hidden');
+            
+            // Mock logic for demonstration
+            if (input.includes('salt') || input.includes('sugar')) {
+                iconBg.className = 'w-12 h-12 rounded-full flex items-center justify-center bg-error-container';
+                icon.innerText = 'dangerous';
+                icon.className = 'material-symbols-outlined text-error';
+                label.innerText = 'Misleading';
+                label.className = 'font-label-bold text-label-bold uppercase tracking-wider text-error';
+                title.innerText = 'Harmful Practice';
+                explanation.innerText = 'Adding large quantities of salt to soil creates osmotic stress, preventing roots from absorbing water. This will likely kill the crop rather than increase yield.';
+            } else if (input.includes('mulch') || input.includes('compost')) {
+                iconBg.className = 'w-12 h-12 rounded-full flex items-center justify-center bg-primary-fixed';
+                icon.innerText = 'check_circle';
+                icon.className = 'material-symbols-outlined text-primary';
+                label.innerText = 'Verified';
+                label.className = 'font-label-bold text-label-bold uppercase tracking-wider text-primary';
+                title.innerText = 'Safe Advice';
+                explanation.innerText = 'Organic mulching is a highly recommended practice in Rwanda to preserve soil moisture and improve nutrient levels over time.';
+            } else {
+                iconBg.className = 'w-12 h-12 rounded-full flex items-center justify-center bg-secondary-container';
+                icon.innerText = 'help';
+                icon.className = 'material-symbols-outlined text-on-secondary-container';
+                label.innerText = 'Unclear';
+                label.className = 'font-label-bold text-label-bold uppercase tracking-wider text-secondary';
+                title.innerText = 'Requires Review';
+                explanation.innerText = 'This advice does not match any current verified records. We recommend contacting your local agricultural extension officer for clarification.';
+            }
+
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body></html>

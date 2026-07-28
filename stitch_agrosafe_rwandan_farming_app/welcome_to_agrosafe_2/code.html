@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface": "#fcf9f8",
+                  "secondary-container": "#ffbf00",
+                  "on-tertiary-container": "#83d57e",
+                  "error-container": "#ffdad6",
+                  "inverse-surface": "#313030",
+                  "on-error-container": "#93000a",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary-fixed": "#261a00",
+                  "on-surface-variant": "#41493d",
+                  "on-background": "#1c1b1b",
+                  "on-surface": "#1c1b1b",
+                  "secondary-fixed-dim": "#fbbc00",
+                  "surface-container-highest": "#e5e2e1",
+                  "on-secondary-container": "#6d5000",
+                  "on-primary-fixed-variant": "#0e5211",
+                  "primary-fixed": "#adf4a0",
+                  "on-primary": "#ffffff",
+                  "surface-bright": "#fcf9f8",
+                  "surface-tint": "#2b6b28",
+                  "surface-variant": "#e5e2e1",
+                  "inverse-primary": "#92d886",
+                  "surface-container": "#f0edec",
+                  "error": "#ba1a1a",
+                  "outline": "#717a6c",
+                  "on-error": "#ffffff",
+                  "surface-container-high": "#ebe7e7",
+                  "on-primary-fixed": "#002202",
+                  "tertiary-fixed-dim": "#88d982",
+                  "on-primary-container": "#8ed382",
+                  "surface-container-low": "#f6f3f2",
+                  "surface-dim": "#dcd9d9",
+                  "primary-container": "#1a5c1a",
+                  "outline-variant": "#c0c9ba",
+                  "on-tertiary-fixed": "#002204",
+                  "primary-fixed-dim": "#92d886",
+                  "surface-container-lowest": "#ffffff",
+                  "inverse-on-surface": "#f3f0ef",
+                  "tertiary-container": "#015d16",
+                  "tertiary-fixed": "#a3f69c",
+                  "background": "#fcf9f8",
+                  "primary": "#004307",
+                  "tertiary": "#00430d",
+                  "on-tertiary-fixed-variant": "#005312",
+                  "secondary": "#795900",
+                  "on-secondary-fixed-variant": "#5c4300",
+                  "on-secondary": "#ffffff",
+                  "secondary-fixed": "#ffdfa0"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "margin-desktop": "64px",
+                  "touch-target": "48px",
+                  "base": "8px",
+                  "margin-mobile": "20px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Atkinson Hyperlegible Next"],
+                  "label-bold": ["Atkinson Hyperlegible Next"],
+                  "headline-md": ["Plus Jakarta Sans"],
+                  "headline-lg": ["Plus Jakarta Sans"],
+                  "body-md": ["Atkinson Hyperlegible Next"],
+                  "button-text": ["Plus Jakarta Sans"],
+                  "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.welcome-bg {
+    background-image: linear-gradient(rgba(26, 92, 26, 0.92), rgba(26, 92, 26, 0.95)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuCufddU8OGSh3wEVl67XWuU5C842gQA9KdzlL1jKAlYdfU4-z0B-I0HeYtHOlN61FLOJAbJVU9XphJGfROQVgnbBPjGNszrEfFS9S-SfLUiDKoQG4mZaEvklY7oXg5wapThvC21augz4sjzOefpFn58ZOdKPnbJu4NmI35kN0Gon2j4PZ2dMgwvZ2BCzMKSXlm6WA-4SgW2hzHCrOkWI5f8BlpxYGRWlvtxnnLejVaqs4KBBgyzcv4aqFG3IFGn8Eos9vDXFfovZtQ);
+    background-size: cover;
+    background-position: center
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary-container text-on-primary font-body-md overflow-hidden">
+<!-- Welcome Screen Container -->
+<main class="welcome-bg relative flex flex-col items-center justify-between min-h-screen w-full px-margin-mobile md:px-margin-desktop py-12 text-center" data-alt="A lush, high-resolution landscape of the Rwandan Thousand Hills agricultural terracing at dawn. The scene is bathed in soft, golden morning light, emphasizing the deep greens of the vegetation and the geometric precision of the farm plots. The visual style is professional and grounded, reflecting the AgroSafe brand's commitment to reliability and rural empowerment. The atmosphere is serene, productive, and optimistic.">
+<!-- Top Decorative Element -->
+<div class="w-full flex justify-center opacity-20">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<!-- Center Content: Brand Identity -->
+<div class="flex flex-col items-center space-y-4">
+<!-- App Name / Logo -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-white uppercase tracking-widest">
+        AgroSafe
+      </h1>
+<!-- Tagline -->
+<p class="font-body-lg text-body-lg text-on-primary/90 max-w-[280px] md:max-w-md mx-auto">
+        Farming intelligence for every Rwandan farmer.
+      </p>
+<!-- Visual Accent -->
+<div class="h-1 w-12 bg-secondary-container rounded-full mt-6"></div>
+</div>
+<!-- Bottom Action: CTA -->
+<div class="w-full max-w-xs flex flex-col items-center gap-6">
+<button class="w-full h-touch-target bg-white text-primary-container font-button-text text-button-text rounded-lg shadow-lg active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 group" onclick="console.log('Navigate to Onboarding')">
+        Get Started
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Language / Region Hint -->
+<div class="flex items-center gap-2 text-white/70">
+<span class="material-symbols-outlined text-[18px]">language</span>
+<span class="font-label-bold text-label-bold">Kinyarwanda | English</span>
+</div>
+</div>
+</main>
+<script>
+    // Micro-interaction for the button
+    document.querySelector('button').addEventListener('mousedown', function() {
+      this.classList.add('bg-surface-container-high');
+    });
+    document.querySelector('button').addEventListener('mouseup', function() {
+      this.classList.remove('bg-surface-container-high');
+    });
+  </script>
+</body></html>

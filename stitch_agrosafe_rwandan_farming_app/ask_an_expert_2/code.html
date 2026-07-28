@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Ask an Expert</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "primary": "#004307",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#015d16",
+                    "primary-container": "#1a5c1a",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#adf4a0",
+                    "on-tertiary-container": "#83d57e",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#2b6b28",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary-fixed": "#261a00",
+                    "on-primary-container": "#8ed382",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-fixed": "#002204",
+                    "background": "#fcf9f8",
+                    "tertiary": "#00430d",
+                    "on-primary-fixed": "#002202",
+                    "primary-fixed-dim": "#92d886",
+                    "on-surface": "#1c1b1b",
+                    "outline": "#717a6c",
+                    "secondary-fixed": "#ffdfa0",
+                    "surface": "#fcf9f8",
+                    "secondary": "#795900",
+                    "surface-container-highest": "#e5e2e1",
+                    "outline-variant": "#c0c9ba",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container-high": "#ebe7e7",
+                    "surface-container": "#f0edec",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "on-secondary-container": "#6d5000",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#92d886",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "on-surface-variant": "#41493d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "touch-target": "48px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary active:scale-95 transition-transform duration-150">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary dark:text-inverse-primary">Ask an Expert</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary active:scale-95 transition-transform duration-150">volume_up</button>
+</header>
+<!-- Floating Voice/Ask Action (Fixed Contextual) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[32px]">mic</span>
+</button>
+<main class="max-w-[800px] mx-auto px-margin-mobile mt-6 space-y-8">
+<!-- Live Sessions Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+                    Live Sessions
+                </h2>
+<span class="text-label-bold font-label-bold text-secondary-container bg-primary px-3 py-1 rounded-full">2 Upcoming</span>
+</div>
+<div class="space-y-4">
+<!-- Live Session Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start gap-4">
+<div class="space-y-1">
+<p class="text-label-bold font-label-bold text-secondary">Soil Health with Dr. Munyaneza</p>
+<h3 class="font-headline-md text-headline-md leading-tight">Improving Yields through Ph-Balance</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant">
+<span class="flex items-center gap-1 font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                                    Today
+                                </span>
+<span class="flex items-center gap-1 font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-base">schedule</span>
+                                    14:00 CAT
+                                </span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 h-touch-target rounded-lg font-button-text text-button-text whitespace-nowrap active:scale-95 transition-transform">
+                            Join Session
+                        </button>
+</div>
+</div>
+<!-- Live Session Card 2 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start gap-4">
+<div class="space-y-1">
+<p class="text-label-bold font-label-bold text-secondary">Pest Control with Eng. Uwase</p>
+<h3 class="font-headline-md text-headline-md leading-tight">Sustainable Integrated Pest Management</h3>
+<div class="flex items-center gap-4 mt-2 text-on-surface-variant">
+<span class="flex items-center gap-1 font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                                    Tomorrow
+                                </span>
+<span class="flex items-center gap-1 font-label-bold text-label-bold">
+<span class="material-symbols-outlined text-base">schedule</span>
+                                    10:00 CAT
+                                </span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 h-touch-target rounded-lg font-button-text text-button-text whitespace-nowrap active:scale-95 transition-transform">
+                            Join Session
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Submit Question Action -->
+<section class="bg-secondary-container text-on-secondary-container p-gutter rounded-xl flex items-center justify-between border-2 border-primary/10">
+<div class="flex items-center gap-4">
+<div class="bg-primary w-12 h-12 rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md leading-none">Got a specific problem?</h4>
+<p class="font-body-md text-body-md">Experts answer within 24 hours.</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-button-text text-button-text active:scale-95 transition-transform">
+                Ask a Question
+            </button>
+</section>
+<!-- Recorded Sessions Library (Bento Style) -->
+<section>
+<h2 class="font-headline-md text-headline-md mb-4">Recorded Sessions Library</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Video Item 1 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden cursor-pointer">
+<div class="aspect-video relative overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic, high-contrast photograph of a Rwandan farmer examining healthy green crops under the bright, golden African sun. The scene is shot with a shallow depth of field, emphasizing the texture of the leaves and the rich, dark soil. The lighting is warm and professional, reflecting a high-quality agricultural documentary style with vibrant greens and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRLxYKYnv-KUdy7KUOmCvqnTKzP2yWpWXd07xeoRxjYcQzUTg2lfMxAJahWu34Ckzjq55CLaGTloGIxjm7copLArwaThMeWLXj8Z2WWVfVkmO03rNXqRw8PcOKjRzzS5DzdhALKQzVbPzFKzymBqIVFMmT4kbRT_ylp7PEYjkOdIjWO7sySnpCHR1a4ukjtkMkO0VYKUPVwaOLCGl55R1eS2H7ayEtSYgW69ZIDPDgfOkSLTbSajk79ZJpAqC4H89jxc-TdCD6BrQ"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">12:45</span>
+</div>
+<div class="p-4">
+<h4 class="font-label-bold text-label-bold text-primary mb-1">CROP ROTATION</h4>
+<p class="font-headline-md text-[18px] leading-tight group-hover:text-primary transition-colors">Maize &amp; Legume Success Secrets</p>
+</div>
+</div>
+<!-- Video Item 2 -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden cursor-pointer">
+<div class="aspect-video relative overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-definition image of an advanced irrigation system watering rows of vibrant green vegetables in a structured Rwandan field. The water droplets glisten in the high-noon sunlight, creating a crisp, fresh atmosphere. The visual style is clean, modern, and highly technical, utilizing the Primary Green and Amber color palette to denote efficiency and agricultural growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_x_UFeSfgmhtI_Pd7QpHvsWmONMmoqimlEZV1CFrOUvpjhObnQ0_Xnnroe5Rr4wnUTEvM2aOxRDqglHuWz1xWaOKxx9ppBjXmYjQwWdPrE5IMC5czVc55b29AioNI1ViWCkmceG2JJyaFveyYo1KmJbUv7km7pS9vap7_Fzz_iSYQYtoy1yhpwqEVH0IorqKriycmtnPB1o-Pdef79Ouk7TJg9t-rCIvY6xh_wr_2YCu7Wy9vYREp8HWLQ0a7uqr5_LZOx77VnHA"/>
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">08:20</span>
+</div>
+<div class="p-4">
+<h4 class="font-label-bold text-label-bold text-primary mb-1">IRRIGATION</h4>
+<p class="font-headline-md text-[18px] leading-tight group-hover:text-primary transition-colors">Low-Cost Solar Water Solutions</p>
+</div>
+</div>
+<!-- Video Item 3 (Full width span on mobile, or just continuation) -->
+<div class="group relative bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden cursor-pointer md:col-span-2">
+<div class="flex flex-col md:flex-row h-full">
+<div class="aspect-video md:aspect-auto md:w-1/2 relative bg-surface-dim">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lush, expansive aerial view of terraced hillsides in Rwanda, showcasing intricate agricultural patterns in multiple shades of vibrant green. The lighting is soft and ambient, characteristic of early morning mist, creating a serene and empowered mood. The photograph is professionally edited to highlight the resilience of the terrain and the structured nature of the cooperatives." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAILalSiZPfk2o7086lELIFKMXoxgNKsulQSFXZmORpjENC1J8DG4fZhnHeeFM-FygzzsAW12ddLIBhm851FULtvDmPKnid2dJxA3M943I_dO8i36BwMVQcfKhhbxE6E-8jQ0k54cO-6m5fxwf7sXX8grJsuwcz1zp37Zwk5cgj01AilVvJz3Nd69wn2sGNpDsYwOHgW9VuEzbyuRVXFQ7V6TYrU3vDPj-HA8W0AC6Ug-laafsAhY_VmIWVDb4Iw9toY2j4tVwpSeo"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="p-6 md:w-1/2 flex flex-col justify-center">
+<h4 class="font-label-bold text-label-bold text-primary mb-2">COOPERATIVE STRATEGY</h4>
+<p class="font-headline-md text-headline-md leading-snug group-hover:text-primary transition-colors">Market Pricing: How to Negotiate Better Rates</p>
+<p class="text-on-surface-variant mt-2">Recorded live with the Ministry of Agriculture panel.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<!-- ACTIVE TAB: Community -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container transition-colors w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Atmospheric Scroll Effect for TopBar
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.remove('border-b');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('border-b');
+            }
+        });
+    </script>
+</body></html>

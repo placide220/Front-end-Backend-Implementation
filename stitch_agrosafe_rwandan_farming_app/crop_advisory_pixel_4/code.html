@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Crop Advisory</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Pixel 4 Frame specific styles */
+        .pixel-4-frame {
+            width: 370px;
+            height: 760px;
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border: 2px solid #333;
+        }
+        .pixel-4-screen {
+            width: 100%;
+            height: 100%;
+            background: #fcf9f8;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pixel-4-top-bezel {
+            height: 48px;
+            background: #1a1a1a;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .pixel-4-sensor {
+            width: 8px;
+            height: 8px;
+            background: #222;
+            border-radius: 50%;
+            margin: 0 10px;
+        }
+        .pixel-4-speaker {
+            width: 50px;
+            height: 4px;
+            background: #222;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+<!-- Pixel 4 Frame -->
+<div class="pixel-4-frame">
+<!-- Top Bezel Area -->
+<div class="pixel-4-top-bezel">
+<div class="pixel-4-sensor"></div>
+<div class="pixel-4-speaker"></div>
+<div class="pixel-4-sensor"></div>
+</div>
+<!-- Screen Content -->
+<div class="pixel-4-screen">
+<!-- Status Bar -->
+<div class="flex justify-between items-center px-6 pt-10 pb-2 bg-surface text-on-surface z-[60]">
+<span class="text-[14px] font-bold">9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<!-- Top App Bar -->
+<header class="bg-surface flex items-center justify-between px-5 h-14 w-full z-50 border-b border-outline-variant">
+<div class="flex items-center gap-2 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</div>
+<h1 class="font-headline-md text-[20px] font-bold text-primary">Crop Advisory</h1>
+<div class="flex items-center gap-2 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary">volume_up</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-5 py-6 pb-20 relative">
+<!-- Voice Playback FAB -->
+<button class="absolute right-4 top-4 w-12 h-12 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center shadow-lg active:scale-90 transition-transform z-40 border border-outline-variant">
+<span class="material-symbols-outlined text-[24px]">record_voice_over</span>
+</button>
+<!-- Section Title -->
+<div class="mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Field Status</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time risk assessment for your local cooperative in Rwanda.</p>
+</div>
+<!-- Crop Cards Grid -->
+<div class="space-y-4">
+<!-- Beans Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex flex-col gap-3 active:scale-[0.98] transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg overflow-hidden bg-primary-container shrink-0">
+<img alt="Beans" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsln50e1lgF6Hfjev04sxM1Wxl3c0HP6xujvudG2-5kr5MFg3TyLHZms_ewXMRsUqlECDQ8EcqNDTxkaw0m9IROhe2H9tw_U5mqLQ4-yh1nvT91bujYpwj93IZ9DUeH8glNQJsK5eYsLAXIw1VYzcHZ9RuIFVyhkcc8wd6j83TEHiR3HkHMzW424kY7iBp8knvst0B5jWbaW2tlx9thezuB_TJ0N1thW6Qaxgn3aWJBKqJlVOywXqsi4yEXYlDJLLi0IWZvPhsArs"/>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] text-on-surface">Beans</h3>
+<p class="font-label-bold text-[12px] text-on-surface-variant uppercase tracking-wider">Phase: Growth</p>
+</div>
+</div>
+<div class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-bold text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Safe
+                        </div>
+</div>
+<div class="p-3 bg-surface rounded-lg border border-outline-variant">
+<p class="font-body-md text-[14px] text-on-surface">Weather conditions are optimal for nitrogen fixation. No pests detected in the local cluster.</p>
+</div>
+</div>
+<!-- Maize Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-3 flex flex-col gap-3 active:scale-[0.98] transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg overflow-hidden bg-secondary-container shrink-0">
+<img alt="Maize" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNHo0JZNa-QuNWvi9B014aWwb25SMv6Lw-f9d6i9_Di-UuyWJf7kqWVtWMdFxgO-ck6UuRx8_nnk_qF1UuPkMnxPPW0ZpKLL-iJO4gyGORXPS6aVwoHFJA1jRgxQlQ3ZZT60CDR-BqdHTmN6sqOdIOcbHQGLrZx2h8Oi-OzcmXvSR45GaDtjRAohFowdciwtj6gidnSzRJdBs7CoXOnfIEwCZAMzKfN3qrV8CawbI6Cq0n437JYYwwQ1sw12omd08qsDu3hwpebgU"/>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] text-on-surface">Maize</h3>
+<p class="font-label-bold text-[12px] text-on-surface-variant uppercase tracking-wider">Phase: Tasseling</p>
+</div>
+</div>
+<div class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-bold text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span> Wait
+                        </div>
+</div>
+<div class="p-3 bg-surface rounded-lg border border-outline-variant">
+<p class="font-body-md text-[14px] text-on-surface">Incoming moisture levels are high. Delay fertilization for 48 hours to prevent nutrient runoff.</p>
+</div>
+</div>
+<!-- Potatoes Card -->
+<div class="bg-surface-container-low border-2 border-error rounded-xl p-3 flex flex-col gap-3 active:scale-[0.98] transition-all relative overflow-hidden">
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 10px, transparent 10px, transparent 20px);"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg overflow-hidden bg-error-container shrink-0">
+<img alt="Potatoes" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaGVV9Fj_4AfuCRb4lXJCTPqryVfzjHXHN2i2I-910YGmnviuwI2wBNojmOKvC-mRN0_9TsSmvi2lBISixw5yuNzeiJZPtCigXaTD2RROqxz0i6G5IJiTgfkWPIAzhzukeXJ6rcCEreDvcwVQ89K1vilpLFMAYRjeO7Ppo29Nt4-YsZAxtjnSZue1WsBPRTDXXI98Kj5AFpXIlA7Ie26nQPWUg3E97B45LLgBWhys-ZXgPA976sIIi_MUgQJB-oDT-TRqXBFWjj_8"/>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] text-on-surface">Potatoes</h3>
+<p class="font-label-bold text-[12px] text-on-surface-variant uppercase tracking-wider">Phase: Bulking</p>
+</div>
+</div>
+<div class="px-3 py-1.5 rounded-full bg-error text-on-error font-label-bold text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> At Risk
+                        </div>
+</div>
+<div class="p-3 bg-error-container rounded-lg border border-error">
+<p class="font-body-md text-[14px] text-on-error-container font-bold">Late Blight warning in neighboring sector. Apply fungicide immediately.</p>
+</div>
+</div>
+</div>
+<!-- Advisory Action -->
+<button class="w-full mt-8 py-3.5 bg-primary text-on-primary rounded-xl font-button-text text-button-text flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">description</span>
+                Detailed Report
+            </button>
+</main>
+<!-- Bottom Navigation -->
+<nav class="w-full flex justify-around items-center h-[64px] bg-surface border-t border-outline-variant px-2 pb-2">
+<button class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full active:opacity-80">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full active:opacity-80">
+<span class="material-symbols-outlined text-[22px]">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary border-t-2 border-primary w-full h-full active:opacity-80">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full active:opacity-80">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant w-full h-full active:opacity-80">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</button>
+</nav>
+<!-- Home Indicator -->
+<div class="flex justify-center pb-2">
+<div class="w-24 h-1 bg-on-surface-variant/30 rounded-full"></div>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interaction for Voice Playback
+    const voiceBtn = document.querySelector('button .material-symbols-outlined[innerHTML="record_voice_over"]')?.parentElement;
+    if (voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.classList.add('ring-4', 'ring-secondary-fixed-dim');
+            setTimeout(() => {
+                voiceBtn.classList.remove('ring-4', 'ring-secondary-fixed-dim');
+                alert("Playing audio summary in Kinyarwanda...");
+            }, 400);
+        });
+    }
+
+    // Ripple Effect Simulation for Cards
+    document.querySelectorAll('.bg-surface-container-low').forEach(card => {
+        card.addEventListener('mousedown', function(e) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.className = 'w-1 h-1 bg-white/20 rounded-full animate-ping pointer-events-none';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+</script>
+</body></html>

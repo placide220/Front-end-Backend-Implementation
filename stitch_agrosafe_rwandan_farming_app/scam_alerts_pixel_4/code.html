@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      
+      /* Pixel 4 Frame Styling */
+      .pixel-4-frame {
+        width: 380px;
+        height: 800px;
+        background: #000;
+        border-radius: 40px;
+        padding: 12px;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        border: 4px solid #333;
+      }
+      
+      /* Top bezel/camera area */
+      .pixel-4-bezel-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 48px;
+        background: #000;
+        border-top-left-radius: 36px;
+        border-top-right-radius: 36px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+      }
+      
+      .pixel-4-camera {
+        width: 10px;
+        height: 10px;
+        background: #1a1a1a;
+        border-radius: 50%;
+        margin: 0 8px;
+      }
+      
+      .pixel-4-speaker {
+        width: 50px;
+        height: 4px;
+        background: #1a1a1a;
+        border-radius: 2px;
+      }
+
+      /* Inner screen container */
+      .pixel-4-screen {
+        width: 100%;
+        height: 100%;
+        background: #fcf9f8;
+        border-radius: 28px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #c0c9ba;
+        border-radius: 10px;
+      }
+    </style>
+</head>
+<body class="font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<div class="pixel-4-frame">
+<!-- Bezel top -->
+<div class="pixel-4-bezel-top">
+<div class="pixel-4-camera"></div>
+<div class="pixel-4-speaker"></div>
+<div class="pixel-4-camera"></div>
+</div>
+<div class="pixel-4-screen">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-[56px] w-full shrink-0 z-50 bg-surface border-b border-outline-variant mt-6">
+<div class="flex items-center gap-2">
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</header>
+<!-- Red Alert Banner -->
+<div class="bg-error px-margin-mobile py-3 flex items-center justify-center gap-3 shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-on-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-on-error font-label-bold text-[14px]">Active Scam Alert in Your Area</span>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-margin-mobile pt-gutter pb-24 custom-scrollbar">
+<!-- Voice Playback Button -->
+<div class="flex justify-end mb-4">
+<button class="w-[56px] h-[56px] bg-primary-container text-white rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]">volume_up</span>
+</button>
+</div>
+<!-- Primary Alert Card -->
+<section class="mb-gutter">
+<div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+<h2 class="font-headline-md text-[20px] text-on-surface">Fertilizer Grant Scam</h2>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold">URGENT</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-6 leading-relaxed text-[15px]">
+                            Fraudsters are calling farmers claiming to be from the Ministry of Agriculture. They ask for a <span class="font-bold text-on-surface">5,000 RWF</span> "registration fee" via Mobile Money to unlock subsidized fertilizer.
+                        </p>
+<div class="bg-surface-container-high p-4 rounded-lg mb-6 border-l-4 border-error">
+<h3 class="font-label-bold text-error mb-1 text-[13px]">HOW TO PROTECT YOURSELF</h3>
+<ul class="text-[13px] space-y-2">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] pt-0.5">cancel</span>
+<span>The Ministry NEVER asks for fees via personal phone numbers.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] pt-0.5">cancel</span>
+<span>Do not share your Mobile Money PIN with anyone.</span>
+</li>
+</ul>
+</div>
+<button class="w-full h-touch-target bg-secondary-container text-on-secondary-fixed font-button-text text-button-text rounded-lg active:opacity-80 transition-opacity">
+                            REPORT THIS SCAM
+                        </button>
+</div>
+</section>
+<!-- Previous Alerts Section -->
+<section>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-gutter">Previous Alerts</h3>
+<div class="space-y-gutter">
+<!-- History Item 1 -->
+<div class="flex gap-4 p-4 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-14 h-14 shrink-0 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">sms</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-label-bold text-on-surface text-[14px]">Fake Seed SMS</h4>
+<span class="text-[11px] text-on-surface-variant">2 days ago</span>
+</div>
+<p class="text-[13px] text-on-surface-variant line-clamp-2">SMS phishing claiming prize wins in local crop competitions...</p>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="flex gap-4 p-4 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-14 h-14 shrink-0 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-label-bold text-on-surface text-[14px]">Impersonation Call</h4>
+<span class="text-[11px] text-on-surface-variant">Oct 12</span>
+</div>
+<p class="text-[13px] text-on-surface-variant line-clamp-2">Calls from "Cooperative Leaders" asking for bank details...</p>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="flex gap-4 p-4 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-14 h-14 shrink-0 rounded bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of dry, parched agricultural soil" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFVptsUYUbbBuWkgBvUrXB_y5R4X7MvTXDuvXfUuvtRlU_81c7CMZawmeEXPXdv7kFKrzCmua6rAmM7B-dws8FF8hGJEAZmDdZpLrAVhyB5yBvHEOW-qUJ_ekwBJkFWoPraLve-WZtG8hPBE1h9nk5xFdlv6Dt5uhh-B9wFEPWPutdxlYqLUfyyqs--oGHti8hJVvfeW5cuJlwYpFqKSYjGIeZgb5yTMbLo2rno3Q7rxtQ-O_OFkGZas20JdvMuS5CwADe8yD25MM">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-label-bold text-on-surface text-[14px]">Livestock Insurance Scam</h4>
+<span class="text-[11px] text-on-surface-variant">Oct 05</span>
+</div>
+<p class="text-[13px] text-on-surface-variant line-clamp-2">Fake insurance agents visiting farms in Musanze district...</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="absolute bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer w-full h-full">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-bold text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer w-full h-full">
+<span class="material-symbols-outlined text-[24px]">cloud</span>
+<span class="font-label-bold text-[10px]">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary border-t-4 border-primary hover:bg-surface-container-low transition-colors cursor-pointer w-full h-full">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-bold text-[10px]">Safety</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer w-full h-full">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="font-label-bold text-[10px]">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer w-full h-full">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="font-label-bold text-[10px]">Settings</span>
+</div>
+</nav>
+<!-- Floating Quick Report FAB -->
+<button class="absolute bottom-20 right-4 w-12 h-12 bg-error text-white rounded-full flex items-center justify-center shadow-xl z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">report</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for list items within the frame
+        document.querySelectorAll('section > div > div').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.backgroundColor = '#f0edec';
+                setTimeout(() => {
+                    item.style.backgroundColor = '';
+                }, 200);
+            });
+        });
+    </script>
+</body></html>

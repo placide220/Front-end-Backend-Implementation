@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .switch-checkbox:checked + .switch-label { background-color: #1a5c1a; }
+        .switch-checkbox:checked + .switch-label .switch-dot { transform: translateX(20px); background-color: white; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top AppBar -->
+<header class="flex items-center justify-between px-margin-mobile h-touch-target w-full z-50 bg-surface border-b border-outline-variant fixed top-0 left-0">
+<div class="flex items-center gap-4">
+<button aria-label="Back" class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Accessibility</h1>
+</div>
+<div class="flex items-center">
+<button aria-label="Audio Controls" class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 pb-32 px-margin-mobile max-w-[800px] mx-auto min-h-screen">
+<!-- Voice Playback Floating Button (Contextual for Settings) -->
+<div class="fixed top-24 right-4 z-40">
+<button aria-label="Voice guidance toggle" class="w-[56px] h-[56px] rounded-full bg-secondary-container text-on-secondary shadow-lg flex items-center justify-center active:scale-90 transition-transform border-2 border-on-secondary-container">
+<span class="material-symbols-outlined text-[32px]">record_voice_over</span>
+</button>
+</div>
+<section class="space-y-gutter">
+<div class="mb-8">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Customize your experience to make the app easier to use in the field.</p>
+</div>
+<!-- Accessibility Controls Bento Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Voice Feedback Card -->
+<div class="bg-surface-container-low border border-outline-variant p-margin-mobile rounded-xl flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">campaign</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Voice Guidance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hear instructions and alerts spoken aloud.</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="switch-checkbox hidden" id="toggle-voice" name="toggle-voice" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors border border-outline" for="toggle-voice"></label>
+<span class="switch-dot absolute top-1 left-1 bg-outline w-4 h-4 rounded-full transition-transform duration-200 pointer-events-none"></span>
+</div>
+</div>
+<!-- Large Text Card -->
+<div class="bg-surface-container-low border border-outline-variant p-margin-mobile rounded-xl flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">text_increase</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Large Text</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Increase the size of all labels and messages.</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input class="switch-checkbox hidden" id="toggle-text" name="toggle-text" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors border border-outline" for="toggle-text"></label>
+<span class="switch-dot absolute top-1 left-1 bg-outline w-4 h-4 rounded-full transition-transform duration-200 pointer-events-none"></span>
+</div>
+</div>
+<!-- High Contrast Card -->
+<div class="bg-surface-container-low border border-outline-variant p-margin-mobile rounded-xl flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">contrast</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">High Contrast</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Maximum visibility for outdoor sunlight.</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input class="switch-checkbox hidden" id="toggle-contrast" name="toggle-contrast" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors border border-outline" for="toggle-contrast"></label>
+<span class="switch-dot absolute top-1 left-1 bg-outline w-4 h-4 rounded-full transition-transform duration-200 pointer-events-none"></span>
+</div>
+</div>
+<!-- Simplified Home Card -->
+<div class="bg-surface-container-low border border-outline-variant p-margin-mobile rounded-xl flex items-center justify-between">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined text-[32px]">grid_view</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Simplified Home</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Use large buttons and less information.</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 align-middle select-none transition duration-200 ease-in">
+<input class="switch-checkbox hidden" id="toggle-simple" name="toggle-simple" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors border border-outline" for="toggle-simple"></label>
+<span class="switch-dot absolute top-1 left-1 bg-outline w-4 h-4 rounded-full transition-transform duration-200 pointer-events-none"></span>
+</div>
+</div>
+</div>
+<!-- Visual Context Preview -->
+<div class="mt-8 rounded-xl overflow-hidden border border-outline-variant shadow-sm h-[180px] relative">
+<img alt="Rwandan agricultural landscape" class="w-full h-full object-cover" data-alt="A cinematic, wide-angle landscape shot of rolling green Rwandan hills and terraced farmland under a bright, clear morning sun. The lighting is high-contrast and vivid, perfectly reflecting the bright light-mode aesthetic of the AgroSafe brand. Lush vegetation and orderly crop rows create a sense of growth and reliability. The style is modern photography with natural, saturated colors including deep greens and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt627BMhUXqLHzw_4eB7iAWbXH0TaLNldZwsS0gJWjvvF0Qyoo1w0oqLW7lRZUUyZ-69DkNzHBNcxZDl3BM9TwzX8IFea3FjCfo0hb4kFeAhNpWwwgXVD0SH4Ro7lqzGQTXAXFC7gPjtoBnQmH1AR2n8Q3VwCCQ0bZ2_DOKeyeIeDoqCVaaaf9nOT6g1gF_-fWSB3Is_FrYNnOyrzEl2gBC8hEtHxIAXoh6dcQP9ZN5IK2Tv8AqU8syImjYr8znG-9fvPIjguMGgc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-40"></div>
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur-sm p-4 rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+<p class="font-label-bold text-label-bold text-primary">High Contrast Visibility Check: Active</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Action Footer -->
+<div class="fixed bottom-16 left-0 w-full px-margin-mobile pb-6 bg-surface z-40">
+<button class="w-full bg-primary-container text-white h-[56px] rounded-full flex items-center justify-center gap-3 active:opacity-80 transition-opacity font-button-text text-button-text shadow-lg">
+<span class="material-symbols-outlined">play_circle</span>
+            Try Voice Guidance
+        </button>
+</div>
+<!-- Bottom Navigation Bar (Inactive state as per JSON definition) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</div>
+<!-- ACTIVE TAB -->
+<div class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interactions for checkboxes
+        const switches = document.querySelectorAll('.switch-checkbox');
+        switches.forEach(sw => {
+            sw.addEventListener('change', function() {
+                const dot = this.parentElement.querySelector('.switch-dot');
+                if (this.checked) {
+                    // Feedback or simulated state change
+                    console.log(`${this.id} enabled`);
+                }
+            });
+        });
+
+        // Voice button ripple effect simulation
+        const voiceBtn = document.querySelector('.bg-primary-container');
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.innerHTML = '<span class="material-symbols-outlined animate-pulse">record_voice_over</span> <span>Speaking...</span>';
+            setTimeout(() => {
+                voiceBtn.innerHTML = '<span class="material-symbols-outlined">play_circle</span> <span>Try Voice Guidance</span>';
+            }, 3000);
+        });
+    </script>
+</body></html>

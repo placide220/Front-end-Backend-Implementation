@@ -1,0 +1,356 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgroSafe - Weather Forecast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Pixel 4 Device Frame */
+        .pixel-4-frame {
+            width: 370px;
+            height: 760px;
+            border: 12px solid #1c1b1b;
+            border-radius: 28px;
+            position: relative;
+            overflow: hidden;
+            background: #fcf9f8;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+        .pixel-top-bezel {
+            width: 100%;
+            height: 24px;
+            background: #1c1b1b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .pixel-camera {
+            width: 8px;
+            height: 8px;
+            background: #2a2a2a;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        .pixel-sensor {
+            width: 40px;
+            height: 4px;
+            background: #2a2a2a;
+            border-radius: 2px;
+        }
+        .pixel-bottom-bar {
+            width: 100px;
+            height: 4px;
+            background: #1c1b1b;
+            border-radius: 2px;
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            opacity: 0.3;
+        }
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+    </style>
+</head>
+<body class="bg-surface-container flex items-center justify-center min-h-screen p-4">
+<!-- Device Frame: Pixel 4 -->
+<div class="pixel-4-frame">
+<div class="pixel-top-bezel">
+<div class="pixel-camera"></div>
+<div class="pixel-sensor"></div>
+</div>
+<!-- Top App Bar - Fixed Consistency -->
+<header class="bg-surface sticky top-0 flex items-center justify-between px-margin-mobile h-touch-target w-full z-[70] border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary cursor-pointer active:bg-primary/10 rounded-full p-1" data-icon="arrow_back">arrow_back</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full active:scale-95 transition-transform hover:bg-surface-container">
+<span class="material-symbols-outlined text-primary" data-icon="volume_up">volume_up</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto hide-scrollbar pb-32">
+<!-- Location & Hero Weather -->
+<section class="px-margin-mobile pt-6 pb-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<span class="font-label-bold text-label-bold text-on-surface">Musanze, Rwanda</span>
+</div>
+<div class="relative overflow-hidden rounded-xl p-6 bg-gradient-to-br from-primary to-primary-container text-white shadow-md">
+<div class="relative z-10 flex flex-col">
+<span class="font-label-bold text-label-bold opacity-90 uppercase tracking-tight">Current Weather</span>
+<div class="flex items-end gap-3 mt-1">
+<span class="font-headline-lg text-[52px] leading-none tracking-tighter">24°C</span>
+<span class="font-body-md text-body-md mb-2 opacity-90">Partly Cloudy</span>
+</div>
+<div class="mt-4 flex gap-5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="water_drop">water_drop</span>
+<span class="font-label-bold text-label-bold">65%</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px]" data-icon="air">air</span>
+<span class="font-label-bold text-label-bold">12 km/h</span>
+</div>
+</div>
+</div>
+<!-- Subtle Background Graphic -->
+<div class="absolute top-0 right-0 -mr-6 -mt-6 w-36 h-36 bg-white/10 rounded-full blur-2xl"></div>
+</div>
+</section>
+<!-- Planting Recommendation Box - Urgency Refinement -->
+<section class="px-margin-mobile mb-6">
+<div class="bg-secondary-container rounded-xl p-5 border-2 border-secondary shadow-lg flex gap-4 items-start relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-active:opacity-100 transition-opacity"></div>
+<div class="bg-on-secondary-container p-2.5 rounded-lg shadow-sm flex-shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-secondary-container text-[24px]" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-secondary-fixed mb-1.5 uppercase tracking-widest flex items-center gap-2">
+                        Insight <span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+</h3>
+<p class="font-body-md text-body-md text-on-secondary-fixed leading-snug">
+                        Optimal conditions for planting <span class="font-bold underline decoration-secondary/50 underline-offset-2">Irish Potatoes</span> tomorrow morning. High moisture retention expected.
+                    </p>
+</div>
+</div>
+</section>
+<!-- 7-Day Forecast (Smooth Scroll) -->
+<section class="mb-6">
+<div class="px-margin-mobile flex justify-between items-end mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">7-Day Forecast</h2>
+<span class="font-label-bold text-label-bold text-outline text-[12px] uppercase">Scroll for more</span>
+</div>
+<div class="flex gap-4 overflow-x-auto px-margin-mobile hide-scrollbar snap-x-mandatory py-1">
+<!-- Day Card 1 -->
+<div class="min-w-[104px] snap-center flex-shrink-0 bg-surface border border-outline-variant rounded-xl p-4 flex flex-col items-center cursor-pointer transition-all active:scale-95">
+<span class="font-label-bold text-label-bold text-outline mb-2">Mon</span>
+<span class="material-symbols-outlined text-secondary mb-2 text-[32px]" data-icon="wb_sunny">wb_sunny</span>
+<span class="font-label-bold text-label-bold text-on-surface">26°</span>
+<span class="font-label-bold text-[12px] text-outline">18°</span>
+</div>
+<!-- Day Card 2 (Active) -->
+<div class="min-w-[104px] snap-center flex-shrink-0 bg-primary text-on-primary rounded-xl p-4 flex flex-col items-center shadow-md cursor-pointer transition-all active:scale-95 ring-2 ring-primary ring-offset-2">
+<span class="font-label-bold text-label-bold opacity-80 mb-2">Tue</span>
+<span class="material-symbols-outlined mb-2 text-[32px]" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-label-bold">24°</span>
+<span class="font-label-bold text-[12px] opacity-80">17°</span>
+</div>
+<!-- Day Card 3 -->
+<div class="min-w-[104px] snap-center flex-shrink-0 bg-surface border border-outline-variant rounded-xl p-4 flex flex-col items-center cursor-pointer transition-all active:scale-95">
+<span class="font-label-bold text-label-bold text-outline mb-2">Wed</span>
+<span class="material-symbols-outlined text-error mb-2 text-[32px]" data-icon="thunderstorm">thunderstorm</span>
+<span class="font-label-bold text-label-bold text-on-surface">21°</span>
+<span class="font-label-bold text-[12px] text-outline">16°</span>
+</div>
+<!-- Day Card 4 -->
+<div class="min-w-[104px] snap-center flex-shrink-0 bg-surface border border-outline-variant rounded-xl p-4 flex flex-col items-center cursor-pointer transition-all active:scale-95">
+<span class="font-label-bold text-label-bold text-outline mb-2">Thu</span>
+<span class="material-symbols-outlined text-primary mb-2 text-[32px]" data-icon="partly_cloudy_day">partly_cloudy_day</span>
+<span class="font-label-bold text-label-bold text-on-surface">23°</span>
+<span class="font-label-bold text-[12px] text-outline">17°</span>
+</div>
+<!-- Day Card 5 -->
+<div class="min-w-[104px] snap-center flex-shrink-0 bg-surface border border-outline-variant rounded-xl p-4 flex flex-col items-center cursor-pointer transition-all active:scale-95">
+<span class="font-label-bold text-label-bold text-outline mb-2">Fri</span>
+<span class="material-symbols-outlined text-primary mb-2 text-[32px]" data-icon="wb_sunny">wb_sunny</span>
+<span class="font-label-bold text-label-bold text-on-surface">25°</span>
+<span class="font-label-bold text-[12px] text-outline">18°</span>
+</div>
+</div>
+</section>
+<!-- Environmental Map Card -->
+<section class="px-margin-mobile mb-4">
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-label-bold text-label-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="map">map</span>
+                        Precipitation Map
+                    </h3>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:bg-primary/5 rounded p-1" data-icon="fullscreen">fullscreen</span>
+</div>
+<div class="h-44 w-full relative">
+<img alt="Agricultural topographical view" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB78llWXO6UwRWR8owULTN1Q86aLHth_U0nHdUEfL03A4nnufjUcDVdVpWNNnl5yJ_frafwJFStdeN0_U27lV3_h5gOpo6S_VRQsDMXmgBMg4rbrfnOfYYIakdTKBjh8phDHsWA1dStEgRjrm4CiGIWfQjB66tCe8lGT5MDSdzvuRjgeOa7Z97xOcPInbzNVeq2gD0rUJ8Y1CPwoRqXoGmrjlU7_vLq2ev_2yWBz019fF26pxLTBPBaAjZiLVBcOf7-xN9fyd2pydA">
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Voice Playback Button -->
+<button class="absolute right-6 bottom-20 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-[80] hover:bg-primary-container active:scale-90 transition-all border-2 border-white/20">
+<span class="material-symbols-outlined text-[32px]" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="absolute bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-[70]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-16 h-full transition-opacity active:opacity-60">
+<span class="material-symbols-outlined text-[24px]" data-icon="home">home</span>
+<span class="font-label-bold text-[10px] uppercase mt-0.5">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1 w-16 h-full">
+<span class="material-symbols-outlined text-[24px]" data-icon="cloud" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span class="font-label-bold text-[10px] uppercase mt-0.5">Weather</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-16 h-full transition-opacity active:opacity-60">
+<span class="material-symbols-outlined text-[24px]" data-icon="security">security</span>
+<span class="font-label-bold text-[10px] uppercase mt-0.5">Safety</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-16 h-full transition-opacity active:opacity-60">
+<span class="material-symbols-outlined text-[24px]" data-icon="group">group</span>
+<span class="font-label-bold text-[10px] uppercase mt-0.5">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-16 h-full transition-opacity active:opacity-60">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+<span class="font-label-bold text-[10px] uppercase mt-0.5">Settings</span>
+</button>
+</nav>
+<div class="pixel-bottom-bar"></div>
+</div>
+<script>
+    // Refined card interaction
+    document.querySelectorAll('.snap-center').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.snap-center').forEach(c => {
+                c.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'ring-2', 'ring-primary', 'ring-offset-2');
+                c.classList.add('bg-surface', 'border', 'border-outline-variant');
+                const icon = c.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    if (icon.getAttribute('data-icon') === 'thunderstorm') {
+                        icon.classList.add('text-error');
+                        icon.classList.remove('text-primary', 'text-secondary');
+                    } else if (icon.getAttribute('data-icon') === 'wb_sunny') {
+                        icon.classList.add('text-secondary');
+                        icon.classList.remove('text-primary');
+                    } else {
+                        icon.classList.add('text-primary');
+                    }
+                }
+            });
+            
+            card.classList.remove('bg-surface', 'border', 'border-outline-variant');
+            card.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'ring-2', 'ring-primary', 'ring-offset-2');
+            const cardIcon = card.querySelector('.material-symbols-outlined');
+            if (cardIcon) {
+                cardIcon.classList.remove('text-primary', 'text-error', 'text-secondary');
+            }
+        });
+    });
+
+    const micBtn = document.querySelector('.bg-primary.rounded-full');
+    micBtn.addEventListener('mousedown', () => {
+        micBtn.classList.add('scale-110', 'ring-4', 'ring-secondary-container/50');
+    });
+    micBtn.addEventListener('mouseup', () => {
+        micBtn.classList.remove('scale-110', 'ring-4', 'ring-secondary-container/50');
+    });
+</script>
+</body></html>

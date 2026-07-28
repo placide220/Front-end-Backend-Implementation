@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "primary": "#004307",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#015d16",
+                    "primary-container": "#1a5c1a",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#adf4a0",
+                    "on-tertiary-container": "#83d57e",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#2b6b28",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary-fixed": "#261a00",
+                    "on-primary-container": "#8ed382",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-fixed": "#002204",
+                    "background": "#fcf9f8",
+                    "tertiary": "#00430d",
+                    "on-primary-fixed": "#002202",
+                    "primary-fixed-dim": "#92d886",
+                    "on-surface": "#1c1b1b",
+                    "outline": "#717a6c",
+                    "secondary-fixed": "#ffdfa0",
+                    "surface": "#fcf9f8",
+                    "secondary": "#795900",
+                    "surface-container-highest": "#e5e2e1",
+                    "outline-variant": "#c0c9ba",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container-high": "#ebe7e7",
+                    "surface-container": "#f0edec",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "on-secondary-container": "#6d5000",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#92d886",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "on-surface-variant": "#41493d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "touch-target": "48px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+        }
+        /* Voice button custom styling per Design System */
+        .voice-fab {
+            box-shadow: 0 4px 12px rgba(0, 67, 7, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased mb-20">
+<!-- Top AppBar (From Shared Components JSON) -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface border-b border-outline-variant sticky top-0">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="active:scale-95 transition-transform duration-150 text-primary w-touch-target h-touch-target flex items-center justify-center rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+</header>
+<!-- Page Content Container -->
+<main class="max-w-[800px] mx-auto min-h-screen px-margin-mobile pt-4">
+<!-- Voice Playback Button (Fixed Top Right as per DS) -->
+<button class="fixed top-20 right-4 z-40 voice-fab bg-surface border border-primary text-primary w-touch-target h-touch-target rounded-full flex items-center justify-center transition-transform active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">spatial_audio_off</span>
+</button>
+<!-- Segmented Tab Navigation -->
+<div class="flex items-center gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
+<button class="px-6 py-2 rounded-full border border-outline text-on-surface-variant font-label-bold text-label-bold hover:bg-surface-container-high transition-colors whitespace-nowrap">General Forum</button>
+<button class="px-6 py-2 rounded-full bg-primary-container text-white font-label-bold text-label-bold shadow-md whitespace-nowrap">Women Farmers Circle</button>
+<button class="px-6 py-2 rounded-full border border-outline text-on-surface-variant font-label-bold text-label-bold hover:bg-surface-container-high transition-colors whitespace-nowrap">Cooperative News</button>
+</div>
+<!-- Safe Space Banner -->
+<section class="bg-[#2d6a4f] rounded-xl p-6 mb-8 text-white flex items-center gap-4 relative overflow-hidden">
+<!-- Decorative circle -->
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+<div class="bg-white/20 p-3 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-white text-[32px]">diversity_3</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md mb-1">Women Farmers Circle</h2>
+<p class="font-body-md text-body-md opacity-90">A safe space for women farmers to connect and support each other.</p>
+</div>
+</section>
+<!-- Forum Feed -->
+<div class="space-y-4">
+<!-- Post Card 1 -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-6 hover:shadow-sm transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary/10 overflow-hidden border border-primary/20">
+<img alt="Marie Avatar" class="w-full h-full object-cover" data-alt="A portrait of a smiling Rwandan woman farmer in a vibrant patterned headscarf, captured in soft morning sunlight against a blurred background of green terraced hills. The photography is high-contrast and professional, emphasizing themes of empowerment, agriculture, and rural life in Rwanda with a warm, natural color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuB5mDvYdLDYqfNko-jyj2ai_orq7qPyWkwEadlLAiQcWchm0UHvUMVi5fHK0KnHCoCf_vo4zFjDQvbkc9fkWezOh9tYIo9sH5EE_4YLHYTSO6dFts4FxI4fdMWOfyCPnlxHf7yJeBRCRzTqbmSeZrEYUcyeItrQE37shNvL6JNwbJHLI4BQffk0hRUm4EvI6yo-xnRIOZl8yf18M-i2Pqam0jZORTe6qwgiSl1_zpXvC9N0-HmNiPxsNz2_AiSMCSzG1sPWVWVB0"/>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Marie</p>
+<p class="text-[12px] text-on-surface-variant">2 hours ago • Harvesting</p>
+</div>
+</div>
+<button class="text-on-surface-variant"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Best time for bean harvesting</h3>
+<p class="text-on-surface-variant mb-4 font-body-md">We've noticed that the morning dew helps keep the pods firm. Is anyone else starting their harvest this week in the Northern Province?</p>
+<div class="flex items-center gap-6 pt-4 border-t border-outline-variant">
+<button class="flex items-center gap-2 text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">thumb_up</span>
+<span class="font-label-bold text-label-bold">24</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">8 Comments</span>
+</button>
+<button class="ml-auto flex items-center gap-2 text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</article>
+<!-- Post Card 2 -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-6 hover:shadow-sm transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed overflow-hidden border border-secondary">
+<img alt="Alice Avatar" class="w-full h-full object-cover" data-alt="A close-up photograph of a confident African woman cooperative leader in a modern office setting. She is wearing traditional textile patterns integrated into professional attire. The lighting is high-key and bright, evoking a sense of leadership, reliability, and community development within a modern Rwandan agricultural context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeK6wr1x_bKnVMHp_mZLB8G5917oRrRP00YpcCihR87y3G6jXyQCla-hMWUPqYueabqD2woPRnyPnJTjrWFCVQAMJ47ce91vSzTMisVy2d2-rZPBP6gf9gzjJv5d7cKVvO6beU4pCNU2CWLTzG60bi_sh2ofxL3RYJeZBAxboSy_BSQ7_jSU-8bQ668Ljdu0PfkKqCzoa0Q99ul0yu1iGi2rijGTTKLbaagUfxNywuGnVWi6bhqsa3NeeGxV3qFrU2qp19koYhEcQ"/>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Alice</p>
+<p class="text-[12px] text-on-surface-variant">5 hours ago • Cooperative</p>
+</div>
+</div>
+<button class="text-on-surface-variant"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2 text-on-surface">Cooperative meeting notes</h3>
+<p class="text-on-surface-variant mb-4 font-body-md">Sharing the key points from our Tuesday meeting regarding the new organic fertilizer distribution. Please review before Friday's group session.</p>
+<div class="flex items-center gap-6 pt-4 border-t border-outline-variant">
+<button class="flex items-center gap-2 text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">thumb_up</span>
+<span class="font-label-bold text-label-bold">12</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-bold text-label-bold">3 Comments</span>
+</button>
+<button class="ml-auto flex items-center gap-2 text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</article>
+<!-- Community Card with Bento style image -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden hover:shadow-sm transition-shadow">
+<div class="aspect-[16/9] w-full bg-surface-dim relative">
+<img alt="Community Discussion" class="w-full h-full object-cover" data-alt="A group of diverse women farmers in Rwanda sitting in a circular forum under a large acacia tree, engaged in an earnest community discussion. The scene is illuminated by soft, golden-hour sunlight filtering through leaves. The visual style is documentary-like, high-contrast, and celebrates collective empowerment and rural resilience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHi5Lf_KrbMrMNyJo5B_mLbhtN_GMeND4VkcpmgZxxJg90sffLUYj9K7GTyYGTkbXhTJylcKiQdL7kNP0PCprZGmW3Xq-h4TfR1QAZQe4CU8qbNtW04wbFHUCllQSFm_48jUHES8dVmlNkAsJ5wld2Z6TvQHRbu0AUwzYqh3l6E5lwWcYCI_XJpgHaT7SmwnknsixWsfxYY7CeK3nWXaIIHO9PELleukAUzHh8iASAcwuFmwjj5Ur28Z-zJqcy29ibT-vLkBlvJi4"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-bold text-label-bold shadow-sm">Upcoming Event</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md mb-2">Regional Women's Seed Exchange</h3>
+<p class="text-on-surface-variant mb-4 font-body-md">Join us this Sunday at the Community Center for our monthly seed exchange. Bring your local heritage seeds!</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center text-[10px] font-bold">M</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">A</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-button-text text-button-text active:scale-95 transition-transform">Join Discussion</button>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Amber Floating Action Button (FAB) -->
+<button class="fixed bottom-20 right-6 z-50 bg-[#FFBF00] text-black w-[56px] h-[56px] rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-90 hover:brightness-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_comment</span>
+</button>
+<!-- Bottom Navigation Bar (From Shared Components JSON) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer hover:bg-surface-container-low transition-colors w-1/5">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer hover:bg-surface-container-low transition-colors w-1/5">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer hover:bg-surface-container-low transition-colors w-1/5">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</div>
+<!-- Active Tab: Community -->
+<div class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1 w-1/5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant pt-2 cursor-pointer hover:bg-surface-container-low transition-colors w-1/5">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</div>
+</nav>
+</body></html>

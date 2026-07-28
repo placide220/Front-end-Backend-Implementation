@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .safe-area-pb {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#795900",
+                      "on-secondary-container": "#6d5000",
+                      "on-surface-variant": "#41493d",
+                      "primary-fixed": "#adf4a0",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary-container": "#ffbf00",
+                      "on-secondary-fixed": "#261a00",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c0c9ba",
+                      "surface-variant": "#e5e2e1",
+                      "primary": "#004307",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#2b6b28",
+                      "inverse-surface": "#313030",
+                      "tertiary": "#00430d",
+                      "tertiary-fixed": "#a3f69c",
+                      "surface-container": "#f0edec",
+                      "surface-bright": "#fcf9f8",
+                      "on-surface": "#1c1b1b",
+                      "secondary-fixed": "#ffdfa0",
+                      "primary-container": "#1a5c1a",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "inverse-primary": "#92d886",
+                      "surface": "#fcf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "on-primary-fixed": "#002202",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "outline": "#717a6c",
+                      "on-tertiary-container": "#83d57e",
+                      "background": "#fcf9f8",
+                      "on-primary-fixed-variant": "#0e5211",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#fbbc00",
+                      "primary-fixed-dim": "#92d886",
+                      "tertiary-container": "#015d16",
+                      "on-error": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-tertiary-fixed": "#002204",
+                      "on-primary-container": "#8ed382"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "margin-mobile": "20px",
+                      "gutter": "16px",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "label-bold": ["Atkinson Hyperlegible Next"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex justify-center items-start">
+<!-- iPhone 11 Pro Max / iPhone 12 Frame Emulator -->
+<div class="relative w-full max-w-[414px] min-h-[896px] bg-surface shadow-2xl overflow-hidden flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-high border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile h-touch-target sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary active:scale-95 transition-transform" data-icon="menu">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary active:scale-95 transition-transform" data-icon="record_voice_over">record_voice_over</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-margin-mobile pt-6 pb-24 space-y-6">
+<!-- Greeting -->
+<section class="space-y-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good morning, Claudine.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is your agricultural overview for today.</p>
+</section>
+<!-- Amber Weather Card -->
+<div class="bg-secondary-container rounded-xl p-6 border border-outline-variant relative overflow-hidden active:opacity-90 transition-opacity">
+<!-- Background Pattern -->
+<div class="absolute right-[-20px] top-[-20px] opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="cloud">cloud</span>
+</div>
+<div class="relative z-10 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="bg-on-secondary-fixed text-secondary-fixed p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="partly_sunny">partly_cloudy_day</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-secondary-fixed-variant uppercase tracking-wider">Weather Alert</p>
+<p class="font-headline-md text-headline-md text-on-secondary-fixed">24°C • Musanze</p>
+</div>
+</div>
+</div>
+<div class="bg-on-secondary-fixed/5 rounded-lg p-3 border border-on-secondary-fixed/10">
+<p class="font-body-md text-body-md text-on-secondary-fixed font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="lightbulb">lightbulb</span>
+                            Planting Tip
+                        </p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant mt-1 leading-snug">
+                            Light rain expected this afternoon. Ideal for transplanting your potato seedlings to ensure soil moisture retention.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Buttons -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Weather -->
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="cloud">cloud</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface block">Weather</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant block">Forecasts &amp; Alerts</span>
+</div>
+</button>
+<!-- Safety -->
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center group-hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[32px]" data-icon="security">security</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface block">Safety</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant block">Emergency Support</span>
+</div>
+</button>
+<!-- Community -->
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="groups">groups</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface block">Community</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant block">Farmer Network</span>
+</div>
+</button>
+<!-- Cooperative -->
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface block">Cooperative</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant block">Member Services</span>
+</div>
+</button>
+</div>
+<!-- Recent Updates / Cooperative Status -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Cooperative Feed</h3>
+<button class="text-primary font-label-bold text-label-bold">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex gap-4 p-4 bg-surface rounded-xl border border-outline-variant">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close up photograph of healthy green potato plants growing in rich, dark volcanic Rwandan soil. The lighting is bright and natural, reflecting a clear morning on a hillside farm. The focus is sharp on the leaves, showing intricate details and textures, conveying agricultural growth and productivity within a modern light-mode interface aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVYEy0_-2Com0ZrMondrb3mCmDTR3Ng3gsLPRL5KgwVHrC1mBRjqe9V--JwE-qkrz3m19MM2lUZs18a1sIqrjZ66qNRdPZOTKDoFwF2d9bO77XvK_P0ssVg6qzNmC1BjP3_WVsYY6jUgng8gQg5SVLxBT_lQHe_3RpLQ0dAzfSF88sTQVjAqsMlnKNb-FiCvPEfGBMZXS-Ja1Ff2QOggnd5sHpH0aADwuhaWUjXJxlX-afH-lsp9_Zu92oMthBgkOpMAkg3Yj4Zg8"/>
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label-bold text-label-bold text-primary">New Market Price</span>
+<p class="font-body-md text-body-md text-on-surface">Irish Potatoes: 450 RWF/kg</p>
+<span class="text-xs text-on-surface-variant">2 hours ago</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface dark:bg-surface-container-lowest px-2 pb-2 border-t border-outline-variant dark:border-outline safe-area-pb">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary dark:border-inverse-primary pt-1 w-1/5 h-touch-target active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</a>
+<!-- Weather -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5 h-touch-target active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<!-- Voice -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5 h-touch-target active:opacity-80 transition-opacity" href="#">
+<div class="w-12 h-12 bg-primary flex items-center justify-center rounded-full mb-1 shadow-lg -mt-8 border-4 border-surface">
+<span class="material-symbols-outlined text-white" data-icon="mic">mic</span>
+</div>
+<span class="font-label-bold text-label-bold">Voice</span>
+</a>
+<!-- Safety -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5 h-touch-target active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 w-1/5 h-touch-target active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-bold text-label-bold">More</span>
+</a>
+</nav>
+<!-- Voice Playback Floating Button (Contextual for Dashboard) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-xl flex items-center justify-center z-40 active:scale-90 transition-transform border border-primary/20">
+<span class="material-symbols-outlined text-[28px]" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+<script>
+        // Simple ripple-like effect for grid buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.width = '0';
+                ripple.style.height = '0';
+                ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.transition = 'width 0.6s, height 0.6s, opacity 0.6s';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                requestAnimationFrame(() => {
+                    ripple.style.width = '300px';
+                    ripple.style.height = '300px';
+                    ripple.style.opacity = '0';
+                });
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>

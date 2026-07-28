@@ -1,0 +1,322 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Atkinson Hyperlegible Next', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .safe-area-pb {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Pixel 4 Frame Mockup Styles */
+        .pixel-4-frame {
+            width: 370px;
+            height: 760px;
+            background: #1a1a1a;
+            border-radius: 36px;
+            padding: 12px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .pixel-4-screen {
+            width: 100%;
+            height: 100%;
+            background: #fcf9f8;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pixel-4-bezel-top {
+            height: 24px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 60;
+        }
+        .pixel-4-speaker {
+            width: 40px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#ebe7e7",
+                      "secondary": "#795900",
+                      "on-secondary-container": "#6d5000",
+                      "on-surface-variant": "#41493d",
+                      "primary-fixed": "#adf4a0",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary-container": "#ffbf00",
+                      "on-secondary-fixed": "#261a00",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c0c9ba",
+                      "surface-variant": "#e5e2e1",
+                      "primary": "#004307",
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#2b6b28",
+                      "inverse-surface": "#313030",
+                      "tertiary": "#00430d",
+                      "tertiary-fixed": "#a3f69c",
+                      "surface-container": "#f0edec",
+                      "surface-bright": "#fcf9f8",
+                      "on-surface": "#1c1b1b",
+                      "secondary-fixed": "#ffdfa0",
+                      "primary-container": "#1a5c1a",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "inverse-primary": "#92d886",
+                      "surface": "#fcf9f8",
+                      "surface-dim": "#dcd9d9",
+                      "on-primary-fixed": "#002202",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "outline": "#717a6c",
+                      "on-tertiary-container": "#83d57e",
+                      "background": "#fcf9f8",
+                      "on-primary-fixed-variant": "#0e5211",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#fbbc00",
+                      "primary-fixed-dim": "#92d886",
+                      "tertiary-container": "#015d16",
+                      "on-error": "#ffffff",
+                      "on-background": "#1c1b1b",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-tertiary-fixed": "#002204",
+                      "on-primary-container": "#8ed382"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "margin-mobile": "20px",
+                      "gutter": "16px",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "label-bold": ["Atkinson Hyperlegible Next"],
+                      "button-text": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-slate-300 min-h-screen flex justify-center items-center p-4">
+<!-- Pixel 4 Frame -->
+<div class="pixel-4-frame">
+<div class="pixel-4-bezel-top">
+<div class="pixel-4-speaker"></div>
+</div>
+<div class="pixel-4-screen">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary text-2xl" data-icon="menu">menu</button>
+<h1 class="font-headline-md text-xl font-bold text-primary tracking-tight">AgroSafe</h1>
+</div>
+<button class="material-symbols-outlined text-primary text-2xl" data-icon="account_circle">account_circle</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-5 pt-8 pb-28 space-y-8">
+<!-- Focal Greeting -->
+<section class="space-y-1">
+<h2 class="font-headline-lg-mobile text-[28px] leading-tight text-on-surface">Good morning, <span class="text-primary">Claudine.</span></h2>
+<p class="font-body-md text-on-surface-variant">Here's your agricultural brief for today.</p>
+</section>
+<!-- Focal Weather Alert Card -->
+<div class="bg-secondary-container rounded-[24px] p-6 shadow-sm relative overflow-hidden active:scale-[0.98] transition-transform">
+<!-- Decorative Cloud Icon -->
+<div class="absolute right-[-20px] top-[-10px] opacity-15">
+<span class="material-symbols-outlined text-[120px] text-on-secondary-container" data-icon="cloud">cloud</span>
+</div>
+<div class="relative z-10 space-y-5">
+<div class="flex items-center gap-4">
+<div class="bg-on-secondary-fixed text-secondary-fixed w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-2xl" data-icon="wb_sunny">wb_sunny</span>
+</div>
+<div>
+<p class="font-label-bold text-xs text-on-secondary-fixed-variant uppercase tracking-[0.1em]">Weather Alert</p>
+<p class="font-headline-md text-xl text-on-secondary-fixed">24°C • Musanze</p>
+</div>
+</div>
+<div class="bg-on-secondary-fixed/5 rounded-2xl p-4 border border-on-secondary-fixed/10 backdrop-blur-sm">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-sm text-on-secondary-fixed" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-bold text-sm text-on-secondary-fixed">Planting Tip</span>
+</div>
+<p class="font-body-md text-sm text-on-secondary-fixed-variant leading-relaxed">
+                            Light rain expected this afternoon. Ideal for transplanting potato seedlings for moisture retention.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Buttons (Consistent Sizing & Iconography) -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Weather -->
+<button class="bg-surface-container-low border border-outline-variant rounded-[20px] p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="cloud">cloud</span>
+</div>
+<div>
+<span class="font-headline-md text-base text-on-surface block mb-1">Weather</span>
+<span class="font-body-md text-[13px] text-on-surface-variant leading-tight block">Forecasts &amp; Alerts</span>
+</div>
+</button>
+<!-- Safety -->
+<button class="bg-surface-container-low border border-outline-variant rounded-[20px] p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/20 flex items-center justify-center group-hover:bg-secondary-container/40 transition-colors">
+<span class="material-symbols-outlined text-secondary text-[28px]" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<div>
+<span class="font-headline-md text-base text-on-surface block mb-1">Safety</span>
+<span class="font-body-md text-[13px] text-on-surface-variant leading-tight block">Emergency Help</span>
+</div>
+</button>
+<!-- Community -->
+<button class="bg-surface-container-low border border-outline-variant rounded-[20px] p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="groups">groups</span>
+</div>
+<div>
+<span class="font-headline-md text-base text-on-surface block mb-1">Community</span>
+<span class="font-body-md text-[13px] text-on-surface-variant leading-tight block">Farmer Network</span>
+</div>
+</button>
+<!-- Cooperative -->
+<button class="bg-surface-container-low border border-outline-variant rounded-[20px] p-5 flex flex-col items-start gap-4 hover:bg-surface-container-high active:scale-95 transition-all text-left group">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/10 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]" data-icon="storefront">storefront</span>
+</div>
+<div>
+<span class="font-headline-md text-base text-on-surface block mb-1">Co-op</span>
+<span class="font-body-md text-[13px] text-on-surface-variant leading-tight block">Member Center</span>
+</div>
+</button>
+</div>
+<!-- News/Feed Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-lg text-on-surface">Latest Updates</h3>
+<button class="text-primary font-label-bold text-sm">See all</button>
+</div>
+<div class="flex gap-4 p-4 bg-white rounded-2xl border border-outline-variant shadow-sm active:bg-surface-container-low transition-colors">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img alt="Irish potato market" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVYEy0_-2Com0ZrMondrb3mCmDTR3Ng3gsLPRL5KgwVHrC1mBRjqe9V--JwE-qkrz3m19MM2lUZs18a1sIqrjZ66qNRdPZOTKDoFwF2d9bO77XvK_P0ssVg6qzNmC1BjP3_WVsYY6jUgng8gQg5SVLxBT_lQHe_3RpLQ0dAzfSF88sTQVjAqsMlnKNb-FiCvPEfGBMZXS-Ja1Ff2QOggnd5sHpH0aADwuhaWUjXJxlX-afH-lsp9_Zu92oMthBgkOpMAkg3Yj4Zg8">
+</div>
+<div class="flex flex-col justify-center gap-0.5">
+<span class="font-label-bold text-xs text-primary uppercase tracking-wider">Market Price Update</span>
+<p class="font-body-md text-[15px] font-bold text-on-surface">Irish Potatoes: 450 RWF/kg</p>
+<span class="text-[11px] text-on-surface-variant">Posted 2 hours ago</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Anchored Bottom Navigation -->
+<nav class="absolute bottom-0 left-0 w-full h-[72px] bg-white border-t border-outline-variant flex justify-around items-center px-2 z-[60] safe-area-pb">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary w-1/5 h-full relative" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-bold text-[11px] mt-1">Home</span>
+<div class="absolute top-0 w-12 h-1 bg-primary rounded-b-full"></div>
+</a>
+<!-- Weather -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-1/5 h-full opacity-70" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="wb_cloudy">wb_cloudy</span>
+<span class="font-label-bold text-[11px] mt-1">Forecast</span>
+</a>
+<!-- Floating Voice Action -->
+<div class="w-1/5 flex justify-center h-full relative">
+<button class="absolute -top-6 w-14 h-14 bg-primary text-white rounded-2xl shadow-lg flex items-center justify-center border-4 border-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[28px]" data-icon="mic">mic</span>
+</button>
+<span class="font-label-bold text-[11px] text-primary self-end pb-1 mt-auto">Voice</span>
+</div>
+<!-- Safety -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-1/5 h-full opacity-70" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="shield">shield</span>
+<span class="font-label-bold text-[11px] mt-1">Safety</span>
+</a>
+<!-- More -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-1/5 h-full opacity-70" href="#">
+<span class="material-symbols-outlined text-[24px]" data-icon="grid_view">grid_view</span>
+<span class="font-label-bold text-[11px] mt-1">More</span>
+</a>
+</nav>
+<!-- Floating Playback Button -->
+<button class="fixed right-6 bottom-[92px] w-14 h-14 bg-surface shadow-lg border border-outline-variant text-primary rounded-full flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]" data-icon="volume_up">volume_up</span>
+</button>
+</div>
+</div>
+<script>
+    // Ripple Effect Logic
+    document.querySelectorAll('button, a').forEach(el => {
+        el.addEventListener('mousedown', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const ripple = document.createElement('span');
+            ripple.className = 'absolute bg-white/20 rounded-full pointer-events-none transform -translate-x-1/2 -translate-y-1/2 transition-all duration-700';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = '0px';
+            ripple.style.height = '0px';
+            
+            this.style.position = 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            requestAnimationFrame(() => {
+                ripple.style.width = '300px';
+                ripple.style.height = '300px';
+                ripple.style.opacity = '0';
+            });
+            
+            setTimeout(() => ripple.remove(), 700);
+        });
+    });
+</script>
+</body></html>

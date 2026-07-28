@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Scam Alerts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-container": "#83d57e",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#261a00",
+                    "on-surface-variant": "#41493d",
+                    "on-background": "#1c1b1b",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#6d5000",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "primary-fixed": "#adf4a0",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#2b6b28",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#92d886",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "outline": "#717a6c",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-fixed": "#002202",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-primary-container": "#8ed382",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "primary-container": "#1a5c1a",
+                    "outline-variant": "#c0c9ba",
+                    "on-tertiary-fixed": "#002204",
+                    "primary-fixed-dim": "#92d886",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#015d16",
+                    "tertiary-fixed": "#a3f69c",
+                    "background": "#fcf9f8",
+                    "primary": "#004307",
+                    "tertiary": "#00430d",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "secondary": "#795900",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "64px",
+                    "touch-target": "48px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "400px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<nav class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline docked full-width top-0 sticky">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 transition-transform duration-150 p-2 rounded-full" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors active:scale-95 transition-transform duration-150 p-2 rounded-full" data-icon="volume_up" id="voice-playback">volume_up</button>
+</nav>
+<!-- Content Canvas -->
+<main class="max-w-[800px] mx-auto pb-32">
+<!-- Red Active Alert Banner -->
+<div class="bg-error text-on-error flex items-center gap-3 py-4 px-margin-mobile md:px-margin-desktop animate-pulse">
+<span class="material-symbols-outlined fill-icon text-[32px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-bold text-label-bold">Active Scam Alert in Your Area</span>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop mt-base">
+<!-- Primary Alert Card -->
+<section class="mt-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-bold text-[12px] uppercase">Urgent Warning</div>
+<span class="text-on-surface-variant font-label-bold">Jan 24, 2024</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Fake "Ganza-Growth" Fertiliser</h2>
+<p class="text-body-md text-on-surface-variant mb-6">Reports indicate counterfeit bags of "Ganza-Growth" are being sold at local markets in Musanze. The fake product contains mostly sand and harmful chemicals that will destroy your soil quality.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+<div class="bg-white border-2 border-primary-container p-4 rounded-lg">
+<h3 class="font-label-bold text-primary-container flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" data-icon="search">search</span> How to Identify
+                            </h3>
+<ul class="text-body-md text-on-surface list-disc pl-5 space-y-1">
+<li>Incorrect logo color (Blue instead of Green)</li>
+<li>No official certification stamp</li>
+<li>Price is 40% lower than standard</li>
+</ul>
+</div>
+<div class="bg-error-container p-4 rounded-lg">
+<h3 class="font-label-bold text-on-error-container flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span> Purchased Already?
+                            </h3>
+<p class="text-body-md text-on-error-container">Do not apply to crops. Keep the receipt and report to your cooperative officer immediately for legal documentation.</p>
+</div>
+</div>
+<img class="w-full h-48 object-cover rounded-lg border border-outline-variant mb-4" data-alt="A macro close-up of low-quality, dusty grey sand mixed with unidentified chemical pellets, intended to represent counterfeit agricultural fertilizer. The image is shot with high contrast and sharp detail to emphasize the gritty, untrustworthy texture of the material. The lighting is harsh and direct, reflecting a modern light-mode aesthetic focused on clarity and safety identification." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsU3WIiMuyIYhujNZCttiy1r_Ik2lsholcRql-Z-t9-NANAb6T7WVBDx-KW_GQ6UcrTYkN_zGt3AL9bOxYS8fNXPVSrnZ1D3EHrzgrVDAoih4Ywvd6jmeV2z2lfrDkQirM6Twd6oVSNuhJE-mnRap4mRfmkeV11S0oEMz9dFtGei5dcUyUgJM5OfyrO047fGD8G7I5Gbvt7IzS24qWVg1Wf21_ec7LNB0sPZB9ub7AqcctsyL3LHdsR-gIzX_RsRVwarzLarVhreo"/>
+</div>
+</section>
+<!-- District History -->
+<section class="mt-12">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Alerts in Musanze</h2>
+<span class="text-primary font-label-bold cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-4">
+<!-- Previous Scam 1 -->
+<div class="flex gap-4 p-4 bg-surface border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="call_missed">call_missed</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-bold text-on-surface group-hover:text-primary">Fake Seeds SMS Phishing</h4>
+<span class="text-[12px] text-on-surface-variant">Dec 12, 2023</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1">Avoid clicking links in SMS messages offering free seed delivery from unknown numbers.</p>
+</div>
+</div>
+<!-- Previous Scam 2 -->
+<div class="flex gap-4 p-4 bg-surface border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="inventory">inventory</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-bold text-on-surface group-hover:text-primary">Stolen Equipment Resale</h4>
+<span class="text-[12px] text-on-surface-variant">Nov 28, 2023</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1">Unauthorized dealers selling Irrigation pumps at Shyorongi market.</p>
+</div>
+</div>
+<!-- Previous Scam 3 -->
+<div class="flex gap-4 p-4 bg-surface border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="person_alert">person_alert</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-label-bold text-on-surface group-hover:text-primary">Fake Insurance Agents</h4>
+<span class="text-[12px] text-on-surface-variant">Oct 15, 2023</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-1">Be cautious of individuals posing as Government Agricultural Insurance collectors.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Report Button -->
+<div class="mt-12 mb-8">
+<button class="w-full bg-secondary-container text-on-secondary-container py-4 rounded-xl font-button-text flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all hover:bg-secondary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+                    Report a Scam
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-bold text-[12px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-bold text-[12px]">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-bold text-[12px]">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-bold text-[12px]">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container w-full h-full active:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-bold text-[12px]">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple voice playback visual feedback
+        const voiceBtn = document.getElementById('voice-playback');
+        let isPlaying = false;
+
+        voiceBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                voiceBtn.classList.add('text-secondary-container');
+                voiceBtn.innerText = 'pause_circle';
+                // Animation logic could go here
+            } else {
+                voiceBtn.classList.remove('text-secondary-container');
+                voiceBtn.innerText = 'volume_up';
+            }
+        });
+
+        // Interactive hover states for scam cards
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateX(4px)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0px)';
+            });
+        });
+    </script>
+</body></html>

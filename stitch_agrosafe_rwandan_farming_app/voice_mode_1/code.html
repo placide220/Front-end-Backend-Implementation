@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Voice Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e7",
+                    "secondary": "#795900",
+                    "on-secondary-container": "#6d5000",
+                    "on-surface-variant": "#41493d",
+                    "primary-fixed": "#adf4a0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#ffbf00",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c0c9ba",
+                    "surface-variant": "#e5e2e1",
+                    "primary": "#004307",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6b28",
+                    "inverse-surface": "#313030",
+                    "tertiary": "#00430d",
+                    "tertiary-fixed": "#a3f69c",
+                    "surface-container": "#f0edec",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed": "#ffdfa0",
+                    "primary-container": "#1a5c1a",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "inverse-primary": "#92d886",
+                    "surface": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#002202",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "outline": "#717a6c",
+                    "on-tertiary-container": "#83d57e",
+                    "background": "#fcf9f8",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "primary-fixed-dim": "#92d886",
+                    "tertiary-container": "#015d16",
+                    "on-error": "#ffffff",
+                    "on-background": "#1c1b1b",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-tertiary-fixed": "#002204",
+                    "on-primary-container": "#8ed382"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "16px",
+                    "touch-target": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.2; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .mic-pulse {
+            position: absolute;
+            border-radius: 9999px;
+            background: white;
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+        }
+        .wave-bar {
+            width: 4px;
+            background: white;
+            border-radius: 2px;
+            animation: wave-anim 1.2s ease-in-out infinite;
+        }
+        @keyframes wave-anim {
+            0%, 100% { height: 8px; }
+            50% { height: 24px; }
+        }
+        /* iPhone 11 Frame Styles */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            border: 12px solid #1c1b1b;
+            border-radius: 60px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5);
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #1c1b1b;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 60;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-high flex items-center justify-center min-h-screen p-4 font-body-md">
+<!-- iPhone 11 Container -->
+<div class="phone-frame">
+<div class="phone-notch"></div>
+<!-- App Content Canvas -->
+<main class="w-full h-full bg-primary-container flex flex-col items-center justify-between py-12 px-margin-mobile relative overflow-hidden">
+<!-- Atmospheric Background Texture -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<!-- Top Header -->
+<header class="w-full text-center z-10 pt-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary">AgroSafe</h1>
+<p class="font-label-bold text-label-bold text-on-primary-container opacity-80 mt-1 uppercase tracking-widest">Voice Assistant</p>
+</header>
+<!-- Center Listening UI -->
+<div class="flex flex-col items-center justify-center flex-1 w-full z-10">
+<div class="relative flex items-center justify-center w-48 h-48 mb-8">
+<!-- Pulse Effects -->
+<div class="mic-pulse w-full h-full" style="animation-delay: 0s;"></div>
+<div class="mic-pulse w-full h-full" style="animation-delay: 0.5s;"></div>
+<!-- Main Mic Button -->
+<button class="relative bg-white w-32 h-32 rounded-full flex items-center justify-center shadow-2xl active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-primary text-[64px]" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+<div class="text-center">
+<h2 class="font-headline-md text-headline-md text-on-primary mb-2">Listening...</h2>
+<div class="voice-wave justify-center">
+<div class="wave-bar" style="animation-delay: 0.1s"></div>
+<div class="wave-bar" style="animation-delay: 0.3s"></div>
+<div class="wave-bar" style="animation-delay: 0.2s"></div>
+<div class="wave-bar" style="animation-delay: 0.4s"></div>
+<div class="wave-bar" style="animation-delay: 0.1s"></div>
+</div>
+</div>
+</div>
+<!-- Suggestion Grid (Bento Style) -->
+<div class="w-full grid grid-cols-1 gap-base z-10 mb-8">
+<p class="font-label-bold text-label-bold text-on-primary-container text-center mb-2">Try saying</p>
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex items-center gap-4 active:bg-white/20 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary">"What is the weather today?"</p>
+</div>
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex items-center gap-4 active:bg-white/20 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[20px]" data-icon="security">security</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary">"Check my local safety alerts"</p>
+</div>
+<div class="bg-white/10 border border-white/20 p-4 rounded-xl flex items-center gap-4 active:bg-white/20 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[20px]" data-icon="group">group</span>
+</div>
+<p class="font-body-md text-body-md text-on-primary">"Contact my cooperative leader"</p>
+</div>
+</div>
+<!-- Footer Action -->
+<footer class="w-full flex justify-center z-10 pb-4">
+<a class="font-button-text text-button-text text-on-primary-container hover:text-white transition-colors flex items-center gap-2 underline underline-offset-4 decoration-white/30" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+                    Exit Voice Mode
+                </a>
+</footer>
+<!-- Aesthetic Background Gradient -->
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+</main>
+<!-- Home Indicator -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/40 rounded-full z-50"></div>
+</div>
+<!-- Background Decoration (Desktop Only) -->
+<div class="hidden lg:block fixed -top-24 -left-24 w-96 h-96 bg-primary-container rounded-full blur-3xl opacity-20"></div>
+<div class="hidden lg:block fixed -bottom-24 -right-24 w-96 h-96 bg-secondary-container rounded-full blur-3xl opacity-20"></div>
+<script>
+        // Simulate voice bar activity
+        const bars = document.querySelectorAll('.wave-bar');
+        setInterval(() => {
+            bars.forEach(bar => {
+                const randomHeight = Math.floor(Math.random() * 20) + 8;
+                bar.style.height = `${randomHeight}px`;
+            });
+        }, 150);
+
+        // Micro-interaction for feedback
+        document.querySelectorAll('.cursor-pointer').forEach(item => {
+            item.addEventListener('click', () => {
+                const command = item.querySelector('p').innerText;
+                console.log('Voice Command Triggered:', command);
+                // Visual feedback for command selection
+                item.classList.add('bg-secondary-container/40');
+                setTimeout(() => {
+                    item.classList.remove('bg-secondary-container/40');
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

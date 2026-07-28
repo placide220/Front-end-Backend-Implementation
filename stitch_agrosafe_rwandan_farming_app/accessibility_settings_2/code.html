@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom Toggle Styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            background-color: #1a5c1a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #adf4a0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dcd9d9",
+                      "surface-container-low": "#f6f3f2",
+                      "on-primary-container": "#8ed382",
+                      "primary-container": "#1a5c1a",
+                      "outline-variant": "#c0c9ba",
+                      "on-tertiary-fixed": "#002204",
+                      "tertiary-fixed-dim": "#88d982",
+                      "surface-container-high": "#ebe7e7",
+                      "on-primary-fixed": "#002202",
+                      "outline": "#717a6c",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e5e2e1",
+                      "inverse-primary": "#92d886",
+                      "surface-container": "#f0edec",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "secondary-fixed": "#ffdfa0",
+                      "on-secondary": "#ffffff",
+                      "background": "#fcf9f8",
+                      "tertiary": "#00430d",
+                      "primary": "#004307",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "secondary": "#795900",
+                      "tertiary-container": "#015d16",
+                      "inverse-on-surface": "#f3f0ef",
+                      "tertiary-fixed": "#a3f69c",
+                      "primary-fixed-dim": "#92d886",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#ffbf00",
+                      "on-tertiary-container": "#83d57e",
+                      "inverse-surface": "#313030",
+                      "error-container": "#ffdad6",
+                      "surface": "#fcf9f8",
+                      "surface-bright": "#fcf9f8",
+                      "surface-tint": "#2b6b28",
+                      "on-secondary-container": "#6d5000",
+                      "primary-fixed": "#adf4a0",
+                      "on-primary-fixed-variant": "#0e5211",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "secondary-fixed-dim": "#fbbc00",
+                      "on-secondary-fixed": "#261a00",
+                      "on-surface-variant": "#41493d",
+                      "on-background": "#1c1b1b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "touch-target": "48px"
+              },
+              "fontFamily": {
+                      "label-bold": ["Atkinson Hyperlegible Next"],
+                      "body-lg": ["Atkinson Hyperlegible Next"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Atkinson Hyperlegible Next"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "button-text": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "400px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md">
+<!-- Top AppBar (from JSON context) -->
+<header class="bg-surface docked full-width top-0 z-50 border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile h-touch-target">
+<div class="flex items-center gap-4">
+<button aria-label="Menu" class="active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Accessibility</h1>
+</div>
+<button aria-label="Voice Command" class="active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined">record_voice_over</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-[800px] mx-auto px-margin-mobile py-8 space-y-gutter">
+<!-- Descriptive Header -->
+<section class="mb-8">
+<p class="text-on-surface-variant font-body-lg text-body-lg">
+                Customize your AgroSafe experience to better suit your needs while in the field.
+            </p>
+</section>
+<!-- Setting Rows -->
+<div class="space-y-4">
+<!-- Voice Guidance -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex items-start justify-between gap-4">
+<div class="flex-1">
+<h2 class="font-label-bold text-headline-md text-primary mb-1">Voice Guidance</h2>
+<p class="text-on-surface-variant">Hear audio descriptions and spoken navigation instructions during your farm activities.</p>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in mt-1">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-outline appearance-none cursor-pointer focus:outline-none transition-all duration-300 right-6 checked:right-0 checked:border-primary-container" id="voice_guidance" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-300" for="voice_guidance"></label>
+</div>
+</div>
+<!-- Large Text -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex items-start justify-between gap-4">
+<div class="flex-1">
+<h2 class="font-label-bold text-headline-md text-primary mb-1">Large Text</h2>
+<p class="text-on-surface-variant">Increase the size of text across the application for easier reading in bright sunlight.</p>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in mt-1">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-outline appearance-none cursor-pointer focus:outline-none transition-all duration-300 right-6 checked:right-0 checked:border-primary-container" id="large_text" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-300" for="large_text"></label>
+</div>
+</div>
+<!-- High Contrast Mode -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex items-start justify-between gap-4">
+<div class="flex-1">
+<h2 class="font-label-bold text-headline-md text-primary mb-1">High Contrast Mode</h2>
+<p class="text-on-surface-variant">Switch to a black-on-amber color profile to maximize visibility in outdoor environments.</p>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in mt-1">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-outline appearance-none cursor-pointer focus:outline-none transition-all duration-300 right-6 checked:right-0 checked:border-primary-container" id="high_contrast" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-300" for="high_contrast"></label>
+</div>
+</div>
+<!-- Simplified Home Screen -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-6 flex items-start justify-between gap-4">
+<div class="flex-1">
+<h2 class="font-label-bold text-headline-md text-primary mb-1">Simplified Home Screen</h2>
+<p class="text-on-surface-variant">Show only essential tools and emergency alerts on your dashboard for quicker access.</p>
+</div>
+<div class="relative inline-block w-12 align-middle select-none transition duration-200 ease-in mt-1">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-outline appearance-none cursor-pointer focus:outline-none transition-all duration-300 right-6 checked:right-0 checked:border-primary-container" id="simplified_home" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors duration-300" for="simplified_home"></label>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="pt-8 pb-12">
+<button class="w-full h-touch-target bg-primary-container text-on-primary font-button-text text-button-text rounded-xl shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">record_voice_over</span>
+                Try Voice Guidance
+            </button>
+</div>
+<!-- Illustration Component -->
+<div class="w-full rounded-2xl overflow-hidden mb-8 border border-outline-variant">
+<img alt="Agricultural Landscape" class="w-full h-48 object-cover" data-alt="A lush green Rwandan hillside farm under bright, natural daylight. The image is captured with a high-contrast aesthetic, emphasizing the vibrant greens and structured terraced fields typical of the local agriculture. The mood is empowering and reliable, reflecting the professional yet accessible nature of the brand's digital presence for cooperative farmers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQRPKd1qpZtftQurG0mr74gFFkXDLoUlbmIDtfSveqyEWSPW7gKzXEpwbGNX0YR5IyqJ-vDilibDCKyxpsop5zcS_azjiM986TgQBciql7-H8_EspHtr59fTU4fEiOrsm-AbLBwaUbNv_a18WUI-g2JK3plpXog-GRRcO9AZWLUQ8tyCQSXOHXF0SbCnw7eFiGyNSKpzglfMaYuj6pyZFbBJfFk82pD0o6hQmDE2Bcv_oREzrBupNvTFleo_U3ZlO2tqdT8k1YaUU"/>
+</div>
+</main>
+<!-- Navigation Drawer (Predicted Hidden Sidebar) -->
+<aside class="fixed inset-0 z-[60] bg-black/40 hidden" id="nav-drawer" onclick="toggleDrawer()">
+<div class="bg-surface h-full w-80 rounded-r-xl flex flex-col py-4 shadow-lg" onclick="event.stopPropagation()">
+<!-- Profile Header -->
+<div class="px-6 py-4 flex items-center gap-4 mb-6">
+<img alt="User Profile Avatar" class="w-12 h-12 rounded-full border-2 border-primary" data-alt="A professional headshot of a smiling Rwandan man in his late 30s, wearing a clean, modern agricultural cooperative vest. He is positioned against a soft-focus background of a green coffee plantation. The lighting is warm and golden, conveying a sense of verified trust and community leadership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd9XiuJmvXMhzB5_pRop36mZwvRuyceABqGuPh5ZzYPc1_4Mw3emlz-lyECN7h4QfcHi4lw0561TxI4ufqI_bBWlGu-b1QNUlO1IhutHd3utRQBEWoNaX54Y58St4_NBOmmES1gInjlm95LdKhjtYRxsy5f7aQB7c5RkWhxR0fmdt0xLfKONlP44zNnbzSkXc5x-7ZsPvCchzmagftfFVtrR_aRRDnN9AegoYhsKqZ8_2i-j_gMmIr5_ixxsfv_1YEAwERQbX11M8"/>
+<div>
+<h3 class="font-headline-md text-primary leading-tight">AgroSafe User</h3>
+<p class="text-on-surface-variant font-label-bold">Verified Member</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-4 hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">person</span> Profile
+                </a>
+<a class="bg-primary-container text-on-primary-container rounded-full mx-2 px-4 py-3 flex items-center gap-4" href="#">
+<span class="material-symbols-outlined active-pill">settings_accessibility</span> Accessibility
+                </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-4 hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">translate</span> Language
+                </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 flex items-center gap-4 hover:bg-surface-variant rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined">help</span> Help
+                </a>
+</nav>
+</div>
+</aside>
+<!-- Bottom Navigation (from JSON context) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center bg-surface border-t border-outline-variant px-2 pb-2 h-[72px]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">mic</span>
+<span class="font-label-bold text-label-bold">Voice</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary border-t-4 border-primary pt-1 w-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined active-pill">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant pt-2 w-full active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-bold text-label-bold">More</span>
+</button>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        document.querySelector('header button[aria-label="Menu"]').addEventListener('click', toggleDrawer);
+
+        // Micro-interaction for toggle feedback
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('.bg-surface-container-low');
+                if(this.checked) {
+                    parent.classList.replace('bg-surface-container-low', 'bg-tertiary-fixed-dim');
+                    parent.style.borderColor = '#1a5c1a';
+                } else {
+                    parent.classList.replace('bg-tertiary-fixed-dim', 'bg-surface-container-low');
+                    parent.style.borderColor = '';
+                }
+            });
+        });
+    </script>
+</body></html>

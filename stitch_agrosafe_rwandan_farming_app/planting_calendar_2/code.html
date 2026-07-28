@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe - Planting Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-container": "#83d57e",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#261a00",
+                    "on-surface-variant": "#41493d",
+                    "on-background": "#1c1b1b",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#6d5000",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "primary-fixed": "#adf4a0",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#2b6b28",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#92d886",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "outline": "#717a6c",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-fixed": "#002202",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-primary-container": "#8ed382",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "primary-container": "#1a5c1a",
+                    "outline-variant": "#c0c9ba",
+                    "on-tertiary-fixed": "#002204",
+                    "primary-fixed-dim": "#92d886",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#015d16",
+                    "tertiary-fixed": "#a3f69c",
+                    "background": "#fcf9f8",
+                    "primary": "#004307",
+                    "tertiary": "#00430d",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "secondary": "#795900",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "64px",
+                    "touch-target": "48px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .voice-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(26, 92, 26, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(26, 92, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 92, 26, 0); }
+        }
+        .modal-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 text-primary dark:text-inverse-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-primary dark:text-inverse-primary">Planting Calendar</h1>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center voice-pulse shadow-lg active:scale-95 transition-all" id="voiceBtn">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</header>
+<main class="pt-20 px-margin-mobile max-w-[800px] mx-auto">
+<!-- Month Selector -->
+<div class="flex items-center justify-between py-6">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h2 class="font-headline-md text-headline-md text-primary">October 2024</h2>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Calendar Component -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="calendar-grid bg-surface-dim/30 py-3 text-center border-b border-outline-variant">
+<div class="font-label-bold text-label-bold text-on-surface-variant">S</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">M</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">T</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">W</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">T</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">F</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant">S</div>
+</div>
+<div class="calendar-grid">
+<!-- Empty slots for previous month -->
+<div class="h-16 md:h-24 border-b border-r border-outline-variant bg-surface-dim/10"></div>
+<div class="h-16 md:h-24 border-b border-r border-outline-variant bg-surface-dim/10"></div>
+<!-- Dates -->
+<!-- Green: Good Planting Days -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors relative group" onclick="showDetails(1, 'green')">
+<span class="text-body-md font-bold">1</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(2, 'green')">
+<span class="text-body-md font-bold">2</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<!-- Red: Avoid -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-error/5 transition-colors" onclick="showDetails(3, 'red')">
+<span class="text-body-md font-bold">3</span>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</button>
+<!-- Amber: Caution -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-secondary-container/10 transition-colors" onclick="showDetails(4, 'amber')">
+<span class="text-body-md font-bold">4</span>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(5, 'green')">
+<span class="text-body-md font-bold">5</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<!-- Week 2 -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(6, 'green')">
+<span class="text-body-md font-bold">6</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-secondary-container/10 transition-colors" onclick="showDetails(7, 'amber')">
+<span class="text-body-md font-bold">7</span>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(8, 'green')">
+<span class="text-body-md font-bold">8</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(9, 'green')">
+<span class="text-body-md font-bold">9</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-error/5 transition-colors" onclick="showDetails(10, 'red')">
+<span class="text-body-md font-bold">10</span>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(11, 'green')">
+<span class="text-body-md font-bold">11</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(12, 'green')">
+<span class="text-body-md font-bold">12</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<!-- Week 3 (Today) -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors bg-primary/10 ring-2 ring-primary ring-inset" onclick="showDetails(13, 'green')">
+<span class="text-body-md font-bold text-primary">13</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="text-[10px] uppercase font-bold text-primary">Today</span>
+</button>
+<!-- Continue with other dates simplified for visual flow -->
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(14, 'green')">
+<span class="text-body-md font-bold">14</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-secondary-container/10 transition-colors" onclick="showDetails(15, 'amber')">
+<span class="text-body-md font-bold">15</span>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-error/5 transition-colors" onclick="showDetails(16, 'red')">
+<span class="text-body-md font-bold">16</span>
+<div class="w-2 h-2 rounded-full bg-error"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(17, 'green')">
+<span class="text-body-md font-bold">17</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(18, 'green')">
+<span class="text-body-md font-bold">18</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-b border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(19, 'green')">
+<span class="text-body-md font-bold">19</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<!-- Week 4 -->
+<button class="h-16 md:h-24 border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-secondary-container/10 transition-colors" onclick="showDetails(20, 'amber')">
+<span class="text-body-md font-bold">20</span>
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+</button>
+<button class="h-16 md:h-24 border-r border-outline-variant flex flex-col items-center justify-center gap-1 hover:bg-primary/5 transition-colors" onclick="showDetails(21, 'green')">
+<span class="text-body-md font-bold">21</span>
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+</button>
+<div class="h-16 md:h-24 border-r border-outline-variant bg-surface-dim/5"></div>
+<div class="h-16 md:h-24 border-r border-outline-variant bg-surface-dim/5"></div>
+<div class="h-16 md:h-24 border-r border-outline-variant bg-surface-dim/5"></div>
+<div class="h-16 md:h-24 border-r border-outline-variant bg-surface-dim/5"></div>
+<div class="h-16 md:h-24 bg-surface-dim/5"></div>
+</div>
+</div>
+<!-- Legend Section -->
+<div class="mt-8 space-y-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Legend</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex items-center gap-3 p-4 bg-primary/5 border border-primary-fixed-dim rounded-xl">
+<div class="w-6 h-6 rounded-full bg-primary-container"></div>
+<div>
+<p class="font-label-bold text-label-bold text-primary">Ideal Planting</p>
+<p class="text-xs text-on-surface-variant">Perfect soil moisture &amp; mild weather.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-secondary-container/10 border border-secondary-fixed-dim rounded-xl">
+<div class="w-6 h-6 rounded-full bg-secondary-container"></div>
+<div>
+<p class="font-label-bold text-label-bold text-secondary">Caution</p>
+<p class="text-xs text-on-surface-variant">Moderate risk of light rain or dry wind.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-error-container/20 border border-error-container rounded-xl">
+<div class="w-6 h-6 rounded-full bg-error"></div>
+<div>
+<p class="font-label-bold text-label-bold text-error">Avoid Planting</p>
+<p class="text-xs text-on-surface-variant">Heavy storms or extreme heat predicted.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Seasonal Advice -->
+<div class="mt-12 mb-20 p-6 bg-primary-container text-white rounded-2xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-2">Seasonal Insight</h3>
+<p class="font-body-md opacity-90 mb-4">The upcoming short rains (Umuhindo) are starting early this year. Focus on maize and beans before the 25th for optimal yields.</p>
+<button class="bg-secondary-container text-on-secondary-fixed px-6 py-2 rounded-full font-button-text hover:bg-secondary transition-colors">View Cooperative Tips</button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-20">
+<span class="material-symbols-outlined !text-9xl">eco</span>
+</div>
+</div>
+</main>
+<!-- Forecast Detail Popup (Hidden by default) -->
+<div class="fixed inset-0 bg-black/40 z-[60] flex items-center justify-center px-margin-mobile opacity-0 pointer-events-none transition-opacity duration-300" id="popupBackdrop" onclick="hideDetails()">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-3xl p-6 shadow-2xl transform translate-y-10 transition-transform duration-300" id="popupContent" onclick="event.stopPropagation()">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface" id="popupDate">Oct 13, 2024</h4>
+<p class="font-label-bold text-label-bold text-primary" id="popupStatus">Ideal Conditions</p>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full" onclick="hideDetails()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4 mb-6 p-4 bg-surface-container rounded-2xl border border-outline-variant">
+<span class="material-symbols-outlined !text-5xl text-primary" id="popupIcon">cloud_done</span>
+<div>
+<p class="text-2xl font-bold">24°C</p>
+<p class="text-sm text-on-surface-variant">Cloudy with light breeze</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-secondary">recommend</span>
+<div>
+<p class="font-label-bold text-label-bold">Recommended Action</p>
+<p class="text-sm text-on-surface-variant">Plant maize and apply organic mulch to retain moisture.</p>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+<div>
+<p class="font-label-bold text-label-bold">Moisture Level</p>
+<p class="text-sm text-on-surface-variant">72% (Optimum for germination)</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 bg-primary-container text-white py-3 rounded-xl font-button-text active:scale-95 transition-transform">
+                Set Reminder
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-[64px] px-2 bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline z-50">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container flex-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-bold text-label-bold">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary border-t-4 border-primary pt-1 hover:bg-surface-container-low dark:hover:bg-surface-container flex-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container flex-1">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-bold text-label-bold">Safety</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container flex-1">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-bold text-label-bold">Community</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant pt-2 hover:bg-surface-container-low dark:hover:bg-surface-container flex-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Settings</span>
+</button>
+</nav>
+<script>
+        function showDetails(day, type) {
+            const backdrop = document.getElementById('popupBackdrop');
+            const content = document.getElementById('popupContent');
+            const dateTitle = document.getElementById('popupDate');
+            const statusLabel = document.getElementById('popupStatus');
+            const icon = document.getElementById('popupIcon');
+            
+            dateTitle.innerText = `Oct ${day}, 2024`;
+            
+            if (type === 'green') {
+                statusLabel.innerText = "Ideal Conditions";
+                statusLabel.className = "font-label-bold text-label-bold text-primary";
+                icon.innerText = "cloud_done";
+                icon.className = "material-symbols-outlined !text-5xl text-primary";
+            } else if (type === 'amber') {
+                statusLabel.innerText = "Caution Advised";
+                statusLabel.className = "font-label-bold text-label-bold text-secondary";
+                icon.innerText = "wb_sunny";
+                icon.className = "material-symbols-outlined !text-5xl text-secondary";
+            } else {
+                statusLabel.innerText = "Avoid Planting";
+                statusLabel.className = "font-label-bold text-label-bold text-error";
+                icon.innerText = "thunderstorm";
+                icon.className = "material-symbols-outlined !text-5xl text-error";
+            }
+
+            backdrop.classList.add('modal-active');
+            content.classList.add('modal-active');
+        }
+
+        function hideDetails() {
+            const backdrop = document.getElementById('popupBackdrop');
+            const content = document.getElementById('popupContent');
+            
+            backdrop.classList.remove('modal-active');
+            content.classList.remove('modal-active');
+        }
+
+        document.getElementById('voiceBtn').addEventListener('click', function() {
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = "Today is October 13th. The weather is ideal for planting maize. Moisture levels are at 72 percent.";
+            window.speechSynthesis.speak(msg);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe Onboarding - Name</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&amp;family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .voice-btn-active {
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.8); }
+            50% { transform: scale(1); }
+            100% { transform: scale(.8); }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#fcf9f8",
+                    "secondary-container": "#ffbf00",
+                    "on-tertiary-container": "#83d57e",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#261a00",
+                    "on-surface-variant": "#41493d",
+                    "on-background": "#1c1b1b",
+                    "on-surface": "#1c1b1b",
+                    "secondary-fixed-dim": "#fbbc00",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-container": "#6d5000",
+                    "on-primary-fixed-variant": "#0e5211",
+                    "primary-fixed": "#adf4a0",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "surface-tint": "#2b6b28",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#92d886",
+                    "surface-container": "#f0edec",
+                    "error": "#ba1a1a",
+                    "outline": "#717a6c",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#ebe7e7",
+                    "on-primary-fixed": "#002202",
+                    "tertiary-fixed-dim": "#88d982",
+                    "on-primary-container": "#8ed382",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-dim": "#dcd9d9",
+                    "primary-container": "#1a5c1a",
+                    "outline-variant": "#c0c9ba",
+                    "on-tertiary-fixed": "#002204",
+                    "primary-fixed-dim": "#92d886",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "tertiary-container": "#015d16",
+                    "tertiary-fixed": "#a3f69c",
+                    "background": "#fcf9f8",
+                    "primary": "#004307",
+                    "tertiary": "#00430d",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "secondary": "#795900",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdfa0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "margin-desktop": "64px",
+                    "touch-target": "48px",
+                    "base": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "label-bold": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "button-text": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest min-h-screen flex flex-col font-body-md text-on-surface overflow-x-hidden">
+<!-- TopAppBar Mapping -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between px-margin-mobile md:px-margin-desktop h-touch-target w-full z-50 docked full-width top-0">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">AgroSafe</span>
+</div>
+<button class="active:scale-95 transition-transform duration-150 h-[56px] w-[56px] bg-secondary-container rounded-full flex items-center justify-center shadow-md border-2 border-primary fixed top-4 right-4 md:right-margin-desktop z-[60]" id="voice-trigger">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[32px]" data-icon="volume_up">volume_up</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col max-w-[800px] mx-auto w-full px-margin-mobile md:px-margin-desktop pt-12 pb-24">
+<!-- Onboarding Progress Indicator -->
+<div class="w-full flex gap-2 mb-12">
+<div class="h-2 flex-grow rounded-full bg-secondary-container"></div>
+<div class="h-2 flex-grow rounded-full bg-surface-container-highest"></div>
+<div class="h-2 flex-grow rounded-full bg-surface-container-highest"></div>
+</div>
+<!-- Heading Section -->
+<div class="mb-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">What is your name?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">We use this to personalize your agricultural reports and community interactions.</p>
+</div>
+<!-- Input Section -->
+<div class="flex-grow">
+<div class="relative group">
+<label class="block font-label-bold text-label-bold text-on-surface-variant mb-2" for="farmer-name">Full Name</label>
+<input class="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-headline-md font-headline-md py-4 transition-all duration-300 placeholder:text-surface-dim" id="farmer-name" placeholder="Enter your name here" type="text"/>
+</div>
+<!-- Contextual Illustration/Graphic for Visual Interest -->
+<div class="mt-16 bg-surface-container-low rounded-xl border border-outline-variant p-gutter flex items-center gap-4">
+<div class="bg-primary-container p-3 rounded-full shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"Providing your name helps cooperatives identify you quickly for fertilizer and seed distribution."</p>
+</div>
+</div>
+<!-- Action Section -->
+<div class="mt-auto pt-12">
+<button class="w-full h-touch-target bg-primary-container text-on-tertiary font-button-text text-button-text rounded-lg active:scale-[0.98] transition-all hover:brightness-110 shadow-sm flex items-center justify-center gap-2 group" id="next-btn">
+                Next
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-center mt-4 font-label-bold text-label-bold text-on-surface-variant">Step 1 of 3</p>
+</div>
+</main>
+<!-- Suppressed BottomNavBar as per "Destination Rule" (Transactional/Linear flow) -->
+<script>
+        // Micro-interaction for Voice Playback Button
+        const voiceBtn = document.getElementById('voice-trigger');
+        let isPlaying = false;
+
+        voiceBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                voiceBtn.classList.add('voice-btn-active');
+                // Placeholder for actual voice synthesis trigger
+                const utterance = new SpeechSynthesisUtterance("What is your name?");
+                utterance.onend = () => {
+                    voiceBtn.classList.remove('voice-btn-active');
+                    isPlaying = false;
+                };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                window.speechSynthesis.cancel();
+                voiceBtn.classList.remove('voice-btn-active');
+            }
+        });
+
+        // Input animation
+        const nameInput = document.getElementById('farmer-name');
+        nameInput.addEventListener('focus', () => {
+            nameInput.parentElement.classList.add('scale-[1.01]');
+        });
+        nameInput.addEventListener('blur', () => {
+            nameInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Simple validation logic for Next button
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.addEventListener('click', () => {
+            if (nameInput.value.trim().length > 0) {
+                // In a real app, transition to next step
+                nextBtn.innerHTML = 'Saving...';
+                setTimeout(() => {
+                    alert('Profile initialised for ' + nameInput.value + '!');
+                    nextBtn.innerHTML = 'Next <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>';
+                }, 800);
+            } else {
+                nameInput.classList.add('border-error');
+                nameInput.placeholder = 'Please enter your name to continue';
+                setTimeout(() => nameInput.classList.remove('border-error'), 2000);
+            }
+        });
+    </script>
+</body></html>

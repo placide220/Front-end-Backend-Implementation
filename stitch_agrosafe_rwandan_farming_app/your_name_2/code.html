@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgroSafe Onboarding - Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e7",
+                        "secondary": "#795900",
+                        "on-secondary-container": "#6d5000",
+                        "on-surface-variant": "#41493d",
+                        "primary-fixed": "#adf4a0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#ffbf00",
+                        "on-secondary-fixed": "#261a00",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c0c9ba",
+                        "surface-variant": "#e5e2e1",
+                        "primary": "#004307",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6b28",
+                        "inverse-surface": "#313030",
+                        "tertiary": "#00430d",
+                        "tertiary-fixed": "#a3f69c",
+                        "surface-container": "#f0edec",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "secondary-fixed": "#ffdfa0",
+                        "primary-container": "#1a5c1a",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "inverse-primary": "#92d886",
+                        "surface": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#002202",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "outline": "#717a6c",
+                        "on-tertiary-container": "#83d57e",
+                        "background": "#fcf9f8",
+                        "on-primary-fixed-variant": "#0e5211",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#fbbc00",
+                        "primary-fixed-dim": "#92d886",
+                        "tertiary-container": "#015d16",
+                        "on-error": "#ffffff",
+                        "on-background": "#1c1b1b",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-tertiary-fixed": "#002204",
+                        "on-primary-container": "#8ed382"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px",
+                        "touch-target": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "label-bold": ["Atkinson Hyperlegible Next"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "button-text": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        input:focus {
+            outline: none;
+            border-bottom-width: 2px !important;
+        }
+        .step-pill {
+            height: 8px;
+            border-radius: 4px;
+            flex: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex items-center justify-center p-4">
+<!-- iPhone 11 Pro Max style frame (414 x 896) -->
+<div class="relative w-[414px] h-[896px] bg-white rounded-[3rem] shadow-2xl border-[8px] border-inverse-surface overflow-hidden flex flex-col">
+<!-- Top Status Bar Mock -->
+<div class="h-11 w-full flex items-center justify-between px-8 pt-4 pb-2 z-50">
+<span class="text-xs font-bold">9:41</span>
+<div class="flex gap-1.5">
+<span class="material-symbols-outlined text-xs">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-xs">wifi</span>
+<span class="material-symbols-outlined text-xs">battery_full</span>
+</div>
+</div>
+<!-- Voice Playback Button (Floating Top Right) -->
+<button aria-label="Listen to instructions" class="fixed top-[70px] right-6 w-[56px] h-[56px] rounded-full bg-secondary-container text-on-secondary-container shadow-lg flex items-center justify-center z-50 hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined !text-[32px]" data-icon="volume_up">volume_up</span>
+</button>
+<!-- TopAppBar (Simulated via JSON spec for Onboarding Context) -->
+<header class="flex items-center justify-between px-margin-mobile h-touch-target w-full z-40 bg-surface">
+<button aria-label="Go back" class="text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AgroSafe</span>
+<div class="w-touch-target"></div> <!-- Spacer to center title -->
+</header>
+<!-- Onboarding Progress Bar -->
+<div class="px-margin-mobile mt-4 flex gap-2">
+<div class="step-pill bg-secondary-container"></div> <!-- Current Step 1 -->
+<div class="step-pill bg-surface-container-high"></div> <!-- Step 2 -->
+<div class="step-pill bg-surface-container-high"></div> <!-- Step 3 -->
+</div>
+<main class="flex-1 px-margin-mobile py-12 flex flex-col">
+<!-- Hero Illustration/Visual -->
+<div class="mb-10 w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A warm, high-contrast digital illustration of a smiling Rwandan farmer standing in a lush, green terraced hill field during a bright sunrise. The style is modern and clean with bold Primary Green and Amber accents, reflecting a reliable and professional agricultural identity. The lighting is soft yet vibrant, emphasizing the growth and empowerment central to the AgroSafe brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxzROBLmQwf0Z4Q9JM1UfbTX6LhEMtHnFGidLmp8MwLSQJ-UpucQOxCjqgAhGYAPEA3zhBJbqmkDybsbJbDQ2ZinvSevLVq0FVXJXP_RsgH1-iLt3DktGb40bkDqLvNVsA3mMfO1QLZJKpGuFuieQf5-5g1BCu2JZrlNNre_tr90yje22L7eIal-OJ0jU6JNDmvkvq03NNN5xoVpUvyeDM0LaVbXdIfVC1JoaXKD6Eubs_sgPMf1tKGgJpo_FLAZQ6zWLPkz0tpeE"/>
+</div>
+<!-- Header -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">What is your name?</h2>
+<p class="font-body-md text-on-surface-variant mb-8">This helps your cooperative identify your farm reports.</p>
+<!-- Input Field -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-bold text-label-bold text-on-surface" for="farmer-name">Full Name</label>
+<input class="w-full py-4 text-[16px] bg-transparent border-t-0 border-x-0 border-b-2 border-outline focus:border-primary-container focus:ring-0 transition-all placeholder:text-surface-variant font-body-lg" id="farmer-name" placeholder="e.g., Jean-Claude Habimana" type="text"/>
+</div>
+<!-- Navigation Actions -->
+<div class="mt-auto pb-margin-mobile">
+<button class="w-full h-[56px] bg-primary-container text-on-primary rounded-xl font-button-text flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-md" onclick="handleNext()">
+                    Next
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-center mt-6 font-label-bold text-on-surface-variant cursor-pointer hover:underline">
+                    Already have an account? Log in
+                </p>
+</div>
+</main>
+<!-- Bottom Home Indicator -->
+<div class="h-8 w-full flex items-center justify-center">
+<div class="w-32 h-1 bg-on-surface/20 rounded-full"></div>
+</div>
+</div>
+<script>
+        function handleNext() {
+            const input = document.getElementById('farmer-name');
+            if (input.value.trim() === '') {
+                input.classList.remove('border-outline');
+                input.classList.add('border-error');
+                
+                // Haptic feedback simulation
+                input.style.transform = 'translateX(5px)';
+                setTimeout(() => input.style.transform = 'translateX(-5px)', 50);
+                setTimeout(() => input.style.transform = 'translateX(0)', 100);
+            } else {
+                // Success animation transition
+                const btn = event.currentTarget;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+                setTimeout(() => {
+                    alert('Proceeding to Step 2: Farm Location');
+                }, 800);
+            }
+        }
+
+        // Focus effect for voice button
+        const voiceBtn = document.querySelector('button[aria-label="Listen to instructions"]');
+        voiceBtn.addEventListener('click', () => {
+            voiceBtn.classList.add('ring-4', 'ring-secondary/30');
+            setTimeout(() => voiceBtn.classList.remove('ring-4', 'ring-secondary/30'), 1500);
+        });
+    </script>
+</body></html>
