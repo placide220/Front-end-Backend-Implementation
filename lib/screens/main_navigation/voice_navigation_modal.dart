@@ -11,7 +11,8 @@ class VoiceNavigationModal extends StatefulWidget {
 class _VoiceNavigationModalState extends State<VoiceNavigationModal>
     with SingleTickerProviderStateMixin {
   late AnimationController _animController;
-  String _spokenText = 'Listening... (Ubwumvi bw’ijwi...)';
+  String _statusText = "Listening...";
+  String _subStatusText = "Say 'Weather', 'Safety', or 'Cooperative'";
 
   @override
   void initState() {
@@ -28,104 +29,211 @@ class _VoiceNavigationModalState extends State<VoiceNavigationModal>
     super.dispose();
   }
 
-  void _simulateCommand(String text) {
+  void _onSelectCommand(String commandText, String subText) {
     setState(() {
-      _spokenText = text;
+      _statusText = "Processing...";
+      _subStatusText = commandText;
     });
 
     AudioService().speakKinyarwandaPrompt(
       context: context,
-      text: 'Isubiza ry’ijwi: "$text"',
+      text: commandText,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
-      backgroundColor: const Color(0xFF1E5631),
+      backgroundColor: const Color(0xFF1E5620),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: Colors.white,
-        title: const Text('Voice Assistant Mode'),
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.close_rounded, color: Colors.white, size: 28),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Spacer(),
-              AnimatedBuilder(
-                animation: _animController,
-                builder: (context, child) {
-                  return Container(
-                    padding: EdgeInsets.all(24 + (_animController.value * 12)),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(
-                        alpha: 0.15 + (_animController.value * 0.1),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 24,
+                ),
+                child: IntrinsicHeight(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 8),
+                      Text(
+                        _statusText,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.mic_rounded,
-                      size: 72,
-                      color: Colors.white,
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: 32),
-              Text(
-                _spokenText,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                      const SizedBox(height: 4),
+                      Text(
+                        _subStatusText,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const Spacer(),
+                      const SizedBox(height: 16),
+
+                      // Glowing Microphone Center Icon
+                      AnimatedBuilder(
+                        animation: _animController,
+                        builder: (context, child) {
+                          return Container(
+                            padding: EdgeInsets.all(20 + (_animController.value * 10)),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF59E0B).withValues(
+                                alpha: 0.2 + (_animController.value * 0.15),
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFF59E0B),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.mic_rounded,
+                                size: 54,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      const Spacer(),
+
+                      // Kinyarwanda Speech Box (Amber Gold #F59E0B)
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF59E0B),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.volume_up_rounded,
+                              color: Color(0xFF78350F),
+                              size: 24,
+                            ),
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Ubwumvi bw’ijwi burimo gukora...',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF78350F),
+                                    ),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'AgroSafe irimo kumva ijwi ryawe mu Kinyarwanda.',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF78350F),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+
+                      // Quick Command Pills Row
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          _buildVoiceChip(
+                            "Amakuru y'ikirere",
+                            () => _onSelectCommand("Amakuru y'ikirere", "Weather Forecast"),
+                          ),
+                          _buildVoiceChip(
+                            "Ubutekamutwe",
+                            () => _onSelectCommand("Ubutekamutwe", "Scam Alerts"),
+                          ),
+                          _buildVoiceChip(
+                            "Koperative yanjye",
+                            () => _onSelectCommand("Koperative yanjye", "My Cooperative"),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Stop Listening Button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white70, width: 1.5),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          onPressed: () => Navigator.maybePop(context),
+                          child: const Text(
+                            'Stop Listening',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 12),
-              const Text(
-                'Speak clearly in Kinyarwanda or English',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
-              ),
-              const Spacer(),
-              Text(
-                'TRY SAYING / VUGA UTl:',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFFADF4A0),
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  ActionChip(
-                    label: const Text('"Utegeye imvura ryari?"'),
-                    onPressed: () => _simulateCommand('Weather forecast query'),
-                  ),
-                  ActionChip(
-                    label: const Text('"Imbona nkubone z\'uburiganya"'),
-                    onPressed: () =>
-                        _simulateCommand('Check local scam alerts'),
-                  ),
-                  ActionChip(
-                    label: const Text('"Vugana n\'umuyobozi wa Koperative"'),
-                    onPressed: () =>
-                        _simulateCommand('Contact cooperative leader'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-            ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVoiceChip(String label, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),

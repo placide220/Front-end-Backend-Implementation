@@ -10,12 +10,10 @@ class OnboardingNamePage extends StatefulWidget {
 
 class _OnboardingNamePageState extends State<OnboardingNamePage> {
   final _nameController = TextEditingController(text: 'Claudine Uwimana');
-  final _phoneController = TextEditingController(text: '+250 788 123 456');
 
   @override
   void dispose() {
     _nameController.dispose();
-    _phoneController.dispose();
     super.dispose();
   }
 
@@ -24,95 +22,206 @@ class _OnboardingNamePageState extends State<OnboardingNamePage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('AgroSafe Setup (2/4)')),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text('AgroSafe'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: const BoxDecoration(
+                color: Color(0xFFF59E0B),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.volume_up_rounded,
+                color: Colors.black87,
+                size: 22,
+              ),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const LinearProgressIndicator(
-                value: 0.50,
-                color: Color(0xFF1E5631),
-                backgroundColor: Color(0xFFE5E2E1),
+              // Segmented Progress Bar (3 steps: yellow, gray, gray)
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF59E0B),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Container(
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE5E7EB),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Container(
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE5E7EB),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 36),
+
+              // Title
+              Text(
+                'What is your name?',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF111827),
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Subtitle
+              const Text(
+                'We use this to personalize your agricultural reports and community interactions.',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: Color(0xFF4B5563),
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 32),
-              const Icon(
-                Icons.person_outline_rounded,
-                size: 64,
-                color: Color(0xFF1E5631),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'What is your name?\nUgushaka ko tukuhamagara nde?',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(
+
+              // Full Name Input Label
+              const Text(
+                'Full Name',
+                style: TextStyle(
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E5631),
+                  color: Color(0xFF374151),
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                'This helps your cooperative identify your farm reports correctly.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey.shade600),
-              ),
-              const SizedBox(height: 28),
+              // Input Field
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Izina ryawe / Full Name',
-                  prefixIcon: Icon(Icons.badge_outlined),
+                decoration: InputDecoration(
+                  hintText: 'Enter your name here',
+                  hintStyle: const TextStyle(color: Color(0xFF9CA3AF)),
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 18,
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Telefone / Phone Number',
-                  prefixIcon: Icon(Icons.phone_outlined),
-                ),
-              ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 28),
+
+              // Callout Box
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E5631).withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(12),
+                  color: const Color(0xFFF3F4F6),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFFE5E7EB)),
                 ),
-                child: const Row(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.family_restroom_rounded,
-                      color: Color(0xFF1E5631),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF1E5620),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.account_circle_outlined,
+                        color: Colors.white,
+                        size: 24,
+                      ),
                     ),
-                    SizedBox(width: 12),
-                    Expanded(
+                    const SizedBox(width: 14),
+                    const Expanded(
                       child: Text(
-                        'Intergenerational Setup: Family members can manage reports together.',
+                        '"Providing your name helps cooperatives identify you quickly for fertilizer and seed distribution."',
                         style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          fontStyle: FontStyle.italic,
+                          color: Color(0xFF374151),
+                          height: 1.4,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
+
               const Spacer(),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => OnboardingFarmPage(
-                        farmerName: _nameController.text.trim(),
-                      ),
+
+              // Next Button
+              SizedBox(
+                height: 54,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF1E5620),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  );
-                },
-                child: const Text('Komeza / Next'),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => OnboardingFarmPage(
+                          farmerName: _nameController.text.trim(),
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Next',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Icon(Icons.arrow_forward_rounded, size: 22),
+                    ],
+                  ),
+                ),
               ),
+              const SizedBox(height: 12),
+              const Text(
+                'Step 1 of 3',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+              const SizedBox(height: 8),
             ],
           ),
         ),

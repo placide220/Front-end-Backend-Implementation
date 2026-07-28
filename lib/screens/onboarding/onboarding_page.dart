@@ -322,6 +322,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         ),
         const SizedBox(height: 20),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _selectedDistrict,
           decoration: const InputDecoration(
             labelText: 'District Selection',

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primaryGreen = Color(0xFF1E5631);
-  static const Color accentLeaf = Color(0xFF4C9A2A);
-  static const Color lightGreen = Color(0xFFA4DE02);
-  static const Color warningOrange = Color(0xFFE67E22);
-  static const Color errorRed = Color(0xFFD9534F);
-  static const Color infoBlue = Color(0xFF2980B9);
+  static const Color primaryGreen = Color(0xFF1E5620);
+  static const Color accentLeaf = Color(0xFF388E3C);
+  static const Color amberGold = Color(0xFFF59E0B);
+  static const Color lightGreen = Color(0xFF81C784);
+  static const Color alertRed = Color(0xFFD32F2F);
+  static const Color scaffoldBg = Color(0xFFF9F9F6);
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -15,42 +15,46 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: primaryGreen,
         primary: primaryGreen,
-        secondary: accentLeaf,
-        surface: const Color(0xFFF7F9F6),
-        error: errorRed,
+        secondary: amberGold,
+        surface: Colors.white,
+        error: alertRed,
         brightness: Brightness.light,
       ),
-      scaffoldBackgroundColor: const Color(0xFFF2F5F0),
+      scaffoldBackgroundColor: scaffoldBg,
       textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
       appBarTheme: AppBarTheme(
-        backgroundColor: primaryGreen,
-        foregroundColor: Colors.white,
-        centerTitle: true,
+        backgroundColor: scaffoldBg,
+        foregroundColor: primaryGreen,
+        centerTitle: false,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: const IconThemeData(color: primaryGreen),
         titleTextStyle: GoogleFonts.outfit(
-          fontSize: 20,
+          fontSize: 24,
           fontWeight: FontWeight.bold,
-          color: Colors.white,
+          color: primaryGreen,
         ),
       ),
       cardTheme: CardThemeData(
         color: Colors.white,
-        elevation: 3,
-        shadowColor: Colors.black.withValues(alpha: 0.08),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: Color(0xFFE5E7EB), width: 1.2),
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryGreen,
           foregroundColor: Colors.white,
-          elevation: 2,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: GoogleFonts.inter(
             fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -59,11 +63,11 @@ class AppTheme {
         fillColor: Colors.white,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFD0D7DE)),
+          borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFD0D7DE)),
+          borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -83,42 +87,44 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: accentLeaf,
         primary: accentLeaf,
-        secondary: lightGreen,
+        secondary: amberGold,
         surface: const Color(0xFF1E261D),
-        error: errorRed,
+        error: alertRed,
         brightness: Brightness.dark,
       ),
       scaffoldBackgroundColor: const Color(0xFF121811),
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
       appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFF1E261D),
+        backgroundColor: const Color(0xFF121811),
         foregroundColor: Colors.white,
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         titleTextStyle: GoogleFonts.outfit(
-          fontSize: 20,
+          fontSize: 24,
           fontWeight: FontWeight.bold,
           color: Colors.white,
         ),
       ),
       cardTheme: CardThemeData(
         color: const Color(0xFF1E261D),
-        elevation: 4,
-        shadowColor: Colors.black.withValues(alpha: 0.3),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: Color(0xFF2E3D2C), width: 1.2),
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: accentLeaf,
           foregroundColor: Colors.white,
-          elevation: 2,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: GoogleFonts.inter(
             fontSize: 16,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),
@@ -149,29 +155,34 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: const ColorScheme.highContrastDark(
-        primary: Color(0xFFFFFF00),
+        primary: Color(0xFFFFD700),
         secondary: Color(0xFF00FFFF),
         surface: Colors.black,
-        error: Color(0xFFFF0000),
+        error: Color(0xFFFF1744),
       ),
       scaffoldBackgroundColor: Colors.black,
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.black,
-        foregroundColor: Colors.yellow,
-        centerTitle: true,
-        elevation: 2,
+        foregroundColor: const Color(0xFFFFD700),
+        centerTitle: false,
+        elevation: 0,
+        titleTextStyle: GoogleFonts.outfit(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: const Color(0xFFFFD700),
+        ),
       ),
       cardTheme: CardThemeData(
-        color: const Color(0xFF1A1A1A),
+        color: Colors.black,
         shape: RoundedRectangleBorder(
-          side: const BorderSide(color: Colors.yellow, width: 2),
+          side: const BorderSide(color: Color(0xFFFFD700), width: 2),
           borderRadius: BorderRadius.circular(16),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.yellow,
+          backgroundColor: const Color(0xFFFFD700),
           foregroundColor: Colors.black,
           textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),

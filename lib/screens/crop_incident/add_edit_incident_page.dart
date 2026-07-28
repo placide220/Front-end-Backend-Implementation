@@ -11,7 +11,16 @@ class AddEditIncidentPage extends StatefulWidget {
   final UserEntity user;
   final IncidentEntity? incident;
 
-  const AddEditIncidentPage({super.key, required this.user, this.incident});
+  const AddEditIncidentPage({
+    super.key,
+    this.user = const UserEntity(
+      uid: '1',
+      email: 'farmer@agrosafe.rw',
+      fullName: 'Claudine Uwase',
+      farmLocation: 'Musanze',
+    ),
+    this.incident,
+  });
 
   @override
   State<AddEditIncidentPage> createState() => _AddEditIncidentPageState();
@@ -110,6 +119,7 @@ class _AddEditIncidentPageState extends State<AddEditIncidentPage> {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _severity,
                   decoration: InputDecoration(
                     labelText: I18nStrings.get('severity', langCode),

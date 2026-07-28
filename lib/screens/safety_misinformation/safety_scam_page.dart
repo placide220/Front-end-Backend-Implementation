@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
-import '../../../core/utils/i18n_strings.dart';
-import '../../features/safety_misinformation/domain/entities/scam_alert_entity.dart';
 import '../../features/settings_profile/presentation/cubit/settings_cubit.dart';
+import '../main_navigation/voice_navigation_modal.dart';
+import 'check_advice_page.dart';
 
 class SafetyScamPage extends StatefulWidget {
   const SafetyScamPage({super.key});
@@ -13,214 +12,88 @@ class SafetyScamPage extends StatefulWidget {
 }
 
 class _SafetyScamPageState extends State<SafetyScamPage> {
-  final _searchController = TextEditingController();
-  String _searchQuery = '';
+  @override
+  Widget build(BuildContext context) {
+    final langCode = context.watch<SettingsCubit>().state.settings.languageCode;
+    final isRw = langCode == 'rw';
 
-  final List<ScamAlertEntity> _alerts = [
-    ScamAlertEntity(
-      id: 'scam_301',
-      productName: 'AgroBoost Plus Fake Fertilizer',
-      fakeManufacturer: 'Unlicensed Online Vendor (Facebook Page)',
-      district: 'Musanze District',
-      riskDescription:
-          'Contains zero nitrogen active nutrients. Soil testing confirmed toxic chalk filler destroying bean root systems.',
-      verificationStatus: 'Verified Fake',
-      reportedAt: DateTime.now().subtract(const Duration(days: 1)),
-    ),
-    ScamAlertEntity(
-      id: 'scam_302',
-      productName: 'BioShield 500 Substandard Fungicide',
-      fakeManufacturer: 'Musanze Open Market Trader',
-      district: 'Nyabihu District',
-      riskDescription:
-          'Diluted water chemical mix lacking active copper hydroxide ingredients.',
-      verificationStatus: 'Under Investigation',
-      reportedAt: DateTime.now().subtract(const Duration(days: 3)),
-    ),
-    ScamAlertEntity(
-      id: 'scam_303',
-      productName: 'RAB Certified Hybrid Maize Seeds (Lot 84)',
-      fakeManufacturer: 'MINAGRI Official Dealer',
-      district: 'All Northern Districts',
-      riskDescription:
-          'Official government-certified seed lot with 98% germination rate.',
-      verificationStatus: 'Safe Certified',
-      reportedAt: DateTime.now().subtract(const Duration(days: 5)),
-    ),
-  ];
-
-  void _showReportScamModal(BuildContext context) {
-    final formKey = GlobalKey<FormState>();
-    String productName = '';
-    String vendorLocation = '';
-    String details = '';
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) {
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
-            bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
+    return Scaffold(
+      appBar: AppBar(
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            : null,
+        title: const Text('AgroSafe'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: GestureDetector(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const VoiceNavigationModal(),
+                  ),
+                );
+              },
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: const Color(0xFFE5E7EB)),
+                ),
+                child: const Icon(
+                  Icons.volume_up_rounded,
+                  color: Color(0xFF1E5620),
+                  size: 22,
+                ),
+              ),
+            ),
           ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        ],
+      ),
+      body: Column(
+        children: [
+          // Top Red Alert Bar
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            color: const Color(0xFFDC2626),
+            child: Row(
               children: [
+                const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 22),
+                const SizedBox(width: 10),
                 Text(
-                  'Report Suspected Agricultural Scam',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  isRw
+                      ? 'Alert y’Ubutekamutwe mu Karere Kawe'
+                      : 'Active Scam Alert in Your Area',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E5631),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Help protect fellow Rwandan farmers by reporting fake seeds, toxic fertilizers, or fraudulent sellers.',
-                  style: TextStyle(fontSize: 12, color: Colors.black54),
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Product / Brand Name',
-                    prefixIcon: Icon(Icons.warning_amber_rounded),
-                  ),
-                  validator: (val) =>
-                      val == null || val.isEmpty ? 'Enter product name' : null,
-                  onSaved: (val) => productName = val!,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Vendor Location / Social Page',
-                    prefixIcon: Icon(Icons.storefront_outlined),
-                  ),
-                  validator: (val) => val == null || val.isEmpty
-                      ? 'Enter location/vendor'
-                      : null,
-                  onSaved: (val) => vendorLocation = val!,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Observation & Risk Details',
-                    alignLabelWithHint: true,
-                  ),
-                  validator: (val) =>
-                      val == null || val.isEmpty ? 'Enter details' : null,
-                  onSaved: (val) => details = val!,
-                ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.send_rounded),
-                  label: const Text('Submit Scam Report'),
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      formKey.currentState!.save();
-                      setState(() {
-                        _alerts.insert(
-                          0,
-                          ScamAlertEntity(
-                            id: 'scam_${DateTime.now().millisecondsSinceEpoch}',
-                            productName: productName,
-                            fakeManufacturer: vendorLocation,
-                            district: 'Musanze Sector',
-                            riskDescription: details,
-                            verificationStatus: 'Under Investigation',
-                            reportedAt: DateTime.now(),
-                          ),
-                        );
-                      });
-                      Navigator.pop(ctx);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Scam report submitted to AgroSafe verification team.',
-                          ),
-                          backgroundColor: Color(0xFF1E5631),
-                        ),
-                      );
-                    }
-                  },
                 ),
               ],
             ),
           ),
-        );
-      },
-    );
-  }
 
-  @override
-  Widget build(BuildContext context) {
-    final langCode = context.watch<SettingsCubit>().state.settings.languageCode;
-    final theme = Theme.of(context);
-
-    final filteredAlerts = _alerts.where((item) {
-      if (_searchQuery.isEmpty) return true;
-      final q = _searchQuery.toLowerCase();
-      return item.productName.toLowerCase().contains(q) ||
-          item.district.toLowerCase().contains(q) ||
-          item.fakeManufacturer.toLowerCase().contains(q);
-    }).toList();
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Safety & Misinformation Protection')),
-      body: Column(
-        children: [
-          // Search & Verify Bar
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: 'Verify product name, brand, or vendor...',
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: _searchQuery.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear),
-                        onPressed: () {
-                          setState(() {
-                            _searchController.clear();
-                            _searchQuery = '';
-                          });
-                        },
-                      )
-                    : null,
-              ),
-              onChanged: (val) {
-                setState(() {
-                  _searchQuery = val;
-                });
-              },
-            ),
-          ),
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: filteredAlerts.length,
-              itemBuilder: (context, index) {
-                final item = filteredAlerts[index];
-                final isFake = item.verificationStatus == 'Verified Fake';
-                final isSafe = item.verificationStatus == 'Safe Certified';
-
-                final statusColor = isFake
-                    ? Colors.red.shade700
-                    : (isSafe ? Colors.green.shade700 : Colors.amber.shade800);
-
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Main Urgent Warning Card
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: const Color(0xFFE5E7EB)),
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -229,77 +102,292 @@ class _SafetyScamPageState extends State<SafetyScamPage> {
                           children: [
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
+                                horizontal: 12,
+                                vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: statusColor.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: statusColor.withValues(alpha: 0.5),
-                                ),
+                                color: const Color(0xFFFEE2E2),
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Text(
-                                item.verificationStatus.toUpperCase(),
+                              child: const Text(
+                                'URGENT WARNING',
                                 style: TextStyle(
-                                  color: statusColor,
-                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFFDC2626),
                                   fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 0.5,
                                 ),
                               ),
                             ),
-                            Text(
-                              DateFormat('MMM dd').format(item.reportedAt),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: Colors.grey,
+                            const Text(
+                              'Jan 24, 2024',
+                              style: TextStyle(
+                                color: Color(0xFF6B7280),
+                                fontSize: 13,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 10),
-                        Text(
-                          item.productName,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Vendor: ${item.fakeManufacturer} • ${item.district}',
+                        const SizedBox(height: 16),
+
+                        const Text(
+                          'Fake "Ganza-Growth"\nFertiliser',
                           style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.primary,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF111827),
+                            height: 1.2,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          item.riskDescription,
-                          style: theme.textTheme.bodyMedium?.copyWith(
+                        const SizedBox(height: 10),
+                        const Text(
+                          'Reports indicate counterfeit bags of "Ganza-Growth" are being sold at local markets in Musanze. The fake product contains mostly sand and harmful chemicals that will destroy your soil quality.',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xFF4B5563),
                             height: 1.4,
-                            color: theme.textTheme.bodyMedium?.color
-                                ?.withValues(alpha: 0.85),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // "How to Identify" Container
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: const Color(0xFF1E5620),
+                              width: 1.5,
+                            ),
+                          ),
+                          child: const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.search_rounded,
+                                    color: Color(0xFF1E5620),
+                                    size: 20,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    'How to Identify',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF1E5620),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 10),
+                              Text('• Incorrect logo color (Blue instead of Green)', style: TextStyle(fontSize: 13, color: Color(0xFF374151))),
+                              SizedBox(height: 4),
+                              Text('• No official certification stamp', style: TextStyle(fontSize: 13, color: Color(0xFF374151))),
+                              SizedBox(height: 4),
+                              Text('• Price is 40% lower than standard', style: TextStyle(fontSize: 13, color: Color(0xFF374151))),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+
+                        // "Purchased Already?" Red Box
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFEE2E2),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.cleaning_services_outlined,
+                                color: Color(0xFF991B1B),
+                                size: 20,
+                              ),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Purchased Already?',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF991B1B),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      'Do not apply to crops. Keep the receipt and report to your cooperative officer immediately for legal documentation.',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        color: Color(0xFF7F1D1D),
+                                        height: 1.35,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Product Image Thumbnail
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: Container(
+                            height: 140,
+                            width: double.infinity,
+                            decoration: const BoxDecoration(
+                              image: DecorationImage(
+                                image: NetworkImage(
+                                  'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80',
+                                ),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                );
-              },
+                  const SizedBox(height: 24),
+
+                  // Recent Alerts Header
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Recent Alerts in Musanze',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF111827),
+                        ),
+                      ),
+                      Text(
+                        'View All',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF6B7280),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+
+                  _buildRecentAlertItem('Fake Seeds SMS Phishing', 'Dec 12, 2023', 'Avoid clicking links in SMS...'),
+                  const SizedBox(height: 10),
+                  _buildRecentAlertItem('Stolen Equipment Resale', 'Nov 28, 2023', 'Unauthorized dealers selling...'),
+                  const SizedBox(height: 10),
+                  _buildRecentAlertItem('Fake Insurance Agents', 'Oct 15, 2023', 'Be cautious of individuals posing...'),
+                  const SizedBox(height: 24),
+
+                  // Report a Scam Button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFF59E0B),
+                        foregroundColor: Colors.black87,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const CheckAdvicePage(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.error_outline_rounded, size: 22),
+                      label: const Text(
+                        'Report a Scam',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              ),
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showReportScamModal(context),
-        backgroundColor: Colors.red.shade800,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.report_problem_outlined),
-        label: Text(
-          I18nStrings.get('add_incident', langCode) == 'Tanga Ibyago'
-              ? 'Tanga Ubutekamutwe'
-              : 'Report a Scam',
-        ),
+    );
+  }
+
+  Widget _buildRecentAlertItem(String title, String date, String subtitle) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF59E0B),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.warning_amber_rounded,
+              color: Colors.black87,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF111827),
+                      ),
+                    ),
+                    Text(
+                      date,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF9CA3AF),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Color(0xFF6B7280),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

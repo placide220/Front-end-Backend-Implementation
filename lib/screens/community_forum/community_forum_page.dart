@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
-import '../../features/community_forum/domain/entities/forum_post_entity.dart';
 
 class CommunityForumPage extends StatefulWidget {
   final UserEntity user;
@@ -12,306 +10,284 @@ class CommunityForumPage extends StatefulWidget {
   State<CommunityForumPage> createState() => _CommunityForumPageState();
 }
 
-class _CommunityForumPageState extends State<CommunityForumPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _CommunityForumPageState extends State<CommunityForumPage> {
+  String _selectedCategory = 'All Topics';
 
-  final List<ForumPostEntity> _womenPosts = [
-    ForumPostEntity(
-      id: 'post_401',
-      authorName: 'Claudine Uwimana',
-      district: 'Musanze District',
-      category: 'Women Farmers Circle',
-      title: 'How waiting for Friday soil moisture saved my bean crop',
-      content:
-          'I almost planted before Wednesday’s heavy rains. AgroSafe recommended waiting until Friday. The seed germination is the best I’ve seen in 3 years!',
-      likesCount: 24,
-      postedAt: DateTime.now().subtract(const Duration(hours: 4)),
-    ),
-    ForumPostEntity(
-      id: 'post_402',
-      authorName: 'Vestine Mukamana',
-      district: 'Nyabihu Sector',
-      category: 'Women Farmers Circle',
-      title: 'Group bio-pesticide bulk ordering for women cooperative',
-      content:
-          'We are purchasing certified Emamectin benzoate together to get 20% group discount. Turebe uko twazigama!',
-      likesCount: 18,
-      postedAt: DateTime.now().subtract(const Duration(hours: 12)),
-    ),
+  final List<String> _categories = [
+    'All Topics',
+    'Beans',
+    'Maize',
+    'Pest Control',
+    'Soil Health',
   ];
-
-  final List<ForumPostEntity> _generalPosts = [
-    ForumPostEntity(
-      id: 'post_403',
-      authorName: 'Bizimana Faustin',
-      district: 'Burera Sector',
-      category: 'General Advice',
-      title: 'Voice assistant feature made farming advice accessible',
-      content:
-          'As a farmer with limited vision, hearing Kinyarwanda voice guidance for spray timing gave me independence without waiting for help.',
-      likesCount: 31,
-      postedAt: DateTime.now().subtract(const Duration(days: 1)),
-    ),
-    ForumPostEntity(
-      id: 'post_404',
-      authorName: 'Niyonzima Jean',
-      district: 'Musanze District',
-      category: 'Pest Warning',
-      title: 'Aphid early detection in Nyange Sector',
-      content:
-          'Check bean leaves daily after morning dew. Organic neem oil spray worked within 24 hours.',
-      likesCount: 15,
-      postedAt: DateTime.now().subtract(const Duration(days: 2)),
-    ),
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
-
-  void _showNewPostModal(BuildContext context, String defaultCategory) {
-    final formKey = GlobalKey<FormState>();
-    String title = '';
-    String content = '';
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) {
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
-            bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
-          ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Create New Community Post',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E5631),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Title / Subject',
-                    prefixIcon: Icon(Icons.title_rounded),
-                  ),
-                  validator: (val) =>
-                      val == null || val.isEmpty ? 'Title required' : null,
-                  onSaved: (val) => title = val!,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  maxLines: 4,
-                  decoration: const InputDecoration(
-                    labelText: 'Share your advice or story...',
-                    alignLabelWithHint: true,
-                  ),
-                  validator: (val) =>
-                      val == null || val.isEmpty ? 'Content required' : null,
-                  onSaved: (val) => content = val!,
-                ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.send_rounded),
-                  label: const Text('Post to Community'),
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      formKey.currentState!.save();
-                      final newPost = ForumPostEntity(
-                        id: 'post_${DateTime.now().millisecondsSinceEpoch}',
-                        authorName: widget.user.fullName,
-                        district: widget.user.farmLocation,
-                        category: defaultCategory,
-                        title: title,
-                        content: content,
-                        likesCount: 1,
-                        postedAt: DateTime.now(),
-                      );
-                      setState(() {
-                        if (defaultCategory == 'Women Farmers Circle') {
-                          _womenPosts.insert(0, newPost);
-                        } else {
-                          _generalPosts.insert(0, newPost);
-                        }
-                      });
-                      Navigator.pop(ctx);
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Community Forum & Circle'),
-        bottom: TabBar(
-          controller: _tabController,
-          indicatorColor: Colors.white,
-          labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-          tabs: const [
-            Tab(icon: Icon(Icons.female_rounded), text: "Women Farmers Circle"),
-            Tab(icon: Icon(Icons.forum_outlined), text: "General Forum"),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          _buildPostList(context, _womenPosts, 'Women Farmers Circle', theme),
-          _buildPostList(context, _generalPosts, 'General Advice', theme),
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            : null,
+        title: const Text('Community'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: const BoxDecoration(
+                color: Color(0xFF1E5620),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.volume_up_rounded,
+                color: Colors.white,
+                size: 22,
+              ),
+            ),
+          ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          final isWomenTab = _tabController.index == 0;
-          _showNewPostModal(
-            context,
-            isWomenTab ? 'Women Farmers Circle' : 'General Advice',
-          );
-        },
-        backgroundColor: const Color(0xFF1E5631),
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.edit_note_rounded),
-        label: const Text('New Post'),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Scrollable Category Filter Chips
+            SizedBox(
+              height: 40,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: _categories.length,
+                itemBuilder: (context, index) {
+                  final cat = _categories[index];
+                  final isSelected = cat == _selectedCategory;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ChoiceChip(
+                      label: Text(cat),
+                      selected: isSelected,
+                      selectedColor: const Color(0xFF1E5620),
+                      backgroundColor: Colors.white,
+                      labelStyle: TextStyle(
+                        color: isSelected ? Colors.white : const Color(0xFF374151),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: BorderSide(
+                          color: isSelected
+                              ? const Color(0xFF1E5620)
+                              : const Color(0xFFE5E7EB),
+                        ),
+                      ),
+                      onSelected: (selected) {
+                        if (selected) {
+                          setState(() {
+                            _selectedCategory = cat;
+                          });
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // Post 1 Card
+            _buildForumPostCard(
+              authorName: 'Jean-Paul N.',
+              location: 'Musanze Sector',
+              timeAgo: '2 hours ago',
+              title: 'Best fertilizer for rainy season?',
+              content:
+                  'Should I apply NPK before or after the forecasted heavy rain this Thursday? Looking for advice from experienced farmers.',
+              commentsCount: '12',
+              likesCount: '24',
+            ),
+            const SizedBox(height: 16),
+
+            // Post 2 Card
+            _buildForumPostCard(
+              authorName: 'Marie V.',
+              location: 'Nyabihu Sector',
+              timeAgo: '5 hours ago',
+              title: 'Spotted fall armyworm in Sector 4',
+              content:
+                  'Be careful everyone, checked my maize today and found early signs. Used organic neem oil spray immediately with great success.',
+              commentsCount: '8',
+              likesCount: '31',
+            ),
+            const SizedBox(height: 16),
+
+            // Post 3 Card
+            _buildForumPostCard(
+              authorName: 'Claudine U.',
+              location: 'Musanze District',
+              timeAgo: '1 day ago',
+              title: 'Bean seed spacing tips for hillside fields',
+              content:
+                  'Spacing at 20cm instead of 15cm helped prevent mold growth during high humidity days last month.',
+              commentsCount: '19',
+              likesCount: '45',
+            ),
+            const SizedBox(height: 24),
+
+            // Ask Community Yellow Button
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFF59E0B),
+                  foregroundColor: Colors.black87,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: () {},
+                icon: const Icon(Icons.chat_bubble_outline_rounded, size: 20),
+                label: const Text(
+                  'Ask Community',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildPostList(
-    BuildContext context,
-    List<ForumPostEntity> posts,
-    String category,
-    ThemeData theme,
-  ) {
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: posts.length,
-      itemBuilder: (context, index) {
-        final item = posts[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 14),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildForumPostCard({
+    required String authorName,
+    required String location,
+    required String timeAgo,
+    required String title,
+    required String content,
+    required String commentsCount,
+    required String likesCount,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: const Color(0xFF1E5620).withOpacity(0.15),
+                child: Text(
+                  authorName.substring(0, 1),
+                  style: const TextStyle(
+                    color: Color(0xFF1E5620),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        CircleAvatar(
-                          radius: 16,
-                          backgroundColor: const Color(
-                            0xFF1E5631,
-                          ).withValues(alpha: 0.15),
-                          child: Text(
-                            item.authorName.isNotEmpty
-                                ? item.authorName.substring(0, 1)
-                                : 'F',
-                            style: const TextStyle(
-                              color: Color(0xFF1E5631),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.authorName,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                              ),
-                            ),
-                            Text(
-                              item.district,
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                    Text(
+                      authorName,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF111827),
+                      ),
                     ),
                     Text(
-                      DateFormat('MMM dd, HH:mm').format(item.postedAt),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.grey,
+                      '$location • $timeAgo',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF6B7280),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  item.title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  item.content,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    height: 1.4,
-                    color: theme.textTheme.bodyMedium?.color?.withValues(
-                      alpha: 0.85,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.favorite_rounded,
-                      size: 18,
-                      color: Colors.pink.shade400,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${item.likesCount} likes',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF111827),
             ),
           ),
-        );
-      },
+          const SizedBox(height: 6),
+          Text(
+            content,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Color(0xFF4B5563),
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Divider(height: 1, color: Color(0xFFE5E7EB)),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(
+                Icons.chat_bubble_outline_rounded,
+                size: 18,
+                color: Color(0xFF6B7280),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                commentsCount,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+              const SizedBox(width: 24),
+              const Icon(
+                Icons.thumb_up_outlined,
+                size: 18,
+                color: Color(0xFF6B7280),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                likesCount,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+              const Spacer(),
+              const Icon(
+                Icons.share_outlined,
+                size: 18,
+                color: Color(0xFF6B7280),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

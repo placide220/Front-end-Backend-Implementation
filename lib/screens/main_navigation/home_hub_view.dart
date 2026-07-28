@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/utils/i18n_strings.dart';
+import '../../../core/services/weather_service.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_event.dart';
 import '../../features/settings_profile/presentation/cubit/settings_cubit.dart';
-import '../community_forum/ask_an_expert_page.dart';
+import '../auth/login_page.dart';
 import '../community_forum/my_cooperative_page.dart';
-import '../community_forum/well_being_check_in_page.dart';
-import '../community_forum/women_farmers_circle_page.dart';
-import '../crop_incident/crop_advisory_page.dart';
-import '../safety_misinformation/check_advice_page.dart';
-import '../weather_calendar/weather_forecast_detail_page.dart';
 import 'high_contrast_home_view.dart';
 import 'voice_navigation_modal.dart';
 
-class HomeHubView extends StatelessWidget {
+class HomeHubView extends StatefulWidget {
   final UserEntity user;
   final Function(int) onNavigateTab;
 
@@ -24,17 +21,52 @@ class HomeHubView extends StatelessWidget {
   });
 
   @override
+  State<HomeHubView> createState() => _HomeHubViewState();
+}
+
+class _HomeHubViewState extends State<HomeHubView> {
+  WeatherData? _liveWeather;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLiveWeather();
+  }
+
+  Future<void> _loadLiveWeather() async {
+    final weather = await WeatherService().fetchLiveWeather(district: 'Musanze District');
+    if (mounted) {
+      setState(() {
+        _liveWeather = weather;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final langCode = context.watch<SettingsCubit>().state.settings.languageCode;
     final theme = Theme.of(context);
+    final langCode = context.watch<SettingsCubit>().state.settings.languageCode;
+    final isRw = langCode == 'rw';
+
+    final tempString = _liveWeather != null
+        ? '${_liveWeather!.currentTemp.round()}°C'
+        : '29°C';
+    final conditionString = _liveWeather != null
+        ? (isRw ? _liveWeather!.conditionKinyarwanda : _liveWeather!.condition)
+        : (isRw ? 'Izuba Uyu Munsi' : 'Sunny Today');
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(I18nStrings.get('app_name', langCode)),
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            : null,
+        title: const Text('AgroSafe'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.mic_rounded),
-            tooltip: 'Voice Assistant Mode',
+            icon: const Icon(Icons.volume_up_outlined),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const VoiceNavigationModal()),
@@ -43,7 +75,6 @@ class HomeHubView extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.contrast_rounded),
-            tooltip: 'High Contrast Mode',
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -54,208 +85,203 @@ class HomeHubView extends StatelessWidget {
               );
             },
           ),
+          IconButton(
+            icon: const Icon(Icons.logout_rounded, color: Color(0xFFDC2626)),
+            tooltip: 'Sign Out',
+            onPressed: () {
+              context.read<AuthBloc>().add(AuthSignOutSubmitted());
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const LoginPage()),
+                (route) => false,
+              );
+            },
+          ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Welcome Header Card
+            // Welcome Greeting Header with Floating Audio Button
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isRw
+                            ? 'Mwaramutse, ${widget.user.fullName.split(' ').first}'
+                            : 'Good morning, ${widget.user.fullName.split(' ').first}',
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF111827),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        isRw
+                            ? 'Murakaza neza mu murima wanyu.'
+                            : 'Welcome back to your farm overview.',
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Color(0xFF4B5563),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const VoiceNavigationModal(),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF59E0B),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.volume_up_rounded,
+                      color: Colors.black87,
+                      size: 26,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+
+            // Amber Weather Card (screen8.png) with Live Weather Data
             Container(
-              width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF1E5631), Color(0xFF4C9A2A)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: const Color(0xFFF59E0B),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    '${I18nStrings.get('welcome_title', langCode)}, ${user.fullName}!',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.wb_sunny_outlined,
+                        size: 36,
+                        color: Color(0xFF78350F),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        tempString,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF78350F),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        conditionString,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF78350F),
+                        ),
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF78350F),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Text(
+                          'KIGALI',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.0,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${user.farmLocation} • ${user.role}',
-                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  const SizedBox(height: 16),
+                  const Divider(color: Colors.black12, height: 1),
+                  const SizedBox(height: 14),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.lightbulb_outline_rounded,
+                        size: 20,
+                        color: Color(0xFF78350F),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          isRw
+                              ? 'Ikirere cyiza cyane cyo kubagara ibigori uyu munsi. Ubutaka bwumutse.'
+                              : 'Ideal conditions for weeding maize today. High visibility and dry soil.',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Color(0xFF78350F),
+                            height: 1.35,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
-            // Actionable Weather Card (Responsive Overflow-Free Header)
-            Card(
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: Color(0xFF4C9A2A), width: 1.5),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.wb_sunny_rounded,
-                          color: Colors.amber,
-                          size: 24,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Actionable Planting Guidance',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Chip(
-                          visualDensity: VisualDensity.compact,
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          backgroundColor: const Color(
-                            0xFF1E5631,
-                          ).withValues(alpha: 0.1),
-                          label: const Text(
-                            'RECOMMENDED',
-                            style: TextStyle(
-                              color: Color(0xFF1E5631),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 9,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Best Day to Plant Beans: Friday, July 25',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E5631),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Heavy rain is expected on Wednesday. Planting on Friday after Wednesday rain ensures soil moisture is optimal for germination.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        height: 1.4,
-                        color: Colors.grey.shade800,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const WeatherForecastDetailPage(),
-                          ),
-                        );
-                      },
-                      icon: const Icon(Icons.calendar_today_rounded, size: 18),
-                      label: const Text('View 7-Day Forecast Calendar'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            // Quick Access Modules Grid
-            Text(
-              '19-SCREEN FRONTEND MODULE DIRECTORY',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                color: theme.colorScheme.primary,
-                letterSpacing: 1.1,
-              ),
-            ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 24),
+
+            // 4 Main Module Grid Cards (Weather, Safety, Community, Cooperative)
             GridView.count(
               crossAxisCount: 2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.3,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 1.1,
               children: [
-                _buildQuickCard(
-                  context,
-                  icon: Icons.calendar_month_rounded,
-                  title: '7-Day Forecast',
-                  subtitle: 'Weather & Rain',
-                  color: const Color(0xFF1E5631),
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const WeatherForecastDetailPage(),
-                      ),
-                    );
-                  },
+                _buildMainGridCard(
+                  icon: Icons.cloud_outlined,
+                  title: isRw ? 'Ikirere' : 'Weather',
+                  onTap: () => widget.onNavigateTab(1),
                 ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.verified_user_outlined,
-                  title: 'Advice Verifier',
-                  subtitle: 'Misinformation Check',
-                  color: Colors.deepOrange,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const CheckAdvicePage(),
-                      ),
-                    );
-                  },
+                _buildMainGridCard(
+                  icon: Icons.shield_outlined,
+                  title: isRw ? 'Ubutekamutwe' : 'Safety',
+                  onTap: () => widget.onNavigateTab(2),
                 ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.grass_rounded,
-                  title: 'Crop Advisories',
-                  subtitle: 'Growth Phase Tips',
-                  color: Colors.amber.shade900,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const CropAdvisoryPage(),
-                      ),
-                    );
-                  },
+                _buildMainGridCard(
+                  icon: Icons.people_outline_rounded,
+                  title: isRw ? 'Umuryango' : 'Community',
+                  onTap: () => widget.onNavigateTab(3),
                 ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.female_rounded,
-                  title: 'Women Circle',
-                  subtitle: 'Support & Workshop',
-                  color: Colors.pink.shade700,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const WomenFarmersCirclePage(),
-                      ),
-                    );
-                  },
-                ),
-                _buildQuickCard(
-                  context,
+                _buildMainGridCard(
                   icon: Icons.storefront_outlined,
-                  title: 'My Cooperative',
-                  subtitle: 'Kivu Coffee Depot',
-                  color: Colors.teal.shade800,
+                  title: isRw ? 'Koperative' : 'Cooperative',
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -264,92 +290,97 @@ class HomeHubView extends StatelessWidget {
                     );
                   },
                 ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.school_outlined,
-                  title: 'Ask an Expert',
-                  subtitle: 'Live Agronomists',
-                  color: Colors.indigo.shade800,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const AskAnExpertPage(),
-                      ),
-                    );
-                  },
-                ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.psychology_outlined,
-                  title: 'Well-Being Check-in',
-                  subtitle: 'Mental Health & Stress',
-                  color: Colors.purple.shade700,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const WellBeingCheckInPage(),
-                      ),
-                    );
-                  },
-                ),
-                _buildQuickCard(
-                  context,
-                  icon: Icons.mic_rounded,
-                  title: 'Voice Assistant',
-                  subtitle: 'Speech Mode',
-                  color: const Color(0xFF1E5631),
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const VoiceNavigationModal(),
-                      ),
-                    );
-                  },
-                ),
               ],
             ),
+            const SizedBox(height: 24),
+
+            // Market Update Banner Card (Screen 8)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                height: 180,
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: NetworkImage(
+                      'https://images.unsplash.com/photo-1535242208474-9a279b23b514?auto=format&fit=crop&w=1000&q=80',
+                    ),
+                    fit: BoxFit.cover,
+                    colorFilter: ColorFilter.mode(
+                      Colors.black45,
+                      BlendMode.darken,
+                    ),
+                  ),
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.all(20.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Market Update',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Maize prices increased by 5% in Kigali markets this week.',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 14,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildQuickCard(
-    BuildContext context, {
+  Widget _buildMainGridCard({
     required IconData icon,
     required String title,
-    required String subtitle,
-    required Color color,
     required VoidCallback onTap,
   }) {
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: color, size: 28),
-              const SizedBox(height: 8),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                ),
-                overflow: TextOverflow.ellipsis,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                color: Color(0xFF1E5620),
+                shape: BoxShape.circle,
               ),
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
-                overflow: TextOverflow.ellipsis,
+              child: Icon(icon, color: Colors.white, size: 32),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF111827),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
