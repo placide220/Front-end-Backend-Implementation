@@ -29,10 +29,13 @@ class _AccessibilitySettingsPageState extends State<AccessibilitySettingsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.maybePop(context),
-        ),
+        // Only show a back arrow when this screen was pushed (not as a tab).
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            : null,
         title: Text(isRw ? 'Igenamiterere' : 'Accessibility Settings'),
         actions: [
           Padding(

@@ -1,9 +1,24 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/domain/entities/user_entity.dart';
+import '../crop_incident/incident_list_page.dart';
+import '../community_forum/women_farmers_circle_page.dart';
+import '../safety_misinformation/safety_scam_page.dart';
+import '../weather_calendar/weather_calendar_page.dart';
+
 class HighContrastHomeView extends StatelessWidget {
+  final UserEntity user;
   final VoidCallback onExitHighContrast;
 
-  const HighContrastHomeView({super.key, required this.onExitHighContrast});
+  const HighContrastHomeView({
+    super.key,
+    required this.user,
+    required this.onExitHighContrast,
+  });
+
+  void _open(BuildContext context, Widget page) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,25 +97,25 @@ class HighContrastHomeView extends StatelessWidget {
             _buildHighContrastButton(
               icon: Icons.calendar_today_rounded,
               label: '1. PLANTING CALENDAR',
-              onTap: () {},
+              onTap: () => _open(context, const WeatherCalendarPage()),
             ),
             const SizedBox(height: 16),
             _buildHighContrastButton(
               icon: Icons.security_rounded,
               label: '2. SCAM ALERTS',
-              onTap: () {},
+              onTap: () => _open(context, const SafetyScamPage()),
             ),
             const SizedBox(height: 16),
             _buildHighContrastButton(
               icon: Icons.bug_report_rounded,
               label: '3. CROP INCIDENTS',
-              onTap: () {},
+              onTap: () => _open(context, IncidentListPage(user: user)),
             ),
             const SizedBox(height: 16),
             _buildHighContrastButton(
               icon: Icons.groups_rounded,
               label: '4. WOMEN CIRCLE',
-              onTap: () {},
+              onTap: () => _open(context, const WomenFarmersCirclePage()),
             ),
           ],
         ),

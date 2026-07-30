@@ -192,7 +192,13 @@ class WomenFarmersCirclePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        _showFeedback(
+                          context,
+                          'You have registered for the next Women Farmers '
+                          'Circle meeting. See you at the Musanze Community Center!',
+                        );
+                      },
                       child: const Text(
                         'Register Now',
                         style: TextStyle(fontWeight: FontWeight.bold),

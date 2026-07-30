@@ -79,6 +79,7 @@ class _HomeHubViewState extends State<HomeHubView> {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => HighContrastHomeView(
+                    user: widget.user,
                     onExitHighContrast: () => Navigator.pop(context),
                   ),
                 ),

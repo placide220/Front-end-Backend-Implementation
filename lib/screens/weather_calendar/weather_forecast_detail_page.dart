@@ -118,10 +118,15 @@ class _WeatherForecastDetailPageState extends State<WeatherForecastDetailPage> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.maybePop(context),
-        ),
+        // Only show a back arrow when this screen was pushed onto the stack.
+        // As a bottom-nav tab it is the root of the stack, so a back button
+        // would have nothing to pop (this is why it appeared "dead").
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.maybePop(context),
+              )
+            : null,
         title: Text(isRw ? 'Ikirere' : 'Weather'),
         actions: [
           Padding(

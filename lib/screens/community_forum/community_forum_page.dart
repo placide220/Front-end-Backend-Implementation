@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
+import 'ask_an_expert_page.dart';
 
 class CommunityForumPage extends StatefulWidget {
   final UserEntity user;
@@ -150,7 +151,13 @@ class _CommunityForumPageState extends State<CommunityForumPage> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const AskAnExpertPage(),
+                    ),
+                  );
+                },
                 icon: const Icon(Icons.chat_bubble_outline_rounded, size: 20),
                 label: const Text(
                   'Ask Community',
