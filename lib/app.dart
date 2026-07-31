@@ -43,9 +43,14 @@ class AgroSafeApp extends StatelessWidget {
             theme: settings.isHighContrast
                 ? AppTheme.highContrastTheme
                 : AppTheme.lightTheme,
+            // The screens are designed for a light surface (white cards, dark
+            // text drawn directly on the scaffold). A device in dark mode would
+            // otherwise render that dark text on a dark background and make it
+            // invisible, so dark mode falls back to the light theme. The
+            // dedicated high-contrast mode still applies when enabled.
             darkTheme: settings.isHighContrast
                 ? AppTheme.highContrastTheme
-                : AppTheme.darkTheme,
+                : AppTheme.lightTheme,
             themeMode: themeMode,
             home: const SplashPage(),
           );

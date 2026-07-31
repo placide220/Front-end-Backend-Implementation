@@ -260,18 +260,22 @@ class _SafetyScamPageState extends State<SafetyScamPage> {
                   const SizedBox(height: 24),
 
                   // Recent Alerts Header
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Recent Alerts in Musanze',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF111827),
+                      const Expanded(
+                        child: Text(
+                          'Recent Alerts in Musanze',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF111827),
+                          ),
                         ),
                       ),
-                      Text(
+                      const SizedBox(width: 8),
+                      const Text(
                         'View All',
                         style: TextStyle(
                           fontSize: 13,
