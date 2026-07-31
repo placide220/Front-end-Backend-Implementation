@@ -77,14 +77,14 @@ class SettingsProfilePage extends StatelessWidget {
                         Chip(
                           visualDensity: VisualDensity.compact,
                           backgroundColor: const Color(
-                            0xFF1E5631,
+                            0xFF1E5620,
                           ).withValues(alpha: 0.1),
                           label: Text(
                             '${user.role} • ${user.farmLocation}',
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1E5631),
+                              color: Color(0xFF1E5620),
                             ),
                           ),
                         ),
@@ -172,7 +172,7 @@ class SettingsProfilePage extends StatelessWidget {
                     trailing: settings.themeMode == 'light'
                         ? const Icon(
                             Icons.check_circle,
-                            color: Color(0xFF1E5631),
+                            color: Color(0xFF1E5620),
                           )
                         : null,
                     onTap: () => settingsCubit.setThemeMode('light'),
@@ -184,7 +184,7 @@ class SettingsProfilePage extends StatelessWidget {
                     trailing: settings.themeMode == 'dark'
                         ? const Icon(
                             Icons.check_circle,
-                            color: Color(0xFF1E5631),
+                            color: Color(0xFF1E5620),
                           )
                         : null,
                     onTap: () => settingsCubit.setThemeMode('dark'),
@@ -196,7 +196,7 @@ class SettingsProfilePage extends StatelessWidget {
                     trailing: settings.themeMode == 'system'
                         ? const Icon(
                             Icons.check_circle,
-                            color: Color(0xFF1E5631),
+                            color: Color(0xFF1E5620),
                           )
                         : null,
                     onTap: () => settingsCubit.setThemeMode('system'),

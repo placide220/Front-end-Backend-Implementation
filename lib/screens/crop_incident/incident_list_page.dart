@@ -76,7 +76,7 @@ class _IncidentListPageState extends State<IncidentListPage> {
                     child: ChoiceChip(
                       label: Text(severity),
                       selected: isSelected,
-                      selectedColor: const Color(0xFF1E5631),
+                      selectedColor: const Color(0xFF1E5620),
                       labelStyle: TextStyle(
                         color: isSelected ? Colors.white : null,
                         fontWeight: FontWeight.bold,
@@ -193,7 +193,7 @@ class _IncidentListPageState extends State<IncidentListPage> {
             ),
           );
         },
-        backgroundColor: const Color(0xFF1E5631),
+        backgroundColor: const Color(0xFF1E5620),
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_alert_rounded),
         label: Text(I18nStrings.get('add_incident', langCode)),

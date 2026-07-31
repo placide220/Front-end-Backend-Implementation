@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'app_colors.dart';
+
 class AppTheme {
-  static const Color primaryGreen = Color(0xFF1E5620);
+  // Sourced from the AppColors design tokens so the theme and the screens
+  // share a single palette.
+  static const Color primaryGreen = AppColors.primary;
   static const Color accentLeaf = Color(0xFF388E3C);
-  static const Color amberGold = Color(0xFFF59E0B);
-  static const Color lightGreen = Color(0xFF81C784);
-  static const Color alertRed = Color(0xFFD32F2F);
-  static const Color scaffoldBg = Color(0xFFF9F9F6);
+  static const Color amberGold = AppColors.amber;
+  static const Color lightGreen = AppColors.primaryLight;
+  static const Color alertRed = AppColors.error;
+  static const Color scaffoldBg = AppColors.background;
 
   static ThemeData get lightTheme {
     return ThemeData(

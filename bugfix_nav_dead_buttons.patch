@@ -1,4 +1,4 @@
-diff --git a/lib/screens/community_forum/community_forum_page.dart b/lib/screens/community_forum/community_forum_page.dart
+ diff --git a/lib/screens/community_forum/community_forum_page.dart b/lib/screens/community_forum/community_forum_page.dart
 index f9cd73f..1b6d657 100644
 --- a/lib/screens/community_forum/community_forum_page.dart
 +++ b/lib/screens/community_forum/community_forum_page.dart

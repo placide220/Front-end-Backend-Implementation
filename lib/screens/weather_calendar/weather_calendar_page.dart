@@ -257,7 +257,7 @@ class _WeatherCalendarPageState extends State<WeatherCalendarPage> {
               title: 'Ideal Planting',
               subtitle: 'Perfect soil moisture & mild weather.',
               bgColor: const Color(0xFFF3F9F3),
-              borderColor: const Color(0xFFC8E6C9),
+              borderColor: const Color(0xFF81C784),
             ),
             const SizedBox(height: 10),
 

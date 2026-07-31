@@ -8,7 +8,7 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1E5631),
+      backgroundColor: const Color(0xFF1E5620),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(28.0),
@@ -68,8 +68,8 @@ class WelcomePage extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFADF4A0),
-                  foregroundColor: const Color(0xFF1E5631),
+                  backgroundColor: const Color(0xFF81C784),
+                  foregroundColor: const Color(0xFF1E5620),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),

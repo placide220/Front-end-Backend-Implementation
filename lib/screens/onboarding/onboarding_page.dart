@@ -58,7 +58,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             Expanded(child: Text(message)),
           ],
         ),
-        backgroundColor: const Color(0xFF1E5631),
+        backgroundColor: const Color(0xFF1E5620),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -92,7 +92,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             LinearProgressIndicator(
               value: (_currentStep + 1) / 3,
               backgroundColor: Colors.grey.shade300,
-              color: const Color(0xFF1E5631),
+              color: const Color(0xFF1E5620),
               minHeight: 6,
             ),
             Expanded(
@@ -116,7 +116,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         },
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: Color(0xFF1E5631)),
+                          side: const BorderSide(color: Color(0xFF1E5620)),
                         ),
                         child: const Text('Back'),
                       ),
@@ -153,14 +153,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.language_rounded, size: 56, color: Color(0xFF1E5631)),
+        const Icon(Icons.language_rounded, size: 56, color: Color(0xFF1E5620)),
         const SizedBox(height: 16),
         Text(
           'Hitamo Ururimi / Select Language',
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E5631),
+            color: const Color(0xFF1E5620),
           ),
         ),
         const SizedBox(height: 8),
@@ -176,9 +176,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF4C9A2A).withValues(alpha: 0.12),
+              color: const Color(0xFF1E5620).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF4C9A2A)),
+              border: Border.all(color: const Color(0xFF1E5620)),
             ),
             child: Row(
               children: [
@@ -186,7 +186,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   _isPlayingAudio
                       ? Icons.graphic_eq_rounded
                       : Icons.volume_up_rounded,
-                  color: const Color(0xFF1E5631),
+                  color: const Color(0xFF1E5620),
                   size: 32,
                 ),
                 const SizedBox(width: 12),
@@ -198,7 +198,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         'Kanda hano wumve mu Kinyarwanda',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E5631),
+                          color: Color(0xFF1E5620),
                         ),
                       ),
                       Text(
@@ -219,7 +219,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
               color: _selectedLanguage == 'rw'
-                  ? const Color(0xFF1E5631)
+                  ? const Color(0xFF1E5620)
                   : Colors.transparent,
               width: 2,
             ),
@@ -230,7 +230,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             trailing: _selectedLanguage == 'rw'
-                ? const Icon(Icons.check_circle, color: Color(0xFF1E5631))
+                ? const Icon(Icons.check_circle, color: Color(0xFF1E5620))
                 : null,
             onTap: () {
               setState(() {
@@ -247,7 +247,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
               color: _selectedLanguage == 'en'
-                  ? const Color(0xFF1E5631)
+                  ? const Color(0xFF1E5620)
                   : Colors.transparent,
               width: 2,
             ),
@@ -258,7 +258,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             trailing: _selectedLanguage == 'en'
-                ? const Icon(Icons.check_circle, color: Color(0xFF1E5631))
+                ? const Icon(Icons.check_circle, color: Color(0xFF1E5620))
                 : null,
             onTap: () {
               setState(() {
@@ -281,7 +281,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         const Icon(
           Icons.location_on_outlined,
           size: 56,
-          color: Color(0xFF1E5631),
+          color: Color(0xFF1E5620),
         ),
         const SizedBox(height: 16),
         Text(
@@ -291,7 +291,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E5631),
+            color: const Color(0xFF1E5620),
           ),
         ),
         const SizedBox(height: 8),
@@ -304,12 +304,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E5631).withValues(alpha: 0.08),
+            color: const Color(0xFF1E5620).withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Row(
             children: [
-              Icon(Icons.gps_fixed_rounded, color: Color(0xFF1E5631)),
+              Icon(Icons.gps_fixed_rounded, color: Color(0xFF1E5620)),
               SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -347,14 +347,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.eco_outlined, size: 56, color: Color(0xFF1E5631)),
+        const Icon(Icons.eco_outlined, size: 56, color: Color(0xFF1E5620)),
         const SizedBox(height: 16),
         Text(
           'Select Main Crops',
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E5631),
+            color: const Color(0xFF1E5620),
           ),
         ),
         const SizedBox(height: 8),
@@ -372,7 +372,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             return FilterChip(
               label: Text(crop),
               selected: isSelected,
-              selectedColor: const Color(0xFF1E5631),
+              selectedColor: const Color(0xFF1E5620),
               checkmarkColor: Colors.white,
               labelStyle: TextStyle(
                 color: isSelected ? Colors.white : Colors.black87,

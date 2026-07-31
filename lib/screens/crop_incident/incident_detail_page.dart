@@ -70,7 +70,7 @@ class IncidentDetailPage extends StatelessWidget {
               '${I18nStrings.get('crop_name', langCode)}: ${incident.cropName}',
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: const Color(0xFF1E5631),
+                color: const Color(0xFF1E5620),
               ),
             ),
             const SizedBox(height: 8),
@@ -102,20 +102,20 @@ class IncidentDetailPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E5631).withValues(alpha: 0.08),
+                color: const Color(0xFF1E5620).withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF1E5631)),
+                border: Border.all(color: const Color(0xFF1E5620)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline, color: Color(0xFF1E5631)),
+                  const Icon(Icons.info_outline, color: Color(0xFF1E5620)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       'Status: ${incident.status} • Tracked via AgroSafe Cloud',
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E5631),
+                        color: Color(0xFF1E5620),
                       ),
                     ),
                   ),

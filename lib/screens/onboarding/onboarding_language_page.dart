@@ -203,7 +203,7 @@ class _OnboardingLanguagePageState extends State<OnboardingLanguagePage> {
                                     Expanded(
                                       flex: 1,
                                       child: Container(
-                                        color: const Color(0xFF20603D),
+                                        color: const Color(0xFF1E5620),
                                       ),
                                     ),
                                   ],

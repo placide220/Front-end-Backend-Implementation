@@ -234,7 +234,7 @@ class AppScreensNavigator extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('AgroSafe Master Screen Directory'),
-        backgroundColor: const Color(0xFF1E5631),
+        backgroundColor: const Color(0xFF1E5620),
         foregroundColor: Colors.white,
       ),
       body: ListView.builder(
@@ -253,8 +253,8 @@ class AppScreensNavigator extends StatelessWidget {
                 vertical: 8,
               ),
               leading: CircleAvatar(
-                backgroundColor: const Color(0xFF1E5631).withValues(alpha: 0.1),
-                child: Icon(screen.icon, color: const Color(0xFF1E5631)),
+                backgroundColor: const Color(0xFF1E5620).withValues(alpha: 0.1),
+                child: Icon(screen.icon, color: const Color(0xFF1E5620)),
               ),
               title: Text(
                 screen.title,
@@ -272,7 +272,7 @@ class AppScreensNavigator extends StatelessWidget {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF4C9A2A).withValues(alpha: 0.15),
+                      color: const Color(0xFF1E5620).withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(

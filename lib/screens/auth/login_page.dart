@@ -121,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                   'Password reset link sent to ${state.email}. '
                   'Check your inbox.',
                 ),
-                backgroundColor: const Color(0xFF1E5631),
+                backgroundColor: const Color(0xFF1E5620),
               ),
             );
           } else if (state is AuthError) {
@@ -145,7 +145,7 @@ class _LoginPageState extends State<LoginPage> {
                     const Icon(
                       Icons.shield_outlined,
                       size: 64,
-                      color: Color(0xFF1E5631),
+                      color: Color(0xFF1E5620),
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -154,7 +154,7 @@ class _LoginPageState extends State<LoginPage> {
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E5631),
+                            color: const Color(0xFF1E5620),
                           ),
                     ),
                     const SizedBox(height: 8),
@@ -225,7 +225,7 @@ class _LoginPageState extends State<LoginPage> {
                                   : _showForgotPasswordDialog,
                               child: const Text(
                                 'Forgot password?',
-                                style: TextStyle(color: Color(0xFF1E5631)),
+                                style: TextStyle(color: Color(0xFF1E5620)),
                               ),
                             ),
                           ),
@@ -250,7 +250,7 @@ class _LoginPageState extends State<LoginPage> {
                                   vertical: 14,
                                 ),
                                 side: const BorderSide(
-                                  color: Color(0xFF1E5631),
+                                  color: Color(0xFF1E5620),
                                 ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
@@ -259,7 +259,7 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text(
                                 I18nStrings.get('guest_btn', langCode),
                                 style: const TextStyle(
-                                  color: Color(0xFF1E5631),
+                                  color: Color(0xFF1E5620),
                                 ),
                               ),
                             ),
@@ -283,7 +283,7 @@ class _LoginPageState extends State<LoginPage> {
                           child: Text(
                             I18nStrings.get('register', langCode),
                             style: const TextStyle(
-                              color: Color(0xFF1E5631),
+                              color: Color(0xFF1E5620),
                               fontWeight: FontWeight.bold,
                             ),
                           ),

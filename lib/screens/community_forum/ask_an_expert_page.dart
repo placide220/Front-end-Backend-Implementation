@@ -235,7 +235,7 @@ class AskAnExpertPage extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFD97706),
+                            color: Color(0xFFF59E0B),
                           ),
                         ),
                         const SizedBox(width: 8),

@@ -100,7 +100,7 @@ class _OnboardingFarmPageState extends State<OnboardingFarmPage> {
                   height: 160,
                   width: double.infinity,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF2E7D32),
+                    color: Color(0xFF1E5620),
                     image: DecorationImage(
                       image: NetworkImage(
                         'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80',

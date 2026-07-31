@@ -32,7 +32,7 @@ class AudioService {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: Color(0xFFADF4A0),
+                      color: Color(0xFF81C784),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -45,7 +45,7 @@ class AudioService {
             ),
           ],
         ),
-        backgroundColor: const Color(0xFF1E5631),
+        backgroundColor: const Color(0xFF1E5620),
         duration: const Duration(seconds: 4),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

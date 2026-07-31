@@ -81,7 +81,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E5631),
+                            color: const Color(0xFF1E5620),
                           ),
                     ),
                     const SizedBox(height: 8),
